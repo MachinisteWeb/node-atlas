@@ -31,7 +31,7 @@
 
 ## Site officiel de NodeAtlas ##
 
-> **[Pour une documentation complète, vous pouvez vous rendre sur le site officiel de NodeAtlas](https://node-atlas.js.org/)** ([README.md mirroir ici](https://github.com/MachinisteWeb/blob/gh-pages/README.fr.md)).
+> **[Pour une documentation complète, vous pouvez vous rendre sur le site officiel de NodeAtlas](https://node-atlas.js.org/)** ([README mirroir ici](https://github.com/MachinisteWeb/node-atlas/blob/gh-pages/README.fr.md)).
 
 - [README de la v1.x](https://github.com/MachinisteWeb/node-atlas/blob/gh-pages/v1.x/README.fr.md).
 
