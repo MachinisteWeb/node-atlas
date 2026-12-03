@@ -1,17 +1,12 @@
 {
 	"dependencies": {
-		"socket.io": "4.8.x",
-		"systemjs": "0.20.x",
-		"traceur": "0.0.x",
-		"vue": "2.6.x",
-		"vue-router": "2.6.x",
-		"vue-server-renderer": "2.6.x"
+		"@vue/server-renderer": "3.5.47",
+		"socket.io": "4.8.4",
+		"systemjs": "3.1.6",
+		"vue": "3.5.47",
+		"vue-router": "4.6.5"
 	},
-	"overrides": {
-		"brace-expansion": "1.1.22",
-		"lodash.template": "4.18.1",
-		"minimatch": "3.1.5",
-		"semver": "5.7.3",
-		"serialize-javascript": "7.1.4"
+	"engines": {
+		"node": "^20.19.0 || ^22.13.0 || >=24.0.0"
 	}
 }

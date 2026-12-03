@@ -1,69 +1,88 @@
 /* jshint browser: true, esversion: 6 */
-/* global NA, System, Vue, VueRouter, require */
-var routes = [],
-	common = require('variations/common.json!json'),
-	model = require('views-models/app.js'),
-	template = require('views-models/app.htm!text'),
-	webconfig = {
-		routes: require('routes.json!json')
-	},
-	keys = Object.keys(webconfig.routes),
-	mixin = {
-		beforeRouteEnter: function (to, from, next) {
-			next(function (vm) {
-				document.title = vm.meta.title;
-			});
+/* global NA, System, Vue, VueRouter */
+var base = document.getElementsByTagName("base")[0].href;
+
+function absolute(path) {
+	return new URL(path, base).href;
+}
+
+function loadText(path) {
+	return fetch(absolute(path)).then(function (response) {
+		if (!response.ok) {
+			throw new Error("HTTP " + response.status + " for " + path);
 		}
-	},
-	router, vm;
+		return response.text();
+	});
+}
 
-keys.forEach(function (key) {
-	var route = {},
-		name = key.split('_')[0],
-		model, specific, template, options;
+function loadJson(path) {
+	return loadText(path).then(function (text) {
+		return JSON.parse(text);
+	});
+}
 
-	route.path = webconfig.routes[key].url;
+function toRoutePath(url) {
+	if (url === "/*" || url === "*") {
+		return "/:pathMatch(.*)*";
+	}
+	return url;
+}
 
-	route.component = function (resolve) {
-		Promise.all([
-			System.import('views-models/' + name + '.js'),
-			System.import('variations/' + name + '.json!json'),
-			System.import('views-models/' + name + '.htm!text')
-		]).then(function (files) {
-			model = files[0];
-			specific = files[1];
-			template = files[2];
-			options = {
-				dirty: false
-			};
-			resolve(model(specific, template, mixin, options));
+Promise.all([
+	loadJson("variations/common.json"),
+	System.import(absolute("views-models/app.js")),
+	loadText("views-models/app.htm"),
+	loadJson("routes.json")
+]).then(function (files) {
+	var routes = [],
+		common = files[0],
+		template = files[2],
+		webconfig = {
+			routes: files[3]
+		},
+		keys = Object.keys(webconfig.routes),
+		router, app;
+
+	keys.forEach(function (key) {
+		var route = {},
+			name = key.split("_")[0];
+
+		route.path = toRoutePath(webconfig.routes[key].url);
+		route.component = function () {
+			return Promise.all([
+				System.import(absolute("views-models/" + name + ".js")),
+				loadJson("variations/" + name + ".json"),
+				loadText("views-models/" + name + ".htm")
+			]).then(function (parts) {
+				return window.helloVue[name](parts[1], parts[2]);
+			});
+		};
+		routes.push(route);
+	});
+
+	router = VueRouter.createRouter({
+		history: VueRouter.createWebHistory("/"),
+		routes: routes
+	});
+
+	app = Vue.createSSRApp(window.helloVue.app(common, template, webconfig));
+	app.config.compilerOptions.whitespace = "preserve";
+	app.use(router);
+
+	router.isReady().then(function () {
+		var vm = app.mount(".layout");
+
+		vm.me.description = common.phrase;
+
+		NA.socket.emit("app--init");
+		NA.socket.on("app--init", function (session, sessionID) {
+			vm.me.session = session;
+			vm.me.sessionID = sessionID;
 		});
-	};
-
-	route.props = ['common', 'me'];
-
-	routes.push(route);
-});
-
-router = new VueRouter({
-	mode: 'history',
-	base: '/',
-	routes: routes
-});
-
-vm = new Vue(model(common, template, router, webconfig));
-
-router.onReady(function () {
-	vm.$mount('.layout');
-});
-
-Vue.set(vm.me, 'description', common.phrase);
-
-NA.socket.emit('app--init');
-NA.socket.on('app--init', function (session, sessionID) {
-	Vue.set(vm.me, 'session', session);
-	Vue.set(vm.me, 'sessionID', sessionID);
-});
-NA.socket.on('app--change-description', function (description) {
-	Vue.set(vm.me, 'description', description);
+		NA.socket.on("app--change-description", function (description) {
+			vm.me.description = description;
+		});
+	});
+}).catch(function (error) {
+	console.error(error);
 });

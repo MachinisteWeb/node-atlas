@@ -1,23 +1,34 @@
-## 3.0.0-beta.3 ##
+## 3.0.0 ##
+
+Dependencies:
+
+- `templates/hello-vue` now uses Vue 3.5, Vue Router 4 and `@vue/server-renderer`. SystemJS 3 loads the page modules. Traceur and the SystemJS text and json plugins are gone. The catch-all route `/*` is still the 404 route; Vue Router receives `/:pathMatch(.*)*`. `NA.socket`, `io.connect` and the template events stay the same. `node-atlas --create hello-vue` still copies this template.
+- `uglify-es` 3.3.9 is replaced by `uglify-js` 3.19.3. npm deprecates `uglify-es`: ECMAScript support moved to `uglify-js` in 3.13.0. `NA.modules.uglifyEs` still exposes that module, `minify` still returns `result.code`, and `NA.modules.uglifyJs` is the same module.
+- Stylus stays on 0.63.0. Stylus 0.64.0 depends on `glob@^10.4.5`, which installs `glob` 10.5.0 and `minimatch` 9. `npm audit` reports those as moderate: `glob` `9.0.0`–`14.0.1` keeps walking the disk after an `AbortSignal` aborts the search, and `minimatch` `7.0.0`–`11.0.0` can burn CPU on a crafted glob pattern. `glob` 7.2.3 is outside that range. `minimatch@3.1.5` and `brace-expansion@1.1.22` stay direct dependencies, so the older high ranges under `glob` 7 stay out.
+- `npm install` still warns that `glob@7.2.3` and `inflight@1.0.6` are deprecated. Those warnings are not the moderate advisories above. Stylus calls `glob.sync` for an `@import` path. `NA.modules.stylus`, the Stylus middleware and `webconfig.stylus` stay the same.
+- No breaking change for the CLI, config-driven apps, or the `NA.modules.*` names already exposed. `NA.modules.uglifyEs` remains.
 
 Security:
 
+- Remove the `overrides` block. An installed package's overrides and lockfile do not apply to the project that depends on it, so a fresh install of the tarball resolves only the published ranges.
+- `async` is 3.2.6. `parallel`, `each` and `map` keep the same callbacks, including `NA.modules.async`. async 2 depended on `lodash@^4.17.14`. A project whose lockfile already had `lodash@4.17.21` kept it on install, and that release is a high advisory (`4.0.0 - 4.17.23`). async 3 does not depend on lodash, so that copy is dropped.
+- Stylus stays on 0.63. Stylus 0.64 depends on `glob` 10, which `npm audit` reports as moderate, along with `minimatch` 9. Stylus 0.63 still uses `glob` 7. NodeAtlas now depends on `minimatch@3.1.5` and `brace-expansion@1.1.22`. `glob` 7 accepts `minimatch@^3.1.1` and that release accepts `brace-expansion@^1.1.7`, so a lockfile could keep `minimatch@3.1.2` (`<=3.1.3`, high) and `brace-expansion@1.1.12` (`<=1.1.20`, high). The direct versions are outside those ranges, and an install replaces the copies the lockfile had kept.
+- On-the-fly Less no longer uses `less-middleware` (it required Less 3 and `request`). Requests for a `.css` file still compile the sibling `.less` file, including `*.min.css`, with Less 4. `webconfig.less.compress`, `sourceMap` and `autoprefix` stay in place. Generated CSS and source map paths stay next to the Less file. The console error is still `LESS <type> error` plus the file, line and column. A site that only lists files in `webconfig.less.files` still gets those CSS files from Less 4, at the same paths.
+- CSS injection no longer uses `css-parse`. Top-level rules are still applied to matching elements through the same `style` assignment, including a value that contains `!important`. A rule inside `@media` or `@supports` is still not injected. Selector or value text can differ when the previous parser and PostCSS disagree.
+- Responses are still compressed with gzip, deflate or brotli (1kb threshold, same compressible types) without the `compression` package, which pinned `debug@2.6.9`.
+- Mocha is no longer installed with the repository. Mocha 11 still depends on `serialize-javascript` 6, and Mocha 12 depends on `glob` 13 and `minimatch` 10, which `npm audit` reports. `npm test` runs Mocha 12 with `npm exec` so those packages are not part of this install. `chai` stays a development dependency.
+
 - `templates/hello-vue` depends on Socket.IO 4.8. The client copied into the site is `socket.io/client-dist`, and the minified build still prepends that file to `javascripts/framework.{version}.min.js`. `NA.socket`, `io.connect` and the template events stay the same. The remaining audit finding in that template is Vue 2.6, a low ReDoS in `parseHTML`. The patched release is Vue 3, which would replace the template.
 - A Socket.IO 4 connection no longer stops the process. Express-session now receives a response object when Socket.IO does not attach one to the handshake. The session cookie name stays `nodeatlas.sid`.
+- Replace the dependency tree that `npm audit` reported as critical, high or moderate on 2.0.8.
+- Express stays on 4.22. Socket.IO moves to 4.8 because every Socket.IO 2 client still depends on `parseuri` < 2, which has no compatible patched release. The client file served by NodeAtlas (`/socket.io/socket.io.js`) is the matching 4.x client. A page that loads Socket.IO 2 itself must load Socket.IO 4 instead. `io.connect` and `NA.io` stay in place.
+- EJS 3 still accepts the 2.0 include form `<? include partials/file.htm ?>`.
+- Node.js `^20.19.0`, `^22.13.0` or `>=24` is required.
 
 Tests:
 
 - `test/test.js` no longer calls `process.exit(0)`, so the process exits with mocha's code.
 - The TestAtlas examples `all-preprocessor`, `back-set-modules`, `back-set-routes` and `back-set-sessions` already fail on 2.0.8 because they expect local modules that are not part of NodeAtlas (`express-handlebars`, `marked`, `connect-redis`). That is outside this release.
-
-## 3.0.0-beta.2 ##
-
-Security:
-
-- Replace the dependency tree that `npm audit` reported as critical, high or moderate on 2.0.8.
-- Express stays on 4.22. Socket.IO moves to 4.8 because every Socket.IO 2 client still depends on `parseuri` < 2, which has no compatible patched release. The client file served by NodeAtlas (`/socket.io/socket.io.js`) is the matching 4.x client. A page that loads Socket.IO 2 itself must load Socket.IO 4 instead. `io.connect` and `NA.io` stay in place.
-- EJS 3 still accepts the 2.0 include form `<? include partials/file.htm ?>`.
-- Node.js `^20.19.0`, `^22.13.0` or `>=24` is required.
 
 ## 2.0.8 ##
 

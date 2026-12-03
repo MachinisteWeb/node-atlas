@@ -1,14 +1,31 @@
 /* jshint node: true */
-module.exports = function (specific, template, mixin) {
-	return {
-		mixins: (mixin) ? [mixin] : undefined,
-		props: ['common', 'me'],
-		data: function () {
-			return {
-				meta: specific.meta,
-				specific: specific.contact
-			};
-		},
-		template: template
+/* global Vue */
+(function (root, factory) {
+	var create = factory();
+
+	if (typeof module === "object" && module.exports) {
+		module.exports = create;
+	} else {
+		root.helloVue = root.helloVue || {};
+		root.helloVue.contact = create;
+	}
+}(typeof self !== "undefined" ? self : this, function () {
+	return function (specific, template) {
+		return {
+			props: ["common", "me"],
+			setup: function () {
+				var meta = specific.meta;
+
+				Vue.onMounted(function () {
+					document.title = meta.title;
+				});
+
+				return {
+					meta: meta,
+					specific: specific.contact
+				};
+			},
+			template: template
+		};
 	};
-};
+}));

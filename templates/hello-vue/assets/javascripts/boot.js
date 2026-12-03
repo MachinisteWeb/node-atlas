@@ -1,12 +1,5 @@
 /* global System */
-System.config({
-	defaultExtension: true,
-	baseURL: document.getElementsByTagName("base")[0].getAttribute("href"),
-	transpiler: 'traceur',
-	map: {
-		'traceur': 'javascripts/vendor/traceur.min.js',
-		'text': 'javascripts/vendor/systemjs-plugin-text.min.js',
-		'json': 'javascripts/vendor/systemjs-plugin-json.min.js'
-	}
-});
-System.import(document.getElementById("systemjs").getAttribute("data-main"));
+var base = document.getElementsByTagName("base")[0].href,
+	main = document.getElementById("systemjs").getAttribute("data-main");
+
+System.import(new URL(main, base).href);
