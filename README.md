@@ -23,7 +23,7 @@
    - ou encore ; de la manipulation de DOM côté serveur, du debug serveur dans le navigateur, de l'HTTPs facile à mettre en place.
 - De la combinaison d'instance NodeAtlas pour des architectures basés sur le service comme l'utilisation sous forme d'API REST,
 - Tous les modules npm, middleware Express/Socket.IO, des plugins utilisables (sessions, bases de données SQL/NoSQL, répartition de charge, proxy, développement à chaud).
-- [Un guide pas à pas français et international](https://node-atlas.js.org/), avec un support communautaire sur [Gitter](https://gitter.im/NodeAtlas) (Chat) [FR](https://gitter.im/NodeAtlas/Aide)/[EN](https://gitter.im/NodeAtlas/Help).
+- [Un guide pas à pas français et international](https://node-atlas.js.org/), avec un support communautaire sur Gitter (Chat) [FR](https://app.gitter.im/#/room/#NodeAtlas_Aide:gitter.im)/[EN](https://app.gitter.im/#/room/#NodeAtlas_Help:gitter.im).
 - Des passionnés de web et de JavaScript &lt;3 !
 - Et peut-être bientôt vous ?
 
@@ -31,12 +31,12 @@
 
 ## Site officiel de NodeAtlas ##
 
-> **[Pour une documentation complète, vous pouvez vous rendre sur le site officiel de NodeAtlas](https://node-atlas.js.org/)** ([README.md mirroir ici](https://github.com/MachinisteWeb/NodeAtlas/blob/gh-pages/README.fr.md)).
+> **[Pour une documentation complète, vous pouvez vous rendre sur le site officiel de NodeAtlas](https://node-atlas.js.org/)** ([README.md mirroir ici](https://github.com/MachinisteWeb/blob/gh-pages/README.fr.md)).
 
-- [README de la v1.x](https://github.com/MachinisteWeb/NodeAtlas/blob/gh-pages/v1.x/README.fr.md).
+- [README de la v1.x](https://github.com/MachinisteWeb/blob/gh-pages/v1.x/README.fr.md).
 
-- [v1.x -> v2.x see CHANGELOG](https://github.com/NodeAtlas/node-atlas/blob/master/CHANGELOG.md).
-- [v2.x -> v3.x see CHANGELOG](https://github.com/NodeAtlas/node-atlas/blob/master/CHANGELOG.md).
+- [v1.x -> v2.x voir CHANGELOG](https://github.com/NodeAtlas/node-atlas/blob/master/CHANGELOG.md).
+- [v2.x -> v3.x voir CHANGELOG](https://github.com/NodeAtlas/node-atlas/blob/master/CHANGELOG.md).
 
 ### Exemple de sites ##
 

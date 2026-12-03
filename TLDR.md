@@ -23,7 +23,7 @@
    - and more like DOM server manipulation, back-end code debuggable into browsers, easy HTTPs to setup.
 - Combinaison of severals NodeAtlas instances for service-oriented architecture like usage as API REST,
 - All npm modules, Express.js/Socket.io middleware, plugins usable (sessions, SQL/NoSQL databases, load balancing, proxy, hot-reload).
-- [A French and International Guide step by step](https://node-atlas.js.org/english/), with a community support on [Gitter](https://gitter.im/NodeAtlas) (Chat) [EN]https://gitter.im/NodeAtlas/Help)/[FR](https://gitter.im/NodeAtlas/Aide).
+- [A French and International Guide step by step](https://node-atlas.js.org/english/), with a community support on Gitter (Chat) [EN](https://app.gitter.im/#/room/#NodeAtlas_Help:gitter.im)/[FR](https://app.gitter.im/#/room/#NodeAtlas_Aide:gitter.im).
 - Web and JavaScript &lt;3 enthusiasts!
 - And maybe you soon?
 
@@ -31,9 +31,9 @@
 
 ## NodeAtlas Official Website ##
 
-> **[For a complete documentation, you could refer to the NodeAtlas Official Website](https://node-atlas.js.org/english/)** ([Mirror README here](https://github.com/MachinisteWeb/NodeAtlas/blob/gh-pages/README.en.md)).
+> **[For a complete documentation, you could refer to the NodeAtlas Official Website](https://node-atlas.js.org/english/)** ([Mirror README here](https://github.com/MachinisteWeb/blob/gh-pages/README.en.md)).
 
-- [README for v1.x](https://github.com/MachinisteWeb/NodeAtlas/blob/gh-pages/v1.x/README.en.md).
+- [README for v1.x](https://github.com/MachinisteWeb/blob/gh-pages/v1.x/README.en.md).
 
 - [v1.x -> v2.x see CHANGELOG](https://github.com/NodeAtlas/node-atlas/blob/master/CHANGELOG.md).
 - [v2.x -> v3.x see CHANGELOG](https://github.com/NodeAtlas/node-atlas/blob/master/CHANGELOG.md).
