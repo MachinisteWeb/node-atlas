@@ -36,6 +36,7 @@
 - [README de la v1.x](https://github.com/MachinisteWeb/NodeAtlas/blob/gh-pages/v1.x/README.fr.md).
 
 - [v1.x -> v2.x see CHANGELOG](https://github.com/NodeAtlas/node-atlas/blob/master/CHANGELOG.md).
+- [v2.x -> v3.x see CHANGELOG](https://github.com/NodeAtlas/node-atlas/blob/master/CHANGELOG.md).
 
 ### Exemple de sites ##
 
