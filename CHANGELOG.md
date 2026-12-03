@@ -17,7 +17,6 @@ Security:
 - CSS injection no longer uses `css-parse`. Top-level rules are still applied to matching elements through the same `style` assignment, including a value that contains `!important`. A rule inside `@media` or `@supports` is still not injected. Selector or value text can differ when the previous parser and PostCSS disagree.
 - Responses are still compressed with gzip, deflate or brotli (1kb threshold, same compressible types) without the `compression` package, which pinned `debug@2.6.9`.
 - Mocha is no longer installed with the repository. Mocha 11 still depends on `serialize-javascript` 6, and Mocha 12 depends on `glob` 13 and `minimatch` 10, which `npm audit` reports. `npm test` runs Mocha 12 with `npm exec` so those packages are not part of this install. `chai` stays a development dependency.
-
 - `templates/hello-vue` depends on Socket.IO 4.8. The client copied into the site is `socket.io/client-dist`, and the minified build still prepends that file to `javascripts/framework.{version}.min.js`. `NA.socket`, `io.connect` and the template events stay the same. The remaining audit finding in that template is Vue 2.6, a low ReDoS in `parseHTML`. The patched release is Vue 3, which would replace the template.
 - A Socket.IO 4 connection no longer stops the process. Express-session now receives a response object when Socket.IO does not attach one to the handshake. The session cookie name stays `nodeatlas.sid`.
 - Replace the dependency tree that `npm audit` reported as critical, high or moderate on 2.0.8.
@@ -25,10 +24,7 @@ Security:
 - EJS 3 still accepts the 2.0 include form `<? include partials/file.htm ?>`.
 - Node.js `^20.19.0`, `^22.13.0` or `>=24` is required.
 
-Tests:
 
-- `test/test.js` no longer calls `process.exit(0)`, so the process exits with mocha's code.
-- The TestAtlas examples `all-preprocessor`, `back-set-modules`, `back-set-routes` and `back-set-sessions` already fail on 2.0.8 because they expect local modules that are not part of NodeAtlas (`express-handlebars`, `marked`, `connect-redis`). That is outside this release.
 
 ## 2.0.8 ##
 
