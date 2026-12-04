@@ -140,11 +140,11 @@ Features:
 - `NA#locals.routeParameters.middlewares` added.
 - `NA#assetsCopy` added.
 - `NA#stopped` added.
-- `global.NA` embty object added for isomorphic code.
+- `global.NA` empty object added for isomorphic code.
 - `NA.isClient = true` added into `node-atlas/socket.io.js` for isomorphic code.
 - `serverRelativePath` folder is created if is not exist.
 - Language `portRequiresPrivileges` is added.
-- Less and Stylus vendor autoprefix automaticly added with options `less.autoprefix` and `stylus.autoprefix`.
+- Less and Stylus vendor autoprefix automatically added with options `less.autoprefix` and `stylus.autoprefix`.
 
 Updates:
 
@@ -193,8 +193,8 @@ Updates:
 - `NA#config` become `NA#init`.
 - `NA#serverPhysicalPath` become `NA#nodeatlasPath`.
 - `NA#websitePhysicalPath` become `NA#serverPath`.
-- `NA#nodeAtlasModulePath` become `NA#nodeatlasModulesRelativePath` and become relatif to `NA#nodeatlasPath`.
-- `NA#websiteModulesPath` become `NA#serverModulesRelativePath` and become relatif to `NA#serverPath`.
+- `NA#nodeAtlasModulePath` become `NA#nodeatlasModulesRelativePath` and become relative to `NA#nodeatlasPath`.
+- `NA#websiteModulesPath` become `NA#serverModulesRelativePath` and become relative to `NA#serverPath`.
 - `--init` command become `--create`.
 - `--directory` command become `--path`.
 - `templatesPath` var become `viewsPath` var.
@@ -218,7 +218,7 @@ Updates:
 - `NA#enableStylus` become `NA#stylus`.
 - `NA#enableIndex` become `NA#index`.
 - `NA#enableForceDomain` become `NA#forceDomain`.
-- `NA#stylus.stylus` become `NA#stylus.filse`.
+- `NA#stylus.stylus` become `NA#stylus.files`.
 - `NA#less.files` become `NA#less.files`.
 - The `templates/hello-world` example is better.
 - `NA.modules.cheerio` replaced by `NA.modules.jsdom`.
@@ -240,14 +240,14 @@ Removed:
 
 Features:
 
-- Allows to do something after server was starded with callback `started` for API.
-- Allows to start a Simple Web Server in HTTPs or overload webconfig.json to start it in HTTPs with `httpSecure` in CLI or API.
+- Allows to do something after server was started with callback `started` for API.
+- Allows to start a Simple Web Server in HTTPS or overload webconfig.json to start it in HTTPS with `httpSecure` in CLI or API.
 - Allows to start a Simple Web Server with other `httpHostname` in CLI or API.
 - Allows to change NodeAtlas language used with `lang` in CLI or API.
 
 Enhancement:
 
-- Allows to start a Simple Web Server with other `httpPort` (support HTTPs) in CLI or API.
+- Allows to start a Simple Web Server with other `httpPort` (support HTTPS) in CLI or API.
 
 Updates:
 
@@ -260,7 +260,7 @@ Updates:
 
 Updates:
 
-- New README with less informations. All informations are on official Website.
+- New README with less information. All information is on official Website.
 
 
 
@@ -314,7 +314,7 @@ Bugfix:
 
 Feature:
 
--  Allows you to add dynamicly routes to webconfig with `setRoutes`.
+-  Allows you to add dynamically routes to webconfig with `setRoutes`.
 
 
 
@@ -376,7 +376,7 @@ Updates:
 
 - async	2.0.0 update.
 - express-session 1.14.0 update.
-- less-midleware 2.2.0 update.
+- less-middleware 2.2.0 update.
 - uglify-js 2.7.0 update.
 
 
@@ -393,7 +393,7 @@ Enhancement:
 
 Enhancement:
 
-- `httpSecure` not use https object if it only defined to `true` to support plateform that provide https certificate for you (e. i. Cloud9).
+- `httpSecure` not use https object if it only defined to `true` to support platform that provide https certificate for you (e.g. Cloud9).
 
 
 
@@ -418,7 +418,7 @@ Updates:
 Updates:
 
 - New async version.
-- Less informations on NodeAtlas index bootstrap page.
+- Less information on NodeAtlas index bootstrap page.
 
 
 
@@ -442,7 +442,7 @@ Bugfix:
 
 Updates:
 
-- Less-Midleware 2.1.0 update.
+- Less-Middleware 2.1.0 update.
 
 
 ## 1.2.2 ##
@@ -564,7 +564,7 @@ Updates:
 
 Updates:
 
-- Expose `currentRouteName` value for know the key of route if a key is setted.
+- Expose `currentRouteName` value for know the key of route if a key is set.
 
 
 ## 0.45.1 ##
@@ -705,7 +705,7 @@ Documentation:
 
 Features:
 
-- Allow you to desactivate HTML generation even if a `generatesRelativePath` directory exist.
+- Allow you to deactivate HTML generation even if a `generatesRelativePath` directory exist.
 - `indexPage` property become `enableIndex`.
 
 Documentation:
@@ -718,7 +718,7 @@ Documentation:
 
 Bugfixes:
 
-- Bad type for javascriptBundlesEnable, stylesheetsBundlesEnable, javascriptBundlesBeforeResponse, stylesheetsBundlesBeforeResponse and autoGenerate. Setted to boolean, not string.
+- Bad type for javascriptBundlesEnable, stylesheetsBundlesEnable, javascriptBundlesBeforeResponse, stylesheetsBundlesBeforeResponse and autoGenerate. Set to boolean, not string.
 
 
 
@@ -763,7 +763,7 @@ Bugfixes:
 
 Bugfixes:
 
-- Because of HTTPs implementation, Simple Server Mode return an error. It's fixed.
+- Because of HTTPS implementation, Simple Server Mode return an error. It's fixed.
 
 
 
@@ -771,7 +771,7 @@ Bugfixes:
 
 Bugfixes:
 
-- Because of HTTPs implementation, Simple Server Mode return an error. Tests.
+- Because of HTTPS implementation, Simple Server Mode return an error. Tests.
 
 
 
@@ -779,7 +779,7 @@ Bugfixes:
 
 Bugfixes:
 
-- Because of HTTPs implementation, Simple Server Mode return an error. Tests.
+- Because of HTTPS implementation, Simple Server Mode return an error. Tests.
 
 
 
@@ -803,11 +803,11 @@ Bugfixes:
 
 Features:
 
-- Easilly support HTTPs protocol (and WSs prococol) with webconfig.
+- Easily support HTTPS protocol (and WSS protocol) with webconfig.
 
 Documentation:
 
-- Explain how to activate HTTPs.
+- Explain how to activate HTTPS.
 
 
 
@@ -870,7 +870,7 @@ Documentation:
 
 Features:
 
-- The `--run` opition become the `--browse` option and `-r` become `-b`.
+- The `--run` option become the `--browse` option and `-r` become `-b`.
 - Adding of `--browse [subpath]`.
 
 Documentation:
