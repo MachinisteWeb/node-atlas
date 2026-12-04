@@ -13,7 +13,7 @@
 		<meta name="og:image" content="https://node-atlas.js.org/media/images/min/logo-big.png">
 		<meta name="og:locale" content="fr-fr">
 		<meta name="og:type" content="website">
-		<meta name="og:updated_time" content="1796391136546">
+		<meta name="og:updated_time" content="1796391882466">
 
 		<meta name="robots" content="index, follow">
 
@@ -930,7 +930,7 @@ exports.setRoutes = function (next) {
 
     // On redonne la main à NodeAtlas pour la suite.
     next();
-};</code></pre><h3 id="echanges-websockets">Échanges WebSockets</h3><p>Afin de conserver une liaison ouverte entre la partie cliente et la partie serveur de vos applications, NodeAtlas utilise <a href="http://socket.io/">Socket.IO</a> dont vous trouverez plus de détail sur le site officiel.</p><p>Grâce à cela, vous pourrez changer des informations en temps réel sur votre page, mais également sur toutes les autres pages ouvertes à travers tous les autres navigateurs.</p><p>Avec l'ensemble de fichier suivant :</p><pre><code class="language-txt">├─ assets/
+};</code></pre><h3 id="echanges-websockets">Échanges WebSockets</h3><p>Afin de conserver une liaison ouverte entre la partie cliente et la partie serveur de vos applications, NodeAtlas utilise <a href="http://socket.io/">Socket.IO</a> 4 dont vous trouverez plus de détail sur le site officiel. Le fichier <code>/socket.io/socket.io.js</code> servi par NodeAtlas est ce client.</p><p>Grâce à cela, vous pourrez changer des informations en temps réel sur votre page, mais également sur toutes les autres pages ouvertes à travers tous les autres navigateurs.</p><p>Avec l'ensemble de fichier suivant :</p><pre><code class="language-txt">├─ assets/
 │  └─ javascripts/
 │     └─ index.js
 ├─ controllers/

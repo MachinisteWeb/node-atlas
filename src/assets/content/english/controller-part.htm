@@ -578,7 +578,7 @@ exports.setRoutes = function (next) {
 
     // We do next steps.
     next();
-};</code></pre><h3 id="websockets-exchanges">Websockets Exchanges</h3><p>To keep a link between client-side and server-side part of the website, NodeAtlas use <a href="http://socket.io/">Socket.IO</a> (more details on official website).</p><p>Thanks to this, you could change in real-time data on your page, but also change data from another tabs or browsers.</p><p>With this following files:</p><pre><code class="language-txt">├─ assets/
+};</code></pre><h3 id="websockets-exchanges">Websockets Exchanges</h3><p>To keep a link between client-side and server-side part of the website, NodeAtlas use <a href="http://socket.io/">Socket.IO</a> 4 (more details on official website). The <code>/socket.io/socket.io.js</code> file served by NodeAtlas is that client.</p><p>Thanks to this, you could change in real-time data on your page, but also change data from another tabs or browsers.</p><p>With this following files:</p><pre><code class="language-txt">├─ assets/
 │  └─ javascripts/
 │     └─ index.js
 ├─ controllers/

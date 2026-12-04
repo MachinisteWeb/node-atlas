@@ -3090,7 +3090,7 @@ exports.setRoutes = function (next) {
 
 ### Échanges WebSockets ###
 
-Afin de conserver une liaison ouverte entre la partie cliente et la partie serveur de vos applications, NodeAtlas utilise [Socket.IO](http://socket.io/) dont vous trouverez plus de détail sur le site officiel.
+Afin de conserver une liaison ouverte entre la partie cliente et la partie serveur de vos applications, NodeAtlas utilise [Socket.IO](http://socket.io/) 4 dont vous trouverez plus de détail sur le site officiel. Le fichier `/socket.io/socket.io.js` servi par NodeAtlas est ce client.
 
 Grâce à cela, vous pourrez changer des informations en temps réel sur votre page, mais également sur toutes les autres pages ouvertes à travers tous les autres navigateurs.
 
