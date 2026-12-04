@@ -6,7 +6,7 @@ Updates:
 - Socket.IO 2 become Socket.IO 4.8. A page that loads the Socket.IO 2 client must load Socket.IO 4. `io.connect` and `NA.io` stay in place.
 - The file served at `/socket.io/socket.io.js` is the Socket.IO 4 client.
 - A Socket.IO 4 handshake no longer stops the process when it has no response object.
-- `uglify-es` become `uglify-js` 3.19.3. `NA.modules.uglifyEs` exposes that module.
+- `uglify-es` become `uglify-js` 3.19.3. `NA.modules.uglifyJs` exposes that module. `NA.modules.uglifyEs` stays as an alias.
 - `async` become 3.2.6.
 - On-the-fly Less no longer uses `less-middleware`. A `.css` request compiles the sibling `.less` file with Less 4, including `*.min.css`.
 - CSS injection no longer uses `css-parse`. Selector or value text can differ.
