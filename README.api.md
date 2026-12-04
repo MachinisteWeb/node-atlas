@@ -10,7 +10,7 @@ NodeAtlas is an npm module (`node-atlas`) which have dependencies for work. To u
 
 ### The Module ###
 
-NodeAtlas is an npm module (`node-atlas`) which have dependencies for work. [All dependencies used by it are listed here](./module-node-atlas.html/). For each module, an explanation is available. This is for example [Express](./NA_modules.external_express.html) module explanation, [Socket.IO](./NA_modules.external_socketio.html) module explanation or [EJS](./NA_modules.external_ejs.html) module explanation. You can see all modules in `Modules` and `Externals` section.
+NodeAtlas is an npm module (`node-atlas`) which have dependencies for work. [All dependencies used by it are listed here](./module-node-atlas.html/). For each module, an explanation is available. This is for example [Express](./NA_modules.external_express.html) module explanation, [Socket.IO](./NA_modules.external_socketio.html) module explanation or [EJS](./external-ejs.html) module explanation. You can see all modules in `Modules` and `Externals` section.
 
 #### The Classe ####
 
@@ -74,7 +74,7 @@ NodeAtlas est un module npm qui repose lui-même sur divers module npm. Afin de 
 
 ### Le module ###
 
-NodeAtlas est un module npm (`node-atlas`) qui a des dépendances pour fonctionner. [L'intégralité des dépendances utilisées est listés ici](./module-node-atlas.html/). Pour chaque module, une explication est disponible. Voici par exemple celle des modules [Express](./NA_modules.external_express.html), [Socket.IO](./NA_modules.external_socketio.html) ou [EJS](./NA_modules.external_ejs.html). Vous pourrez consulter ces modules dans les sections `Modules` et `Externals`.
+NodeAtlas est un module npm (`node-atlas`) qui a des dépendances pour fonctionner. [L'intégralité des dépendances utilisées est listés ici](./module-node-atlas.html/). Pour chaque module, une explication est disponible. Voici par exemple celle des modules [Express](./NA_modules.external_express.html), [Socket.IO](./NA_modules.external_socketio.html) ou [EJS](./external-ejs.html). Vous pourrez consulter ces modules dans les sections `Modules` et `Externals`.
 
 #### La classe ####
 

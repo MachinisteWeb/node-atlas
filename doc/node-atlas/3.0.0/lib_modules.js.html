@@ -33,7 +33,7 @@
 
 /**
  * Require all native modules from Node.js API required by NodeAtlas and set them into `NA#modules`.
- * @publics
+ * @public
  * @function initNodeModules
  * @memberOf NA#
  * @this NA
@@ -69,11 +69,11 @@ exports.initNodeModules = function () {
 	NA.modules.http = require("http");
 
 	/**
-	 * Allow you to use many features of the HTTPs protocol.
+	 * Allow you to use many features of the HTTPS protocol.
 	 * @alias https
 	 * @type {Object}
 	 * @memberOf NA#modules
-	 * @see {@link http://nodejs.org/api/https.html HTTPs}
+	 * @see {@link http://nodejs.org/api/https.html HTTPS}
 	 */
 	NA.modules.https = require("https");
 
@@ -147,7 +147,7 @@ function loadServerModules(NA) {
 	 * @function compress
 	 * @memberOf NA#modules
 	 */
-	NA.modules.compress = require("./compress");
+	NA.modules.compress = require("./vendor/compress");
 
 	/**
 	 * A command tool for run NodeAtlas as CLI.
@@ -178,14 +178,6 @@ function loadServerModules(NA) {
  */
 function loadHtmlModules(NA) {
 
-	/**
-	 * EJS cleans the HTML out of your JavaScript with client side templates.
-	 * @alias ejs
-	 * @type {Object}
-	 * @memberOf NA#modules
-	 * @external ejs
-	 * @see {@link http://www.embeddedjs.com/ EJS}
-	 */
 	var ejs = require("ejs"),
 		compile = ejs.compile;
 
@@ -205,6 +197,15 @@ function loadHtmlModules(NA) {
 
 		return compile.call(this, template, options);
 	};
+
+	/**
+	 * EJS cleans the HTML out of your JavaScript with client side templates.
+	 * @alias ejs
+	 * @type {Object}
+	 * @memberOf NA#modules
+	 * @external ejs
+	 * @see {@link http://www.embeddedjs.com/ EJS}
+	 */
 	NA.modules.ejs = ejs;
 
 	/**
@@ -285,13 +286,31 @@ function loadUtilsModules(NA) {
 }
 
 /**
- * Load all NPM modules for preproccessing, minification, obfuscation and optimization.
+ * Load all NPM modules for preprocessing, minification, obfuscation and optimization.
  * @private
  * @function loadOptimizationsModules
- * @memberOf NA#
+ * @memberOf NA~
  * @param {NA} NA NodeAtlas instance.
  */
  function loadOptimizationsModules(NA) {
+
+	/**
+	 * Transform CSS with plugins.
+	 * @function postcss
+	 * @memberOf NA#modules
+	 * @external postcss
+	 * @see {@link https://www.npmjs.com/package/postcss postcss}
+	 */
+	NA.modules.postcss = require("postcss");
+
+	/**
+	 * Add vendor prefixes to CSS rules.
+	 * @function autoprefixer
+	 * @memberOf NA#modules
+	 * @external autoprefixer
+	 * @see {@link https://www.npmjs.com/package/autoprefixer autoprefixer}
+	 */
+	NA.modules.autoprefixer = require("autoprefixer");
 
 	/**
 	 * Parse CSS into the stylesheet shape used by CSS injection.
@@ -302,7 +321,7 @@ function loadUtilsModules(NA) {
 	 * @returns {{stylesheet: {rules: Array.&lt;Object>}}} Parsed rules.
 	 */
 	NA.modules.cssParse = function (css) {
-		var postcss = require("postcss"),
+		var postcss = NA.modules.postcss,
 			root = postcss.parse(css),
 			rules = [];
 
@@ -361,10 +380,10 @@ function loadUtilsModules(NA) {
 	NA.modules.uglifyEs = require("uglify-js");
 
 	/**
-	 * Same module as {@link NA#modules.uglifyEs}.
+	 * Same module as {@link NA#modules.external:uglify-js uglifyEs}.
 	 * @function uglifyJs
 	 * @memberOf NA#modules
-	 * @see NA#modules.uglifyEs
+	 * @see NA#modules.external:uglify-js
 	 */
 	NA.modules.uglifyJs = NA.modules.uglifyEs;
 
@@ -375,8 +394,8 @@ function loadUtilsModules(NA) {
 	 * @returns {string} Prefixed CSS.
 	 */
 	function prefixCss(css) {
-		var postcss = require("postcss"),
-			autoprefixer = require("autoprefixer");
+		var postcss = NA.modules.postcss,
+			autoprefixer = NA.modules.autoprefixer;
 
 		return postcss([autoprefixer()]).process(String(css)).css;
 	}
@@ -423,11 +442,6 @@ function loadUtilsModules(NA) {
 	 */
 	NA.modules.stylus = require("stylus");
 
-	/**
-	 * Less plugin with the same call shape as `less-plugin-autoprefix`.
-	 * @alias prefixLess
-	 * @memberOf NA#modules
-	 */
 	function PrefixLess() {}
 	PrefixLess.prototype.minVersion = [3, 0, 0];
 	PrefixLess.prototype.install = function (less, pluginManager) {
@@ -437,6 +451,12 @@ function loadUtilsModules(NA) {
 			}
 		});
 	};
+
+	/**
+	 * Less plugin with the same call shape as `less-plugin-autoprefix`.
+	 * @function prefixLess
+	 * @memberOf NA#modules
+	 */
 	NA.modules.prefixLess = PrefixLess;
 
 	/**
@@ -475,13 +495,13 @@ exports.initNpmModules = function () {
 </div>
 
 <nav>
-    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-node-atlas.html">node-atlas</a></li></ul><h3>Externals</h3><ul><li><a href="external-async.html">async</a></li><li><a href="external-commander.html">commander</a></li><li><a href="external-ejs.html">ejs</a></li><li><a href="external-jsdom.html">jsdom</a></li><li><a href="external-less.html">less</a></li><li><a href="external-pug.html">pug</a></li><li><a href="NA_modules.external_body-parser.html">body-parser</a></li><li><a href="NA_modules.external_clean-css.html">clean-css</a></li><li><a href="NA_modules.external_cookie-parser.html">cookie-parser</a></li><li><a href="NA_modules.external_copy-dir.html">copy-dir</a></li><li><a href="NA_modules.external_express.html">express</a></li><li><a href="NA_modules.external_express-session.html">express-session</a></li><li><a href="NA_modules.external_extend.html">extend</a></li><li><a href="NA_modules.external_mkpath.html">mkpath</a></li><li><a href="NA_modules.external_opn.html">opn</a></li><li><a href="NA_modules.external_socketio.html">socketio</a></li><li><a href="NA_modules.external_stylus.html">stylus</a></li><li><a href="NA_modules.external_uglify-js.html">uglify-js</a></li></ul><h3>Namespaces</h3><ul><li><a href="less.html">less</a></li><li><a href="NA_controllers%255B%255D.html">controllers[]</a></li><li><a href="NA_locals.html">locals</a></li><li><a href="NA_modules.html">modules</a></li><li><a href="NA_webconfig.html">webconfig</a></li><li><a href="NA_locals.html">routeParameters</a></li><li><a href="stylus.html">stylus</a></li></ul><h3>Classes</h3><ul><li><a href="NA.html">NA</a></li></ul>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-node-atlas.html">node-atlas</a></li></ul><h3>Externals</h3><ul><li><a href="external-async.html">async</a></li><li><a href="external-commander.html">commander</a></li><li><a href="external-ejs.html">ejs</a></li><li><a href="external-jsdom.html">jsdom</a></li><li><a href="external-less.html">less</a></li><li><a href="external-pug.html">pug</a></li><li><a href="NA_modules.external_autoprefixer.html">autoprefixer</a></li><li><a href="NA_modules.external_body-parser.html">body-parser</a></li><li><a href="NA_modules.external_clean-css.html">clean-css</a></li><li><a href="NA_modules.external_cookie-parser.html">cookie-parser</a></li><li><a href="NA_modules.external_copy-dir.html">copy-dir</a></li><li><a href="NA_modules.external_express.html">express</a></li><li><a href="NA_modules.external_express-session.html">express-session</a></li><li><a href="NA_modules.external_extend.html">extend</a></li><li><a href="NA_modules.external_mkpath.html">mkpath</a></li><li><a href="NA_modules.external_opn.html">opn</a></li><li><a href="NA_modules.external_postcss.html">postcss</a></li><li><a href="NA_modules.external_socketio.html">socketio</a></li><li><a href="NA_modules.external_stylus.html">stylus</a></li><li><a href="NA_modules.external_uglify-js.html">uglify-js</a></li></ul><h3>Namespaces</h3><ul><li><a href="less.html">less</a></li><li><a href="NA_controllers%255B%255D.html">controllers[]</a></li><li><a href="NA_locals.html">locals</a></li><li><a href="NA_modules.html">modules</a></li><li><a href="NA_webconfig.html">webconfig</a></li><li><a href="NA_locals.html">routeParameters</a></li><li><a href="stylus.html">stylus</a></li></ul><h3>Classes</h3><ul><li><a href="NA.html">NA</a></li></ul>
 </nav>
 
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 3.6.7</a> on Fri Dec 04 2026 13:53:38 GMT+0100 (Central European Standard Time)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 3.6.7</a> on Fri Dec 04 2026 17:02:57 GMT+0100 (Central European Standard Time)
 </footer>
 
 <script> prettyPrint(); </script>

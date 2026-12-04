@@ -61,6 +61,7 @@ var command = [
 	"npx --yes jsdoc@3.6.7",
 	"--package " + JSON.stringify(tempPackagePath),
 	"../node-atlas/index.js",
+	"../node-atlas/lib/node-atlas.js",
 	"../node-atlas/bin/node-atlas.js",
 	"../node-atlas/lib/init.js",
 	"../node-atlas/lib/modules.js",
@@ -76,7 +77,11 @@ var command = [
 	"--private"
 ].join(" ");
 
-exec(command, { cwd: __dirname, maxBuffer: 10 * 1024 * 1024 }, function (err, stdout, stderr) {
+var env = Object.assign({}, process.env);
+
+env.NODE_OPTIONS = (env.NODE_OPTIONS ? env.NODE_OPTIONS + " " : "") + "--disable-warning=DEP0040";
+
+exec(command, { cwd: __dirname, env: env, maxBuffer: 10 * 1024 * 1024 }, function (err, stdout, stderr) {
 	fs.unlinkSync(tempPackagePath);
 	console.log("Documentation generation progress...");
 	if (stdout) {

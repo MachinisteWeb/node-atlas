@@ -80,7 +80,7 @@ exports.afterNewProject = null;
 exports.afterRunning = null;
 
 /**
- * Represent the function called after the server was stoped.
+ * Represent the function called after the server was stopped.
  * @private
  * @alias afterClosing
  * @type {Object}
@@ -96,7 +96,7 @@ exports.afterClosing = null;
  * @this NA
  * @param {Object} options CLI Parameters as JSON object.
  * @example require('node-atlas')().init({
- *     webconfig: "webconfig.alternatif.json",
+ *     webconfig: "webconfig.alternative.json",
  *     httpPort: 7778,
  *     generate: true,
  *     browse: true
@@ -144,13 +144,13 @@ exports.generated = function (callback) {
  * @function created
  * @memberOf NA#
  * @this NA
- * @param {function} callback Instruction to execute after server was started.
+ * @param {function} callback Instruction to execute after a project was created.
  * @example require('node-atlas')().created(function () {
- *     // Run a server...
+ *     // Project files have been copied...
  *     // or
  *     // ...
  * }).run({
- *     generate: true
+ *     create: "hello-world"
  * });
  * @return {Object} The NA instance for chained functions.
  */
@@ -220,8 +220,8 @@ exports.changeLanguage = function (next) {
 	var NA = this,
 		fs = NA.modules.fs,
 		path = NA.modules.path,
-		source = path.join(__dirname, "..", "languages", NA.configuration.lang + ".json"),
-		dest = path.join(__dirname, "..", "languages", NA.cliLanguage + ".json");
+		source = path.join(__dirname, "locales", NA.configuration.lang + ".json"),
+		dest = path.join(__dirname, "locales", NA.cliLanguage + ".json");
 
 	if (NA.configuration.lang) {
 		fs.readFile(source, "utf-8", function (error, file) {
@@ -395,7 +395,7 @@ exports.close = function () {
  * @this NA
  * @param {Object} options CLI Parameters as JSON object.
  * @example require('node-atlas').run({
- *        webconfig: "webconfig.alternatif.json",
+ *        webconfig: "webconfig.alternative.json",
  *        httpPort: 7778,
  *        generate: true
  * });
@@ -418,13 +418,13 @@ exports.run = function (options) {
 </div>
 
 <nav>
-    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-node-atlas.html">node-atlas</a></li></ul><h3>Externals</h3><ul><li><a href="external-async.html">async</a></li><li><a href="external-commander.html">commander</a></li><li><a href="external-ejs.html">ejs</a></li><li><a href="external-jsdom.html">jsdom</a></li><li><a href="external-less.html">less</a></li><li><a href="external-pug.html">pug</a></li><li><a href="NA_modules.external_body-parser.html">body-parser</a></li><li><a href="NA_modules.external_clean-css.html">clean-css</a></li><li><a href="NA_modules.external_cookie-parser.html">cookie-parser</a></li><li><a href="NA_modules.external_copy-dir.html">copy-dir</a></li><li><a href="NA_modules.external_express.html">express</a></li><li><a href="NA_modules.external_express-session.html">express-session</a></li><li><a href="NA_modules.external_extend.html">extend</a></li><li><a href="NA_modules.external_mkpath.html">mkpath</a></li><li><a href="NA_modules.external_opn.html">opn</a></li><li><a href="NA_modules.external_socketio.html">socketio</a></li><li><a href="NA_modules.external_stylus.html">stylus</a></li><li><a href="NA_modules.external_uglify-js.html">uglify-js</a></li></ul><h3>Namespaces</h3><ul><li><a href="less.html">less</a></li><li><a href="NA_controllers%255B%255D.html">controllers[]</a></li><li><a href="NA_locals.html">locals</a></li><li><a href="NA_modules.html">modules</a></li><li><a href="NA_webconfig.html">webconfig</a></li><li><a href="NA_locals.html">routeParameters</a></li><li><a href="stylus.html">stylus</a></li></ul><h3>Classes</h3><ul><li><a href="NA.html">NA</a></li></ul>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-node-atlas.html">node-atlas</a></li></ul><h3>Externals</h3><ul><li><a href="external-async.html">async</a></li><li><a href="external-commander.html">commander</a></li><li><a href="external-ejs.html">ejs</a></li><li><a href="external-jsdom.html">jsdom</a></li><li><a href="external-less.html">less</a></li><li><a href="external-pug.html">pug</a></li><li><a href="NA_modules.external_autoprefixer.html">autoprefixer</a></li><li><a href="NA_modules.external_body-parser.html">body-parser</a></li><li><a href="NA_modules.external_clean-css.html">clean-css</a></li><li><a href="NA_modules.external_cookie-parser.html">cookie-parser</a></li><li><a href="NA_modules.external_copy-dir.html">copy-dir</a></li><li><a href="NA_modules.external_express.html">express</a></li><li><a href="NA_modules.external_express-session.html">express-session</a></li><li><a href="NA_modules.external_extend.html">extend</a></li><li><a href="NA_modules.external_mkpath.html">mkpath</a></li><li><a href="NA_modules.external_opn.html">opn</a></li><li><a href="NA_modules.external_postcss.html">postcss</a></li><li><a href="NA_modules.external_socketio.html">socketio</a></li><li><a href="NA_modules.external_stylus.html">stylus</a></li><li><a href="NA_modules.external_uglify-js.html">uglify-js</a></li></ul><h3>Namespaces</h3><ul><li><a href="less.html">less</a></li><li><a href="NA_controllers%255B%255D.html">controllers[]</a></li><li><a href="NA_locals.html">locals</a></li><li><a href="NA_modules.html">modules</a></li><li><a href="NA_webconfig.html">webconfig</a></li><li><a href="NA_locals.html">routeParameters</a></li><li><a href="stylus.html">stylus</a></li></ul><h3>Classes</h3><ul><li><a href="NA.html">NA</a></li></ul>
 </nav>
 
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 3.6.7</a> on Fri Dec 04 2026 13:53:38 GMT+0100 (Central European Standard Time)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 3.6.7</a> on Fri Dec 04 2026 17:02:57 GMT+0100 (Central European Standard Time)
 </footer>
 
 <script> prettyPrint(); </script>

@@ -158,7 +158,7 @@ exports.prepareRenderLanguage = function (locals, request, response, next) {
 	var NA = this;
 
 	/**
-	 * Expose the current language code for the page if setted else expose the global if setted.
+	 * Expose the current language code for the page if set else expose the global if set.
 	 * @public
 	 * @alias languageCode
 	 * @type {string}
@@ -387,7 +387,7 @@ exports.prepareRenderVariation = function (locals, request, response, next) {
 		}
 	], function () {
 
-		/* Nexts Step for render. */
+		/* Next step for render. */
 		NA.prepareHeaders(locals, request, response, next);
 	});
 };
@@ -473,10 +473,10 @@ exports.prepareHeaders = function (locals, request, response, next) {
 		/**
 		 * Headers value used for respond with this page.
 		 * @public
-		 * @alias mimeType
-		 * @type {string}
+		 * @alias headers
+		 * @type {Object}
 		 * @memberOf NA#locals.routeParameters
-		 * @default "text/html"
+		 * @default {}
 		 */
 		headers = locals.routeParameters.headers || {};
 
@@ -489,7 +489,7 @@ exports.prepareHeaders = function (locals, request, response, next) {
 		manageHeaders(NA, headers, response);
 	}
 
-	/* Nexts Step for render. */
+	/* Next step for render. */
 	next(locals, request, response);
 };
 
@@ -574,7 +574,7 @@ exports.changeVariationsSpecific = function (locals, request, response, next) {
 };
 
 /**
- * Prepare the choosen engine to parse view.
+ * Prepare the chosen engine to parse view.
  * @private
  * @function prepareEngineProcess
  * @memberOf NA~
@@ -645,7 +645,7 @@ function prepareEngineProcess(NA, locals, response, next) {
 function engineProcess(NA, view, engine, locals, response, next) {
 	if (NA.webconfig.engine) {
 
-		/* Transform from any engine but globaly. */
+		/* Transform from any engine but globally. */
 		response.render(view, locals, function (err, data) {
 			if (err) {
 				data = err.toString();
@@ -657,7 +657,7 @@ function engineProcess(NA, view, engine, locals, response, next) {
 		/* Open the template file */
 		NA.openView(locals.routeParameters, view, function (data) {
 
-			/* Transform ejs/pug data and inject incduded file. */
+			/* Transform ejs/pug data and inject included file. */
 			try {
 				data = engine.render(data, locals);
 			} catch (err) {
@@ -709,10 +709,10 @@ exports.changeDomCommon = function (locals, request, response, next) {
 				typeof NA.controllers[NA.webconfig.controller].changeDom !== 'undefined') {
 
 					/**
-					 * Generate a virtual DOM to use jQuery on it.
+					 * Generate a virtual DOM from the current HTML.
 					 * @function virtualDom
 					 * @memberOf NA#locals
-					 * @returns {Object} The $ object to manipulate the virtual DOM.
+					 * @returns {Object} The jsdom `JSDOM` instance for the current HTML.
 					 */
 					locals.virtualDom = function () {
 						var jsdom = NA.modules.jsdom;
@@ -732,8 +732,8 @@ exports.changeDomCommon = function (locals, request, response, next) {
 					NA.controllers[NA.webconfig.controller].changeDom.call(NA,
 
 					/**
-					 * Next steps after changeDomSpecific is done.
-					 * @callback changeDomSpecific~callback
+					 * Next steps after changeDom is done.
+					 * @callback changeDom~callback
 					 * @param {Object} dom DOM with modifications.
 					 */
 					function (dom) {
@@ -770,7 +770,7 @@ exports.changeDomSpecific = function (locals, request, response, next) {
 				return new jsdom.JSDOM(data);
 			};
 
-			/** Use the `NA.controllers[&lt;controller>].changeVariations(...)` function if set... */
+			/** Use the `NA.controllers[&lt;controller>].changeDom(...)` function if set... */
 			NA.controllers[locals.routeParameters.controller].changeDom.call(NA, function (dom) {
 				if (typeof dom === "object") {
 					locals.dom = dom.serialize();
@@ -874,13 +874,13 @@ exports.renderTemplate = function (data, locals, request, response, next) {
 </div>
 
 <nav>
-    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-node-atlas.html">node-atlas</a></li></ul><h3>Externals</h3><ul><li><a href="external-async.html">async</a></li><li><a href="external-commander.html">commander</a></li><li><a href="external-ejs.html">ejs</a></li><li><a href="external-jsdom.html">jsdom</a></li><li><a href="external-less.html">less</a></li><li><a href="external-pug.html">pug</a></li><li><a href="NA_modules.external_body-parser.html">body-parser</a></li><li><a href="NA_modules.external_clean-css.html">clean-css</a></li><li><a href="NA_modules.external_cookie-parser.html">cookie-parser</a></li><li><a href="NA_modules.external_copy-dir.html">copy-dir</a></li><li><a href="NA_modules.external_express.html">express</a></li><li><a href="NA_modules.external_express-session.html">express-session</a></li><li><a href="NA_modules.external_extend.html">extend</a></li><li><a href="NA_modules.external_mkpath.html">mkpath</a></li><li><a href="NA_modules.external_opn.html">opn</a></li><li><a href="NA_modules.external_socketio.html">socketio</a></li><li><a href="NA_modules.external_stylus.html">stylus</a></li><li><a href="NA_modules.external_uglify-js.html">uglify-js</a></li></ul><h3>Namespaces</h3><ul><li><a href="less.html">less</a></li><li><a href="NA_controllers%255B%255D.html">controllers[]</a></li><li><a href="NA_locals.html">locals</a></li><li><a href="NA_modules.html">modules</a></li><li><a href="NA_webconfig.html">webconfig</a></li><li><a href="NA_locals.html">routeParameters</a></li><li><a href="stylus.html">stylus</a></li></ul><h3>Classes</h3><ul><li><a href="NA.html">NA</a></li></ul>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-node-atlas.html">node-atlas</a></li></ul><h3>Externals</h3><ul><li><a href="external-async.html">async</a></li><li><a href="external-commander.html">commander</a></li><li><a href="external-ejs.html">ejs</a></li><li><a href="external-jsdom.html">jsdom</a></li><li><a href="external-less.html">less</a></li><li><a href="external-pug.html">pug</a></li><li><a href="NA_modules.external_autoprefixer.html">autoprefixer</a></li><li><a href="NA_modules.external_body-parser.html">body-parser</a></li><li><a href="NA_modules.external_clean-css.html">clean-css</a></li><li><a href="NA_modules.external_cookie-parser.html">cookie-parser</a></li><li><a href="NA_modules.external_copy-dir.html">copy-dir</a></li><li><a href="NA_modules.external_express.html">express</a></li><li><a href="NA_modules.external_express-session.html">express-session</a></li><li><a href="NA_modules.external_extend.html">extend</a></li><li><a href="NA_modules.external_mkpath.html">mkpath</a></li><li><a href="NA_modules.external_opn.html">opn</a></li><li><a href="NA_modules.external_postcss.html">postcss</a></li><li><a href="NA_modules.external_socketio.html">socketio</a></li><li><a href="NA_modules.external_stylus.html">stylus</a></li><li><a href="NA_modules.external_uglify-js.html">uglify-js</a></li></ul><h3>Namespaces</h3><ul><li><a href="less.html">less</a></li><li><a href="NA_controllers%255B%255D.html">controllers[]</a></li><li><a href="NA_locals.html">locals</a></li><li><a href="NA_modules.html">modules</a></li><li><a href="NA_webconfig.html">webconfig</a></li><li><a href="NA_locals.html">routeParameters</a></li><li><a href="stylus.html">stylus</a></li></ul><h3>Classes</h3><ul><li><a href="NA.html">NA</a></li></ul>
 </nav>
 
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 3.6.7</a> on Fri Dec 04 2026 13:53:38 GMT+0100 (Central European Standard Time)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 3.6.7</a> on Fri Dec 04 2026 17:02:57 GMT+0100 (Central European Standard Time)
 </footer>
 
 <script> prettyPrint(); </script>

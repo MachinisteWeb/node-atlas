@@ -59,7 +59,7 @@ exports.initRequiredVars = function () {
 	 * @type {Object}
 	 * @memberOf NA#
 	 */
-	NA.cliLabels = require("../languages/" + NA.cliLanguage + ".json");
+	NA.cliLabels = require("./locales/" + NA.cliLanguage + ".json");
 
 	/**
 	 * OS absolute path which contains NodeAtlas folders and files.
@@ -134,7 +134,7 @@ exports.initCliConfiguration = function () {
 		/* Version of NodeAtlas currently in use with `--version` option. */
 		.version(NA.version)
 
-		/* Automaticly run default browser with `--browse` options. If a param is setted, the param is added to the and of url. */
+		/* Automatically run default browser with `--browse` options. If a param is set, the param is added to the end of url. */
 		.option(NA.cliLabels.commander.browse.command, NA.cliLabels.commander.browse.description, String)
 
 		/* Target the directory in which website and NodeAtlas will be running. */
@@ -158,14 +158,14 @@ exports.initCliConfiguration = function () {
 		/* Copy all data from `test/&lt;project-name>` from NodeAtlas package to current directory. */
 		.option(NA.cliLabels.commander.create.command, NA.cliLabels.commander.create.description)
 
-		/* Start the server with HTTPs Protocol. */
+		/* Start the server with HTTPS Protocol. */
 		.option(NA.cliLabels.commander.httpSecure.command, NA.cliLabels.commander.httpSecure.description)
 
 		/* Change language used by NodeAtlas. */
 		.option(NA.cliLabels.commander.lang.command, NA.cliLabels.commander.lang.description)
 		.parse(process.argv);
 
-	/* `NA#configuration.xxx` setted from `--xxx`. */
+	/* `NA#configuration.xxx` set from `--xxx`. */
 	for (i = 0; i &lt; commands.length; i++) {
 		if (commander[commands[i]]) {
 			NA.configuration[commands[i]] = commander[commands[i]];
@@ -197,7 +197,7 @@ exports.initRequiredNpmModulesVars = function () {
 		NA.serverPath = path.join(process.cwd(), "/");
 	} else {
 
-		/* `NA#serverPath` setted from CLI command parameters or API configuration options. */
+		/* `NA#serverPath` set from CLI command parameters or API configuration options. */
 		NA.serverPath = path.join(NA.configuration.path, "/");
 	}
 
@@ -211,20 +211,20 @@ exports.initRequiredNpmModulesVars = function () {
 	 */
 	NA.webconfigName = "webconfig.json";
 
-	/* `webconfigName` manually setted value with `NA#config`. */
+	/* `webconfigName` manually set value with `NA#config`. */
 	if (NA.configuration.webconfig) {
 		NA.webconfigName = NA.configuration.webconfig;
 	}
 };
 
 /**
- * Decide to run a « Simple Web Server » or a « With Weconfig Server » depending to webconfig opening success.
- * If webconfig is correctly openned, the `NA#createWebconfig` and `callback` function will be run, else, just `NA#simpleWebServer` will be run.
+ * Decide to run a « Simple Web Server » or a « With Webconfig Server » depending to webconfig opening success.
+ * If webconfig is correctly opened, the `NA#createWebconfig` and `callback` function will be run, else, just `NA#simpleWebServer` will be run.
  * @private
  * @function initWebsite
  * @memberOf NA#
  * @this NA
- * @param {NA~callback} next Called if webconfig is correctly openned.
+ * @param {NA~callback} next Called if webconfig is correctly opened.
  */
 exports.initWebsite = function (next) {
 	var NA = this;
@@ -317,7 +317,7 @@ function setWebconfigRoutes(NA) {
 	 * @memberOf NA#webconfig
 	 * @default ""
 	 * @example
-	 * // If `NA#webconfig.urlRelativeSubPath` is setted to "example"
+	 * // If `NA#webconfig.urlRelativeSubPath` is set to "example"
 	 * // Website will run by default to « http://localhost/example »
 	 */
 	if (NA.webconfig.urlRelativeSubPath) {
@@ -329,7 +329,7 @@ function setWebconfigRoutes(NA) {
 	if (typeof NA.webconfig.routes === "string") {
 
 		/**
-		 * Contain all routes into an Object or an Array depending how the intial format setted.
+		 * Contain all routes into an Object or an Array depending how the initial format set.
 		 * @public
 		 * @alias routes
 		 * @type {Object|Array}
@@ -342,7 +342,7 @@ function setWebconfigRoutes(NA) {
 	if (typeof NA.webconfig.statics === "string") {
 
 		/**
-		 * Contain all statics files into an Object or an Array depending how the intial format setted.
+		 * Contain all statics files into an Object or an Array depending how the initial format set.
 		 * @public
 		 * @alias statics
 		 * @type {Object|Array}
@@ -399,7 +399,7 @@ function setWebconfigCompressions(NA) {
 }
 
 /**
- * Set pug, less and enbaleStylus.
+ * Set pug, less and enableStylus.
  * @private
  * @function setWebconfigPreprocessors
  * @memberOf NA~
@@ -596,7 +596,7 @@ function setWebconfigHost(NA) {
 	 * @alias httpPort
 	 * @type {string}
 	 * @memberOf NA#webconfig
-	 * @default « The webconfig's property `httpPort` » || « The `process.env.PORT` if setted » || « 443/80 default port »
+	 * @default « The webconfig's property `httpPort` » || « The `process.env.PORT` if set » || « 443/80 default port »
 	 */
 	NA.webconfig.httpPort = NA.configuration.httpPort || NA.webconfig.httpPort || process.env.PORT || defaultPort;
 
@@ -616,7 +616,7 @@ function setWebconfigHost(NA) {
 	 * @alias httpHostname
 	 * @type {string}
 	 * @memberOf NA#webconfig
-	 * @default « The webconfig's property `httpHostname` » || « The `process.env.IP_ADDRESS` if setted » || "localhost";
+	 * @default « The webconfig's property `httpHostname` » || « The `process.env.IP_ADDRESS` if set » || "localhost";
 	 */
 	NA.webconfig.httpHostname = NA.configuration.httpHostname || NA.webconfig.httpHostname || process.env.IP_ADDRESS || "localhost";
 
@@ -640,7 +640,7 @@ function setWebconfigHost(NA) {
 function setWebconfigSecure(NA) {
 
 	/**
-	 * Avoil all caching at all level (server, template engine...). Do not use in production.
+	 * Avoid all caching at all level (server, template engine...). Do not use in production.
 	 * @public
 	 * @alias cache
 	 * @type {boolean}
@@ -660,7 +660,7 @@ function setWebconfigSecure(NA) {
 	NA.webconfig.httpSecure = NA.configuration.httpSecure || NA.webconfig.httpSecure || false;
 
 	/**
-	 * Define the path to the Private Key for HTTPs.
+	 * Define the path to the Private Key for HTTPS.
 	 * @public
 	 * @alias httpSecureKeyRelativePath
 	 * @type {string}
@@ -669,7 +669,7 @@ function setWebconfigSecure(NA) {
 	NA.webconfig.httpSecureKeyRelativePath = NA.webconfig.httpSecureKeyRelativePath || ((typeof NA.webconfig.httpSecure === "string") ? NA.webconfig.httpSecure + ".key" : null);
 
 	/**
-	 * Define the path to the Certificate for HTTPs.
+	 * Define the path to the Certificate for HTTPS.
 	 * @public
 	 * @alias httpSecureCertificateRelativePath
 	 * @type {string}
@@ -730,7 +730,7 @@ exports.createWebconfig = function () {
 		ejs = NA.modules.ejs;
 
 	/**
-	 * Content of Webconfig file enhenced by `NA#configuration` and CLI commands.
+	 * Content of Webconfig file enhanced by `NA#configuration` and CLI commands.
 	 * @namespace webconfig
 	 * @public
 	 * @alias webconfig
@@ -759,7 +759,7 @@ exports.createWebconfig = function () {
 	setWebconfigHeaders(NA);
 
 	/**
-	 * Set open and close bracket used by Teplate Engine.
+	 * Set open and close bracket used by Template Engine.
 	 * @public
 	 * @alias templateEngineDelimiter
 	 * @type {string}
@@ -807,13 +807,13 @@ exports.createWebconfig = function () {
 </div>
 
 <nav>
-    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-node-atlas.html">node-atlas</a></li></ul><h3>Externals</h3><ul><li><a href="external-async.html">async</a></li><li><a href="external-commander.html">commander</a></li><li><a href="external-ejs.html">ejs</a></li><li><a href="external-jsdom.html">jsdom</a></li><li><a href="external-less.html">less</a></li><li><a href="external-pug.html">pug</a></li><li><a href="NA_modules.external_body-parser.html">body-parser</a></li><li><a href="NA_modules.external_clean-css.html">clean-css</a></li><li><a href="NA_modules.external_cookie-parser.html">cookie-parser</a></li><li><a href="NA_modules.external_copy-dir.html">copy-dir</a></li><li><a href="NA_modules.external_express.html">express</a></li><li><a href="NA_modules.external_express-session.html">express-session</a></li><li><a href="NA_modules.external_extend.html">extend</a></li><li><a href="NA_modules.external_mkpath.html">mkpath</a></li><li><a href="NA_modules.external_opn.html">opn</a></li><li><a href="NA_modules.external_socketio.html">socketio</a></li><li><a href="NA_modules.external_stylus.html">stylus</a></li><li><a href="NA_modules.external_uglify-js.html">uglify-js</a></li></ul><h3>Namespaces</h3><ul><li><a href="less.html">less</a></li><li><a href="NA_controllers%255B%255D.html">controllers[]</a></li><li><a href="NA_locals.html">locals</a></li><li><a href="NA_modules.html">modules</a></li><li><a href="NA_webconfig.html">webconfig</a></li><li><a href="NA_locals.html">routeParameters</a></li><li><a href="stylus.html">stylus</a></li></ul><h3>Classes</h3><ul><li><a href="NA.html">NA</a></li></ul>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-node-atlas.html">node-atlas</a></li></ul><h3>Externals</h3><ul><li><a href="external-async.html">async</a></li><li><a href="external-commander.html">commander</a></li><li><a href="external-ejs.html">ejs</a></li><li><a href="external-jsdom.html">jsdom</a></li><li><a href="external-less.html">less</a></li><li><a href="external-pug.html">pug</a></li><li><a href="NA_modules.external_autoprefixer.html">autoprefixer</a></li><li><a href="NA_modules.external_body-parser.html">body-parser</a></li><li><a href="NA_modules.external_clean-css.html">clean-css</a></li><li><a href="NA_modules.external_cookie-parser.html">cookie-parser</a></li><li><a href="NA_modules.external_copy-dir.html">copy-dir</a></li><li><a href="NA_modules.external_express.html">express</a></li><li><a href="NA_modules.external_express-session.html">express-session</a></li><li><a href="NA_modules.external_extend.html">extend</a></li><li><a href="NA_modules.external_mkpath.html">mkpath</a></li><li><a href="NA_modules.external_opn.html">opn</a></li><li><a href="NA_modules.external_postcss.html">postcss</a></li><li><a href="NA_modules.external_socketio.html">socketio</a></li><li><a href="NA_modules.external_stylus.html">stylus</a></li><li><a href="NA_modules.external_uglify-js.html">uglify-js</a></li></ul><h3>Namespaces</h3><ul><li><a href="less.html">less</a></li><li><a href="NA_controllers%255B%255D.html">controllers[]</a></li><li><a href="NA_locals.html">locals</a></li><li><a href="NA_modules.html">modules</a></li><li><a href="NA_webconfig.html">webconfig</a></li><li><a href="NA_locals.html">routeParameters</a></li><li><a href="stylus.html">stylus</a></li></ul><h3>Classes</h3><ul><li><a href="NA.html">NA</a></li></ul>
 </nav>
 
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 3.6.7</a> on Fri Dec 04 2026 13:53:38 GMT+0100 (Central European Standard Time)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 3.6.7</a> on Fri Dec 04 2026 17:02:57 GMT+0100 (Central European Standard Time)
 </footer>
 
 <script> prettyPrint(); </script>

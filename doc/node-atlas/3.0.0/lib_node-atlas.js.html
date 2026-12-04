@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>JSDoc: Source: bin/node-atlas.js</title>
+    <title>JSDoc: Source: lib/node-atlas.js</title>
 
     <script src="scripts/prettify/prettify.js"> </script>
     <script src="scripts/prettify/lang-css.js"> </script>
@@ -17,7 +17,7 @@
 
 <div id="main">
 
-    <h1 class="page-title">Source: bin/node-atlas.js</h1>
+    <h1 class="page-title">Source: lib/node-atlas.js</h1>
 
     
 
@@ -26,17 +26,12 @@
     
     <section>
         <article>
-            <pre class="prettyprint source linenums"><code>#!/usr/bin/env node
-
-/*------------------------------------*\
+            <pre class="prettyprint source linenums"><code>/*------------------------------------*\
 	SUMMARY
 \*------------------------------------*/
 /* jslint node: true */
 
 /*
- * ABOUT..........................Informations about NodeAtlas.
- * ALIAS..........................Come from index.js into this file.
- * SUMMARY........................It's me !
  * NODE ATLAS FUNCTION............Creation of Main Function.
  *   CONFIGURATION................Global configuration variables, command tool and webconfig.
  *   GLOBAL FUNCTIONS.............Neutral functions used more once.
@@ -47,7 +42,6 @@
  *   TOOLS........................Functions used for manage Back-end part.
  *   ASSETS GENERATION............Functions used for create HTML assets.
  *   INIT.........................Run all JavaScript.
- * RUN............................Starting program.
  */
 
 
@@ -58,15 +52,15 @@
 	NODE ATLAS FUNCTION
 \*------------------------------------*/
 
-var configuration = require("../lib/configuration"),
-	modules = require("../lib/modules"),
-	globals = require("../lib/globals"),
-	server = require("../lib/server"),
-	routes = require("../lib/routes"),
-	response = require("../lib/response"),
-	tools = require("../lib/tools"),
-	generation = require("../lib/generation"),
-	init = require("../lib/init"),
+var configuration = require("./configuration"),
+	modules = require("./modules"),
+	globals = require("./globals"),
+	server = require("./server"),
+	routes = require("./routes"),
+	response = require("./response"),
+	tools = require("./tools"),
+	generation = require("./generation"),
+	init = require("./init"),
 
 /**
  * Creates a new instance of NodeAtlas Website.
@@ -181,22 +175,6 @@ NA.prototype.close = init.close;
 NA.prototype.start = init.start;
 NA.prototype.run = init.run;
 
-
-
-
-
-/*------------------------------------*\
-	RUN
-\*------------------------------------*/
-
-/* Run script with CLI. */
-if (require.main === module) {
-	/* Expose the NA object for isomorphism */
-	global.NA = new NA();
-	global.NA.start();
-}
-
-/* Run script with require as an API. */
 module.exports = NA;</code></pre>
         </article>
     </section>
@@ -207,13 +185,13 @@ module.exports = NA;</code></pre>
 </div>
 
 <nav>
-    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-node-atlas.html">node-atlas</a></li></ul><h3>Externals</h3><ul><li><a href="external-async.html">async</a></li><li><a href="external-commander.html">commander</a></li><li><a href="external-ejs.html">ejs</a></li><li><a href="external-jsdom.html">jsdom</a></li><li><a href="external-less.html">less</a></li><li><a href="external-pug.html">pug</a></li><li><a href="NA_modules.external_body-parser.html">body-parser</a></li><li><a href="NA_modules.external_clean-css.html">clean-css</a></li><li><a href="NA_modules.external_cookie-parser.html">cookie-parser</a></li><li><a href="NA_modules.external_copy-dir.html">copy-dir</a></li><li><a href="NA_modules.external_express.html">express</a></li><li><a href="NA_modules.external_express-session.html">express-session</a></li><li><a href="NA_modules.external_extend.html">extend</a></li><li><a href="NA_modules.external_mkpath.html">mkpath</a></li><li><a href="NA_modules.external_opn.html">opn</a></li><li><a href="NA_modules.external_socketio.html">socketio</a></li><li><a href="NA_modules.external_stylus.html">stylus</a></li><li><a href="NA_modules.external_uglify-js.html">uglify-js</a></li></ul><h3>Namespaces</h3><ul><li><a href="less.html">less</a></li><li><a href="NA_controllers%255B%255D.html">controllers[]</a></li><li><a href="NA_locals.html">locals</a></li><li><a href="NA_modules.html">modules</a></li><li><a href="NA_webconfig.html">webconfig</a></li><li><a href="NA_locals.html">routeParameters</a></li><li><a href="stylus.html">stylus</a></li></ul><h3>Classes</h3><ul><li><a href="NA.html">NA</a></li></ul>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-node-atlas.html">node-atlas</a></li></ul><h3>Externals</h3><ul><li><a href="external-async.html">async</a></li><li><a href="external-commander.html">commander</a></li><li><a href="external-ejs.html">ejs</a></li><li><a href="external-jsdom.html">jsdom</a></li><li><a href="external-less.html">less</a></li><li><a href="external-pug.html">pug</a></li><li><a href="NA_modules.external_autoprefixer.html">autoprefixer</a></li><li><a href="NA_modules.external_body-parser.html">body-parser</a></li><li><a href="NA_modules.external_clean-css.html">clean-css</a></li><li><a href="NA_modules.external_cookie-parser.html">cookie-parser</a></li><li><a href="NA_modules.external_copy-dir.html">copy-dir</a></li><li><a href="NA_modules.external_express.html">express</a></li><li><a href="NA_modules.external_express-session.html">express-session</a></li><li><a href="NA_modules.external_extend.html">extend</a></li><li><a href="NA_modules.external_mkpath.html">mkpath</a></li><li><a href="NA_modules.external_opn.html">opn</a></li><li><a href="NA_modules.external_postcss.html">postcss</a></li><li><a href="NA_modules.external_socketio.html">socketio</a></li><li><a href="NA_modules.external_stylus.html">stylus</a></li><li><a href="NA_modules.external_uglify-js.html">uglify-js</a></li></ul><h3>Namespaces</h3><ul><li><a href="less.html">less</a></li><li><a href="NA_controllers%255B%255D.html">controllers[]</a></li><li><a href="NA_locals.html">locals</a></li><li><a href="NA_modules.html">modules</a></li><li><a href="NA_webconfig.html">webconfig</a></li><li><a href="NA_locals.html">routeParameters</a></li><li><a href="stylus.html">stylus</a></li></ul><h3>Classes</h3><ul><li><a href="NA.html">NA</a></li></ul>
 </nav>
 
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 3.6.7</a> on Fri Dec 04 2026 13:53:38 GMT+0100 (Central European Standard Time)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 3.6.7</a> on Fri Dec 04 2026 17:02:57 GMT+0100 (Central European Standard Time)
 </footer>
 
 <script> prettyPrint(); </script>
