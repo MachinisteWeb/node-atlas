@@ -2,63 +2,63 @@
 
 **Vous êtes français ? Le document [derrière ce lien](https://github.com/NodeAtlas/node-atlas) vous sera peut-être plus agréable.**
 
-> *NodeAtlas* is an MVC(2) Server-side JavaScript Framework makes it easy to develop scalable websites with SEO and W3C compliance. It is designed to running indexable and localizable simple web pages or creates HTML mockups with only the view part activated. But you can activate controller part to build powerful data-oriented, component-oriented and/or service-based web apps with great real-time features and modern compliance!
+> *NodeAtlas* is a server-side MVC(2) web framework that lets you create scalable websites, compliant with the W3C and with SEO best practices. It lets you run localizable and indexable pages, or create HTML mockups with views only. By activating the controllers, you can develop powerful data-oriented and component-oriented, or service-oriented, web applications with modern, real-time features!
 
 [![Donate](https://img.shields.io/badge/don-%3C3-ddddff.svg)](https://www.paypal.me/BrunoLesieur/5) [![Package npm](https://badge.fury.io/js/node-atlas.svg)](https://www.npmjs.com/package/node-atlas) [![Node.js](https://img.shields.io/badge/nodejs-%5E20.19%20%7C%7C%20%5E22.13%20%7C%7C%20%3E%3D24-brightgreen.svg)](https://nodejs.org/en/) [![Chat for Help](https://img.shields.io/badge/gitter-join%20chat%20%E2%86%92-brightgreen.svg)](https://gitter.im/NodeAtlas/Help)
 
 
 
-## NodeAtlas it's : ##
+## NodeAtlas is: ##
 
-- The starting point for Front-end Developers into Node.js ecosystem.
-- Pure JavaScript ; for beginners come from PHP (Laravel) / Ruby (Rails) / Python (Django) / .NET or Java or for JS experts.
-- A progressive system with:
-   - a view-only system without care of controller,
-   - scalable control of controllers and hooks,
-   - i18n (internationalization) and l10n (localizations) quickly.
-   - Express.js (web server) and Socket.io (client-server real-time connection) already configured together, easy to use and extendable,
-   - EJS, Pug, Less and Stylus preprocessors ready to use,
-   - internal tools for HTML Mockups Serverless or bundles, minifications, obfuscations, optimizations of CSS and JS,
-   - isomorphism and server-side rendering with tools of your choice like Vue or React,
-   - and more like DOM server manipulation, back-end code debuggable into browsers, easy HTTPs to setup.
-- Combinaison of severals NodeAtlas instances for service-oriented architecture like usage as API REST,
-- All npm modules, Express.js/Socket.io middleware, plugins usable (sessions, SQL/NoSQL databases, load balancing, proxy, hot-reload).
-- [A French and International Guide step by step](https://node-atlas.js.org/english/), with a community support on Gitter (Chat) [EN](https://app.gitter.im/#/room/#NodeAtlas_Help:gitter.im)/[FR](https://app.gitter.im/#/room/#NodeAtlas_Aide:gitter.im).
-- Web and JavaScript &lt;3 enthusiasts!
-- And maybe you soon?
+- The entry point for front-end developers into the world of [Node.js](https://nodejs.org/en/).
+- All JavaScript; for beginners coming from the PHP (Laravel) / Ruby (Rails) / Python (Django) / .NET / Java worlds, or for JS experts.
+- Evolvability, with:
+   - views without worrying about controllers,
+   - progressive mastery of controllers and anchor points,
+   - internationalization (i18n) and fast localization (l10n),
+   - the power of Express (web server) and Socket.IO (real-time client-server exchange), preconfigured, simple and adjustable,
+   - built-in EJS, Pug, Less and Stylus preprocessors, ready to use,
+   - internal tools for serverless HTML generation or for bundling, minification, obfuscation and optimization of CSS and JS,
+   - adaptable client and server parts for isomorphism and server-side rendering with tools of your choice, such as Vue or React,
+   - and also server-side DOM manipulation, server debugging in the browser, and HTTPS that is easy to set up.
+- A combination of NodeAtlas instances for service-oriented architectures, such as using them as a REST API,
+- All npm modules, Express/Socket.IO middleware, and usable plugins (sessions, SQL/NoSQL databases, load balancing, proxy, hot reload).
+- [A step-by-step French and international guide](https://node-atlas.js.org/english/), with community support on Gitter (Chat) [EN](https://app.gitter.im/#/room/#NodeAtlas_Help:gitter.im)/[FR](https://app.gitter.im/#/room/#NodeAtlas_Aide:gitter.im).
+- Web and JavaScript enthusiasts &lt;3!
+- And maybe you, soon?
 
 
 
 ## NodeAtlas Official Website ##
 
-> **[For a complete documentation, you could refer to the NodeAtlas Official Website](https://node-atlas.js.org/english/)** ([Mirror README here](https://github.com/MachinisteWeb/node-atlas/blob/gh-pages/README.en.md)).
+> **[For complete documentation, you can visit the official NodeAtlas website](https://node-atlas.js.org/english/)** ([Mirror README here](https://github.com/MachinisteWeb/node-atlas/blob/gh-pages/README.en.md)).
 
 - [README for v1.x](https://github.com/MachinisteWeb/node-atlas/blob/gh-pages/v1.x/README.en.md).
 
 - [v1.x -> v2.x see CHANGELOG](https://github.com/NodeAtlas/node-atlas/blob/master/CHANGELOG.md).
 - [v2.x -> v3.x see CHANGELOG](https://github.com/NodeAtlas/node-atlas/blob/master/CHANGELOG.md).
 
-### Websites Example ##
+### Website examples ###
 
-- [All examples provided by NodeAtlas Github Communauty](https://github.com/NodeAtlas/).
+- [All examples provided by the NodeAtlas community on GitHub](https://github.com/NodeAtlas/).
 
 
 
 ## Quick Start ##
 
-Installer
+Install
 
 ```js
 npm install -g node-atlas
 ```
 
-and try a standard NodeAtlas website with the `README.md` help
+then try a standard NodeAtlas website with the help of the `README.md`
 
 ```js
 node-atlas --create hello-world
 ```
 
-or try a Vue + NodeAtlas + SSR website with the `README.md` help
+or try a Vue + NodeAtlas website with server-side rendering, with the help of the `README.md`
 
 ```js
 node-atlas --create hello-vue
@@ -66,39 +66,39 @@ node-atlas --create hello-vue
 
 
 
-## Usage Explaination ##
+## Usage explanation ##
 
 ### Step 1 - Install ###
 
-*NodeAtlas* runs on Node.js `^20.19.0`, `^22.13.0` or `>=24`: the 20 line from 20.19.0, the 22 line from 22.13.0, and Node.js 24 or later.
+*NodeAtlas* runs on Node.js `^20.19.0`, `^22.13.0` or `>=24`: the 20 branch from 20.19.0, the 22 branch from 22.13.0, and Node.js 24 or later.
 
-Install *NodeAtlas* with one of two existing way:
+Install *NodeAtlas* with one of the two following methods:
 
- - `npm install node-atlas` preferred for an API usage.
- - `npm install -g node-atlas` preferred for a CLI usage.
+- `npm install node-atlas` recommended for use as an API.
+- `npm install -g node-atlas` recommended for command-line use.
 
 
 
 ### Step 2 - Configure ###
 
-Create a `webconfig.json` file and dependencies files for configured your website.
+Create a `webconfig.json` file and its dependency files to configure your website.
 
 **website.json** example for development:
 
 ```js
 {
-    "languageCode": "en-gb",                /* Set the principal language. */
-    "pageNotFound": "/page-404/",           /* Assign the 404 dedicated view. */
-    "view": "common.htm",                   /* Assign the common layout file for view. */
-    "variation": "common.json",             /* Assign the common variation file for localisation. */
-    "controller": "common.js",              /* Assign the common controller file for all pages called. */
-    "post": false,                          /* By default, avoid POST request on pages. */
-    "bundles": "bundles.json",              /* Set CSS and JS files bundled together and minifies with an external file. */
-    "htmlGenerationBeforeResponse": true,   /* Generate page currently displayed into `serverless` directory. */
-    "cssBundlingBeforeResponse": true,      /* Minify CSS into `.min` files before response pages. */
-    "jsBundlingBeforeResponse": true,       /* Obfuscate JS into `.min` files before response pages. */
-    "enableLess": true,                     /* Use Less files with `.map` for development phase. */
-    "routes": "route.json"                  /* Set all urls provided by website with an external file. */
+    "languageCode": "en-gb",                /* Set the main language. */
+    "pageNotFound": "/page-404/",           /* Assign a view dedicated to the 404 page. */
+    "view": "common.htm",                   /* Assign the global layout to the views. */
+    "variation": "common.json",             /* Assign the common variation files for localization. */
+    "controller": "common.js",              /* Assign the controller functions called on all pages. */
+    "post": false,                          /* By default, prevent POST requests on pages. */
+    "bundles": "bundles.json",              /* Set the CSS and JS files concatenated together and minified into an external file. */
+    "htmlGenerationBeforeResponse": true,   /* Generate the page currently displayed in the `serverless` directory. */
+    "cssBundlingBeforeResponse": true,      /* Minify CSS into `.min` files before sending the page back. */
+    "jsBundlingBeforeResponse": true,       /* Obfuscate JS into `.min` files before sending the page back. */
+    "enableLess": true,                     /* Use Less files with `.map` files for the development phase. */
+    "routes": "route.json"                  /* Set all URLs provided by the site in an external file. */
 }
 ```
 
@@ -106,18 +106,18 @@ Create a `webconfig.json` file and dependencies files for configured your websit
 
 ```js
 {
-    "httpPort": 7777,                       /* Set the real application HTTP port if port 80 is already listened. */
-    "urlPort": 80,                          /* Set the frontal port for application on the world wide web (proxy). */
-    "httpSecure": "security/server",        /* Set the directory for find `server.key` and `server.crt` file for HTTPs. */
-    "urlHostname": "www.my-website.com",    /* Set the hostname for the application on the world wide web. */
-    "urlRelativeSubPath": "example",        /* Set a subdirectory for the application url. i.e.: "https://www.my-website.com/example/". */
+    "httpPort": 7777,                       /* Set the real HTTP port for the application if port 80 is already being listened on. */
+    "urlPort": 80,                          /* Set the access port for the application from the internet (proxy). */
+    "httpSecure": "security/server",        /* Set the directory where the `server.key` and `server.crt` files are found for HTTPS. */
+    "urlHostname": "www.my-website.com",    /* Set the hostname for the application on the internet. */
+    "urlRelativeSubPath": "example",        /* Set an execution subdirectory for the application URL. For example: `https://www.my-website.com/example/`. */
     "languageCode": "en-gb",
     "pageNotFound": "/page-404/",
     "view": "common.htm",
     "variation": "common.json",
     "controller": "common.js",
     "post": false,
-    "routes": "route.json",
+    "routes": "route.json"
 }
 ```
 
@@ -125,18 +125,18 @@ Create a `webconfig.json` file and dependencies files for configured your websit
 
 ```js
 {
-    "home": {                               /* Set a key to use parameters defined or from url into code. */
-        "url": "/",                         /* Set the url to request for a page. */
-        "output": "home.html",              /* Set the pathname for save an HTML file represent the output in static. */
-        "view": "home.htm",                 /* Assign the view file used to render content information. */
-        "variation": "home.json",           /* Assign the specific variation file used for localize page. */
-        "controller": "home.js"             /* Assign the specific controller file used for the home page (get last articles, number of suscribers, etc.). */
+    "home": {                               /* Set a key to use as a reference for handling defined parameters or URL parameters in the code. */
+        "url": "/",                         /* Set the URL used to access the page behind this route. */
+        "output": "home.html",              /* Set the path used to save the render as a static HTML file. */
+        "view": "home.htm",                 /* Assign a view used to present the information. */
+        "variation": "home.json",           /* Assign a specific variation used to localize the page. */
+        "controller": "home.js"             /* Assign a specific controller used for the home page (display the latest articles, the number of subscribers, etc.). */
     },
     "presentation": {
         "url": "/presentation/",
         "output": "presentation.html",
-        "view": "default.htm",              /* A same view with... */
-        "variation": "presentation.json"    /* ...different variation can generate different content page (see "error"). */
+        "view": "default.htm",              /* Same view used with... */
+        "variation": "presentation.json"    /* ...a different variation to generate different page content (see `error`). */
     },
     "members": {
         "url": "/members/",
@@ -145,17 +145,17 @@ Create a `webconfig.json` file and dependencies files for configured your websit
         "variation": "members.json",
         "controller": "members.js"
     },
-    "memberV2": {                           /* A new version of `member` render for pages. */
-        "url": "/members/:member/",         /* The `:member` part represent the current member requested... */
-        "output": "members/bob.html",       /* ...and a fake user is used for a static render into generated files. */
+    "memberV2": {                           /* A new render version for the `member` pages. */
+        "url": "/members/:member/",         /* The `:member` part represents the member currently requested... */
+        "output": "members/bob.html",       /* ...and a fake user is used for a static render in the generated files directory. */
         "view": "member.htm",
         "variation": "member.json",
         "controller": "member.js"
     },
-    "member": {                             /* The old version of `memberV2` page... */
-        "url": "/members-profile/:member/", /* ...with old route... */
+    "member": {                             /* The old version of the `memberV2` pages... */
+        "url": "/members-profile/:member/", /* ...with an old route... */
         "redirect": "/members/:member/",    /* ...kept to redirect to the new page... */
-        "statusCode": 301                   /* ...in permanent. */
+        "statusCode": 301                   /* ...permanently. */
     },
     "contact-us": {
         "url": "/contact-us/",
@@ -163,7 +163,7 @@ Create a `webconfig.json` file and dependencies files for configured your websit
         "view": "contact-us.htm",
         "variation": "contact-us.json",
         "controller": "contact-us.js",
-        "post": true                        /* Allow POST support for send an email with custom form. */
+        "post": true                        /* Allow access to the page via a POST request to send an email with a form. */
     },
     "home-fr-fr": {
         "url": "/francais/",
@@ -171,7 +171,7 @@ Create a `webconfig.json` file and dependencies files for configured your websit
         "view": "home.htm",
         "variation": "home.json",
         "controller": "home.js",
-        "languageCode": "fr-fr"             /* A language code specifc for this page. */
+        "languageCode": "fr-fr"             /* A language code specific to this page. */
     },
     "presentation-fr-fr": {
         "url": "/francais/presentation/",
@@ -211,15 +211,15 @@ Create a `webconfig.json` file and dependencies files for configured your websit
         "post": true
     },
     "error-fr-fr": {
-        "url": "/francais/*",               /* All pages begining with `/francais/` for french error page. */
+        "url": "/francais/*",               /* All pages beginning with `/francais/` for the French error page. */
         "output": "francais/page-404.html",
-        "view": "default.htm",              /* Shared view into different routes (see `presentation`). */
+        "view": "default.htm",              /* View shared by different routes (see `presentation`). */
         "variation": "page-404.json",
         "languageCode": "fr-fr",
-        "statusCode": 404                   /* An appropriate 404 status code for error pages. */
+        "statusCode": 404                   /* An appropriate 404 status for error pages. */
     },
     "error": {
-        "url": "/page-404/",                /* Default error page setted into `pageNotFound`. */
+        "url": "/page-404/",                /* Default error page defined with `pageNotFound`. */
         "output": "page-404.html",
         "view": "default.htm",
         "variation": "page-404.json",
@@ -236,15 +236,15 @@ other files...
 
 Create files to develop your website!
 
-*NodeAtlas* default file hierarchy:
+*NodeAtlas* default directory structure:
 
 ```
 my-website/
-├─ node_modules/             ⤆ All Node.js module for your application.
+├─ node_modules/             ⤆ All Node.js modules for your application.
 │  └─ node-atlas/
 │     ┊┉
 │
-├─ assets/                   ⤆ All public files could be accessed in HTTP(s) without a specific route set.
+├─ assets/                   ⤆ All public files can be accessed over HTTP(s) without a specific route defined.
 │  ├─ javascripts/
 │  │  ┊┉
 │  │
@@ -256,27 +256,27 @@ my-website/
 │  │
 │  ┊┉
 │
-├─ views/                    ⤆ The View part with each type of view for render.
+├─ views/                    ⤆ The view part, with each type of view for rendering.
 │  ├─ common.htm
 │  ├─ home.htm
 │  ├─ default.htm
 │  ┊┉
-│  └─ partials/              ⤆ All re-usable view.
+│  └─ partials/              ⤆ All reusable views.
 │     ├─ header.htm
 │     ├─ footer.htm
 │     ┊┉
 │
-├─ variations/               ⤆ All files for content filling with `en-gb` in default...
+├─ variations/               ⤆ All files for content filling, with `en-gb` by default…
 │  ├─ common.json
 │  ├─ home.json
 │  ┊┉
 │  │
-│  └─ fr-fr/                 ⤆ …and `fr-fr` too.
+│  └─ fr-fr/                 ⤆ …and `fr-fr` as well.
 │     ├─ common.json
 │     ├─ home.json
 │     ┊┉
 │
-├─ controllers/              ⤆ The controller part for manipulating view, variation and model with database and url parameters.
+├─ controllers/              ⤆ The controller part, for manipulating the view, the variation and the models with databases or URL parameters.
 │  ├─ common.js
 │  ├─ home.js
 │  ┊┉
@@ -284,49 +284,49 @@ my-website/
 │     ├─ form-contact-us.js
 │     ┊┉
 │
-├─ models/                   ⤆ The Model part with model files used into controllers for filled views.
+├─ models/                   ⤆ The model part, with model files used by the controllers to fill the views.
 │  ┊┉
 │
-├─ serverless/               ⤆ All HTML mockups generated and usable for Back-end not in Node.js.
+├─ serverless/               ⤆ All generated HTML mockups, usable by back-ends with something other than Node.js.
 │  ┊┉
 │
-├─ server.js                 ⤆ File used to run and configure NodeAtlas for API usage.
+├─ server.js                 ⤆ File used to run and configure NodeAtlas for use as an API.
 ├─ webconfig.json            ⤆ File used to run the website on localhost for development.
-├─ webconfig.prod.json       ⤆ File used to run the website on world wide web for production.
-├─ routes.json               ⤆ File used by `webconfig.json` and "webconfig.prod.json" to address route.
+├─ webconfig.prod.json       ⤆ File used to run the website on the internet for production.
+├─ routes.json               ⤆ File used by `webconfig.json` and "webconfig.prod.json" to define the routes.
 ┊┉
-├─ webconfig.prod.en-gb.json ⤆ Example file used to run only `en-gb` part on a port…
-├─ routes.en-gb.json         ⤆ …with english routes defined in this file…
-├─ webconfig.prod.fr-fr.json ⤆ …and run only `fr-fr` part on an other port…
-├─ routes.fr-fr.json         ⤆ …with french routes defined in this file.
+├─ webconfig.prod.en-gb.json ⤆ Example file used to run only the `en-gb` routes on one port…
+├─ routes.en-gb.json         ⤆ …with the English route file…
+├─ webconfig.prod.fr-fr.json ⤆ …and run the `fr-fr` routes on another port…
+├─ routes.fr-fr.json         ⤆ …with the French route file.
 ┊┉
 ```
 
 ### Step 4 - Run! ###
 
-Run *NodeAtlas* into the `my-website` folder in your development environment:
+Run *NodeAtlas* from the `my-website` directory in your development environment:
 
-- with your `server.js` file:
+- with a `server.js` file:
 
 ```
 node server.js
 ```
 
-- with CLI:
+- with the CLI:
 
 ```
 node-atlas
 ```
 
-- for generate mockups:
+- to generate the assets:
 
 ```
 node-atlas --generate
 ```
 
-Run *NodeAtlas* on your production server:
+Run *NodeAtlas* in your production environment:
 
-- in standard:
+- as standard:
 
 ```
 node-atlas --path /var/www/my-website/ --webconfig webconfig.prod.json
@@ -346,9 +346,9 @@ forever start /usr/local/lib/node_modules/node-atlas/ --path /var/www/my-website
 
 ### About NodeAtlas ##
 
-- [Complete and detailed Website](https://node-atlas.js.org/english/)
-- [node-atlas.js documentation for maintainers](https://node-atlas.js.org/doc/node-atlas/)
-- [discuss on chat and ask asistance for NodeAtlas](https://gitter.im/NodeAtlas/Help)
+- [Complete and detailed website](https://node-atlas.js.org/english/)
+- [For maintaining and developing node-atlas.js](https://node-atlas.js.org/doc/node-atlas/)
+- [Discuss on the chat or ask for help with NodeAtlas](https://gitter.im/NodeAtlas/Help)
 
 
 
@@ -356,12 +356,12 @@ forever start /usr/local/lib/node_modules/node-atlas/ --path /var/www/my-website
 
 ## NodeAtlas vs Others ##
 
-|               | Type                               | Top Features                            | Suitable For                                       | Pure Node runtime | Extensions                                        | Data sources                                                                                                | Main support language |
+|               | Type                               | Top Features                            | Suitable For                                       | Node module package | Extensions                                        | Data sources                                                                                                | Main language |
 |---------------|------------------------------------|-----------------------------------------|----------------------------------------------------|-------------------|---------------------------------------------------|-------------------------------------------------------------------------------------------------------------|-----------------------|
-| **NodeAtlas** | Web **MVC(2)** framework           | Simplicity, **Evolutivity**, Modularity | **Websites**, Web apps, REST APIs, **Templating** | Yes               | **Atlas plugin**, npm module, Express middleware  | **Built-in**: In-memory /file (JSON), REST. With **external npm module**: NoSQL (MongoDB...), SQL (MySql...) | **French**            |
+| **NodeAtlas** | Web **MVC(2)** framework           | Simplicity, **Evolvability**, Modularity | **Websites**, Web apps, REST APIs, **Mockups** | Yes               | **Atlas plugin**, npm module, Express middleware  | **Built-in**: In-memory, file (JSON), REST. With **external npm module**: NoSQL (MongoDB...), SQL (MySQL...) | **French**            |
 | Express       | HTTP server library                | HTTP routing, middleware                | Simple web apps                                    | Yes               | Express middleware                                |                                                                                                             | English               |
 | Hapi          | HTTP server framework              | Modularity, security                    | Web apps, APIs                                     | Yes               | Hapi Plugins                                      |                                                                                                             | English               |
 | Sails         | Web MVC framework                  | Rails familiarity, MVC                  | Web apps, APIs                                     | Yes               |                                                   | In-memory, File, PostgreSQL, MySQL, MongoDB                                                                 | English               |
 | Restify       | REST HTTP library                  | Simplicity, REST routing                | Simple REST APIs                                   | Yes               |                                                   |                                                                                                             | English               |
 | LoopBack      | API framework                      | Enterprise connectivity                 | Web apps, APIs                                     | Yes               |                                                   | In-memory/file, SQL NoSQL, ATG, Email, REST, SOAP                                                           | English               |
-| Meteor        | Full-stack JavaScript app platform | Framework Front-end et Back-end         | Web apps                                           | No                | Meteor package and repository, npm module         | MongoDB, MySQL and PostgreSQL via 3rd-party Meteor packages                                                 | English               |
+| Meteor        | Full-stack JavaScript app platform | Front-end and back-end framework         | Web apps                                           | No                | Meteor package and repository, npm module         | MongoDB, MySQL and PostgreSQL via 3rd-party Meteor packages                                                 | English               |
