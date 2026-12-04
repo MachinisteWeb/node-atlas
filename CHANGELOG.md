@@ -10,6 +10,7 @@ Updates:
 - `async` become 3.2.6.
 - On-the-fly Less no longer uses `less-middleware`. A `.css` request compiles the sibling `.less` file with Less 4, including `*.min.css`.
 - CSS injection no longer uses `css-parse`. Selector or value text can differ.
+- `NA.modules.postcss` and `NA.modules.autoprefixer` expose PostCSS and Autoprefixer.
 - Responses are compressed with gzip, deflate or brotli without the `compression` package.
 - `templates/hello-vue` uses Vue 3.5, Vue Router 4, `@vue/server-renderer` and SystemJS 3.
 - Traceur and the SystemJS text and json plugins are removed from `templates/hello-vue`. The 404 route stays `/*`. Vue Router receives `/:pathMatch(.*)*`.

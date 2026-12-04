@@ -6,10 +6,11 @@
 /**
  * @fileOverview Progressive realtime web framework config-driven or API-driven for building easily serverless files, websites and webapps component-based and service-oriented.
  * @author {@link https://www.lesieur.name/ Bruno Lesieur}
- * @license {@link https://raw.githubusercontent.com/MachinisteWeb/NodeAtlas/master/LICENSE GNU GENERAL PUBLIC LICENSE Version 2}
+ * @license {@link https://raw.githubusercontent.com/NodeAtlas/node-atlas/master/LICENSE GNU GENERAL PUBLIC LICENSE Version 2}
  * @module node-atlas
  * @requires {@link NA#modules.external:async}
  * @requires {@link NA#modules.external:body-parser}
+ * @requires {@link NA#modules.external:autoprefixer}
  * @requires {@link NA#modules.external:clean-css}
  * @requires {@link NA#modules.external:commander}
  * @requires {@link NA#modules.compress}
@@ -22,7 +23,8 @@
  * @requires {@link NA#modules.external:jsdom}
  * @requires {@link NA#modules.external:less}
  * @requires {@link NA#modules.external:mkpath}
- * @requires {@link NA#modules.external:open}
+ * @requires {@link NA#modules.external:opn}
+ * @requires {@link NA#modules.external:postcss}
  * @requires {@link NA#modules.external:pug}
  * @requires {@link NA#modules.external:socketio}
  * @requires {@link NA#modules.external:stylus}
