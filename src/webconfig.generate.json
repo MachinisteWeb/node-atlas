@@ -14,7 +14,7 @@
 	"variation": "common.json",
 	"serverlessRelativePath": "../",
 	"routes": "routes.json",
-	"_readme": "../readme.fr.md",
+	"_readme": "../README.fr.md",
 	"_content": "content/",
 	"_toc": "table-des-matieres",
 	"_min": true

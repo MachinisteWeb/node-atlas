@@ -1,6 +1,6 @@
 # node-atlas #
 
-[![Faites un don](https://img.shields.io/badge/don-%E2%9D%A4-ddddff.svg)](https://www.paypal.me/BrunoLesieur/5) [![Travis CI](https://api.travis-ci.org/Haeresis/node-atlas.svg)](https://travis-ci.org/Haeresis/node-atlas/) [![Package npm](https://badge.fury.io/js/node-atlas.svg)](https://www.npmjs.com/package/node-atlas) [![Node.js](https://img.shields.io/badge/nodejs-6.0%2C_last-brightgreen.svg)](https://nodejs.org/en/) [![Chat pour de l'Aide](https://img.shields.io/badge/gitter-rejoindre%20chat%20%E2%86%92-brightgreen.svg)](https://gitter.im/NodeAtlas/Aide)
+[![Faites un don](https://img.shields.io/badge/don-%E2%9D%A4-ddddff.svg)](https://www.paypal.me/BrunoLesieur/5) [![Package npm](https://badge.fury.io/js/node-atlas.svg)](https://www.npmjs.com/package/node-atlas) [![Node.js](https://img.shields.io/badge/nodejs-%5E20.19%20%7C%7C%20%5E22.13%20%7C%7C%20%3E%3D24-brightgreen.svg)](https://nodejs.org/en/) [![Chat pour de l'Aide](https://img.shields.io/badge/gitter-rejoindre%20chat%20%E2%86%92-brightgreen.svg)](https://gitter.im/NodeAtlas/Aide)
 
 **For an international version of this README.md, [follow this link](README.en.md).**
 
@@ -39,7 +39,7 @@ Commencez avec une simple page HTML,
 - puis prenez la main sur la logique serveur avec les points d'ancrage et [Express](http://expressjs.com/),
 - puis soyez temps réel et réactif côté serveur grâce à [Socket.IO](https://socket.io/),
 - puis connectez vous à [MySQL](https://www.mysql.com/fr/), [MongoDB](https://www.mongodb.com/), [ElasticSearch](https://www.elastic.co/fr/)...,
-- puis soyez isomorphique et réactif côté client grâce à [Vue](https://fr.vuejs.org/) ou [React](https://facebook.github.io/react/),
+- puis soyez isomorphique et réactif côté client grâce à [Vue](https://fr.vuejs.org/) ou [React](https://fr.react.dev/),
 - puis soyez orienté composants et/ou services grâce à des projets comme [ComponentAtlas](https://github.com/MachinisteWeb/ComponentAtlas) et/ou [ApiAtlas](https://github.com/MachinisteWeb/ApiAtlas),
 - puis laissez votre client éditer son site avec [EditAtlas](https://github.com/MachinisteWeb/EditAtlas),
 - puis créer des plugins,
@@ -229,7 +229,7 @@ Il y a plusieurs manières d'installer NodeAtlas :
 
 - **Cloner le répertoire** depuis le dépôt officiel [GitHub](https://github.com/NodeAtlas/node-atlas).
 
-   > `git clone https://github.com/NodeAtlas/node-atlas.git`
+   > `git clone git@github.com:NodeAtlas/node-atlas.git`
 
    *Ceci installera* NodeAtlas *dans le dossier de votre dépôt local.*
 
@@ -246,6 +246,8 @@ Il y a plusieurs manières d'installer NodeAtlas :
 ### Installation de Node.js ###
 
 NodeAtlas est développé sous la forme d'un [Node.js Module Package](https://www.npmjs.com/) ou npm ce qui signifie qu'il a besoin de Node.js pour fonctionner. Node.js permet de rapidement et efficatement faire tourner du JavaScript en dehors du navigateur, rendant possible l'utilisation du même langage côté client et serveur.
+
+NodeAtlas 3.0.0 fonctionne avec Node.js `^20.19.0`, `^22.13.0` ou `>=24` : la branche 20 à partir de 20.19.0, la branche 22 à partir de 22.13.0, et Node.js 24 ou plus récent.
 
 *Note : Python 2.6 ou 2.7 est requis pour les sources tarballs.*
 
@@ -295,7 +297,7 @@ Exemple d'installation avec `apt-get` :
 
 ```bash
 sudo apt-get install python-software-properties python g++ make
-curl -sL https://deb.nodesource.com/setup_4.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_26.x | sudo -E bash -
 sudo apt-get install -y nodejs
 ```
 

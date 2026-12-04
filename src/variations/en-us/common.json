@@ -81,7 +81,7 @@
 				"stable": "Old Versions"
 			},
 			"step2": {
-				"title": "Clone",
+				"title": "Clone SSH",
 				"copy": "Copy to clipboard: Ctrl+C, Enter"
 			}
 		},

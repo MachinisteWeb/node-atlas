@@ -1,1 +1,1 @@
-jsdoc --package ../node-atlas/package.json ../node-atlas/index.js ../node-atlas/bin/node-atlas.js ../node-atlas/lib/init.js ../node-atlas/lib/modules.js ../node-atlas/lib/configuration.js ../node-atlas/lib/server.js -d ./doc/ ../node-atlas/lib/response.js ../node-atlas/lib/tools.js ../node-atlas/lib/routes.js ../node-atlas/lib/generation.js ../node-atlas/lib/globals.js README.api.md --private
+node "%~dp0generate-doc-index.na"

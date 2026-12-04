@@ -1,6 +1,6 @@
 # node-atlas #
 
-[![Donate](https://img.shields.io/badge/don-%3C3-ddddff.svg)](https://www.paypal.me/BrunoLesieur/5) [![Travis CI](https://travis-ci.org/Haeresis/node-atlas.svg)](https://travis-ci.org/Haeresis/node-atlas/) [![Package npm](https://badge.fury.io/js/node-atlas.svg)](https://www.npmjs.com/package/node-atlas) [![Node.js](https://img.shields.io/badge/nodejs-6.0%2C_last-brightgreen.svg)](https://nodejs.org/en/) [![Chat for Help](https://img.shields.io/badge/gitter-join%20chat%20%E2%86%92-brightgreen.svg)](https://gitter.im/NodeAtlas/Help)
+[![Donate](https://img.shields.io/badge/don-%3C3-ddddff.svg)](https://www.paypal.me/BrunoLesieur/5) [![Package npm](https://badge.fury.io/js/node-atlas.svg)](https://www.npmjs.com/package/node-atlas) [![Node.js](https://img.shields.io/badge/nodejs-%5E20.19%20%7C%7C%20%5E22.13%20%7C%7C%20%3E%3D24-brightgreen.svg)](https://nodejs.org/en/) [![Chat for Help](https://img.shields.io/badge/gitter-join%20chat%20%E2%86%92-brightgreen.svg)](https://gitter.im/NodeAtlas/Help)
 
 **Vous êtes français ? Le README [derrière ce lien](README.fr.md) vous sera peut-être plus agréable.**
 
@@ -39,7 +39,7 @@ Starting with a single HTML page,
 - then use files for drive back-end part with code with hooks and [Express](http://expressjs.com/),
 - then use [Socket.IO](https://socket.io/) for server-side reactivity and real-time exchanges,
 - then connect you to [MySQL](https://www.mysql.com/), [MongoDB](https://www.mongodb.com/), [ElasticSearch](https://www.elastic.co/)...,
-- then use [Vue](https://vuejs.org/) or [React](https://facebook.github.io/react/) for isomorphism and client-side reactivity,
+- then use [Vue](https://vuejs.org/) or [React](https://react.dev/) for isomorphism and client-side reactivity,
 - then be component-based and/or service-oriented with projects like [ComponentAtlas](https://github.com/MachinisteWeb/ComponentAtlas) and/or [ApiAtlas](https://github.com/MachinisteWeb/ApiAtlas),
 - then let your customer edit website itself with [EditAtlas](https://github.com/MachinisteWeb/EditAtlas)
 - then create plugins,
@@ -229,7 +229,7 @@ There are several ways to install NodeAtlas:
 
 - **Clone the directory** from [GitHub](https://github.com/NodeAtlas/node-atlas) official repository.
 
-	> `git clone https://github.com/NodeAtlas/node-atlas.git`
+	> `git clone git@github.com:NodeAtlas/node-atlas.git`
 
 	*This will install* NodeAtlas *in your local repository.*
 
@@ -246,6 +246,8 @@ There are several ways to install NodeAtlas:
 ### Install Node.js ###
 
 NodeAtlas is developed as a [Node.js Module Package](https://www.npmjs.com/) that means it require Node.js to work. Node.js allows us to quickly and efficiently run JavaScript code outside the browser, making it possible to use the same language on both the client-side and server-side.
+
+NodeAtlas 3.0.0 runs on Node.js `^20.19.0`, `^22.13.0` or `>=24`: the 20 line from 20.19.0, the 22 line from 22.13.0, and Node.js 24 or later.
 
 *Note: Python 2.6 or 2.7 is required to build from source tarballs.*
 
@@ -295,7 +297,7 @@ Example install with `apt-get`:
 
 ```bash
 sudo apt-get install python-software-properties python g++ make
-curl -sL https://deb.nodesource.com/setup_4.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_26.x | sudo -E bash -
 sudo apt-get install -y nodejs
 ```
 

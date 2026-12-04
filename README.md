@@ -48,13 +48,13 @@ $ node-atlas --httpPort 7777
 
 ### Modifier le site ###
 
-Pour modifier le site sur votre poste, il vous faudra au préalable mettre, au même niveau que le dossier contenant ce site, le projet `git clone https://github.com/NodeAtlas/node-atlas.git`.
+Pour modifier le site sur votre poste, il vous faudra au préalable mettre, au même niveau que le dossier contenant ce site, le projet `git clone git@github.com:NodeAtlas/node-atlas.git`.
 
 ```
 <workspace>
 ├─ gh-pages/    <-- Ici ce trouve ce projet
 │  └─ src/
-└─ node-atlas/  <-- Ici clonez `git clone https://github.com/NodeAtlas/node-atlas.git`
+└─ node-atlas/  <-- Ici clonez `git clone git@github.com:NodeAtlas/node-atlas.git`
 ```
 
 Ensuite il vous suffit de vous placer dans le dossier `src/`
@@ -124,13 +124,13 @@ $ node-atlas --httpPort 7777
 
 ### Update the website ###
 
-To test the website on your OS, first put, in the same level of this project directory, a folder with the `git clone https://github.com/NodeAtlas/node-atlas.git` project.
+To test the website on your OS, first put, in the same level of this project directory, a folder with the `git clone git@github.com:NodeAtlas/node-atlas.git` project.
 
 ```
 <workspace>
 ├─ gh-pages/    <-- Here is the current project
 │  └─ src/
-└─ node-atlas/  <-- Here clone the `git clone https://github.com/NodeAtlas/node-atlas.git`
+└─ node-atlas/  <-- Here clone the `git clone git@github.com:NodeAtlas/node-atlas.git`
 ```
 
 just go to the `src/` directory

@@ -1,42 +1,95 @@
-var fs = require('fs'),
-	exec = require('child_process').exec,
-	path = require('path');
+var fs = require("fs"),
+	os = require("os"),
+	exec = require("child_process").exec,
+	path = require("path");
 
-function rimraf(dir_path) {
-	if (fs.existsSync(dir_path)) {
-		fs.readdirSync(dir_path).forEach(function(entry) {
-			var entry_path = path.join(dir_path, entry);
-			if (fs.lstatSync(entry_path).isDirectory()) {
-				rimraf(entry_path);
-			} else {
-				fs.unlinkSync(entry_path);
-			}
-		});
-		fs.rmdirSync(dir_path);
-	}
+function docVersionFrom(version) {
+	var parts = String(version).split(".");
+
+	return (parts[0] || "0") + "." + (parts[1] || "0") + ".0";
 }
 
-try {
-	rimraf(__dirname + "/doc/");
-} catch (e) {}
+function writeIndex(docRoot) {
+	var items = fs.readdirSync(docRoot).filter(function (item) {
+			return item !== "index.htm" && fs.statSync(path.join(docRoot, item)).isDirectory();
+		}).sort(function (a, b) {
+			var pa = a.split(".").map(Number),
+				pb = b.split(".").map(Number),
+				length = Math.max(pa.length, pb.length),
+				i,
+				diff;
 
-exec(__dirname + "/generate-doc.bat", function (err, stdout) {
-	console.log("Documentation generation progress...");
-	console.log(stdout);
-	console.log("Documentation generation done !");
-
-	fs.readdir(__dirname + "/doc/node-atlas/", function(err, items) {
-
-
-		var outputStart = "<html><head></head><body><h1>NodeAtlas Docs API</h1><ul>",
-			output = "",
-			outputEnd = "</ul><body></body></html>";
-
-		for (var i=0; i < items.length; i++) {
-			if (items[i] !== "index.htm") {
-				output += '<li><a href="./' + items[i] + '/">' + items[i] + "</a></li>";
+			for (i = 0; i < length; i++) {
+				diff = (pb[i] || 0) - (pa[i] || 0);
+				if (diff !== 0) {
+					return diff;
+				}
 			}
-		}
-		fs.writeFileSync(__dirname + "/doc/node-atlas/index.htm", outputStart + output + outputEnd);
+			return 0;
+		}),
+		outputStart = "<html><head></head><body><h1>NodeAtlas Docs API</h1><ul>",
+		output = "",
+		outputEnd = "</ul><body></body></html>";
+
+	items.forEach(function (item) {
+		output += '<li><a href="./' + item + '/">' + item + "</a></li>";
 	});
+	fs.writeFileSync(path.join(docRoot, "index.htm"), outputStart + output + outputEnd);
+	return items;
+}
+
+var packagePath = path.join(__dirname, "../node-atlas/package.json"),
+	pkg = JSON.parse(fs.readFileSync(packagePath, "utf8")),
+	docVersion = docVersionFrom(pkg.version),
+	docRoot = path.join(__dirname, "doc", "node-atlas"),
+	destination = path.join(__dirname, "doc"),
+	versionDir = path.join(docRoot, docVersion),
+	tempPackagePath = path.join(os.tmpdir(), "node-atlas-doc-package.json");
+
+fs.mkdirSync(docRoot, { recursive: true });
+
+if (fs.existsSync(versionDir)) {
+	console.log("Documentation " + docVersion + " already exists (package " + pkg.version + " is the same minor version). Nothing generated.");
+	console.log("Versions: " + writeIndex(docRoot).join(", "));
+	process.exit(0);
+}
+
+pkg.version = docVersion;
+fs.writeFileSync(tempPackagePath, JSON.stringify(pkg));
+
+var command = [
+	"npx --yes jsdoc@3.6.7",
+	"--package " + JSON.stringify(tempPackagePath),
+	"../node-atlas/index.js",
+	"../node-atlas/bin/node-atlas.js",
+	"../node-atlas/lib/init.js",
+	"../node-atlas/lib/modules.js",
+	"../node-atlas/lib/configuration.js",
+	"../node-atlas/lib/server.js",
+	"-d " + JSON.stringify(destination),
+	"../node-atlas/lib/response.js",
+	"../node-atlas/lib/tools.js",
+	"../node-atlas/lib/routes.js",
+	"../node-atlas/lib/generation.js",
+	"../node-atlas/lib/globals.js",
+	"README.api.md",
+	"--private"
+].join(" ");
+
+exec(command, { cwd: __dirname, maxBuffer: 10 * 1024 * 1024 }, function (err, stdout, stderr) {
+	fs.unlinkSync(tempPackagePath);
+	console.log("Documentation generation progress...");
+	if (stdout) {
+		console.log(stdout);
+	}
+	if (stderr) {
+		console.log(stderr);
+	}
+	if (err) {
+		console.log("Documentation generation failed.");
+		console.log(err.message);
+		process.exit(1);
+	}
+	console.log("Documentation generation done !");
+	console.log("Versions: " + writeIndex(docRoot).join(", "));
 });

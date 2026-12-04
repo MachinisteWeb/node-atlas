@@ -15,7 +15,7 @@
 	"serverlessRelativePath": "../english/",
 	"urlRelativeSubPath": "english",
 	"routes": "routes.json",
-	"_readme": "../readme.en.md",
+	"_readme": "../README.en.md",
 	"_content": "content/english/",
 	"_toc": "table-of-contents",
 	"_min": true
