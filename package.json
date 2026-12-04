@@ -119,11 +119,8 @@
     "vary": "1.1.2"
   },
   "files": [
-    "languages/*",
-    "lib/*",
-    "src/*",
-    "templates/*",
-    "test/test.js",
+    "lib",
+    "templates",
     "bin/node-atlas.js",
     "LICENSE",
     "README.md",

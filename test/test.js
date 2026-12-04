@@ -1,5 +1,6 @@
 /*jshint node: true */
-var NA = require("../"),
+var path = require("path"),
+	NA = require("../"),
 	expect = require("chai").expect,
 	na = new NA(),
 	na2 = new NA(),
@@ -170,11 +171,11 @@ Promise.all([new Promise(function (resolve) {
 				})
 			});
 		}).run({
-			"path": __dirname,
+			"path": path.join(__dirname, "fixtures"),
 			"webconfig": "webconfig2.json"
 		});
 	}).run({
-		"path": __dirname,
+		"path": path.join(__dirname, "fixtures"),
 		"webconfig": "webconfig.json"
 	});
 }), new Promise(function (resolve) {
@@ -199,11 +200,11 @@ Promise.all([new Promise(function (resolve) {
 				});
 			});
 		}).run({
-			"path": __dirname,
-			"webconfig": "webconfig-f2.json"
+			"path": path.join(__dirname, "fixtures"),
+			"webconfig": "webconfig-external-routes-2.json"
 		});
 	}).run({
-		"path": __dirname,
-		"webconfig": "webconfig-f.json"
+		"path": path.join(__dirname, "fixtures"),
+		"webconfig": "webconfig-external-routes.json"
 	});
 })]);

@@ -38,14 +38,4 @@
     ALIAS
 \*------------------------------------*/
 
-var NA = require("./bin/node-atlas.js");
-
-/* Run script with CLI. */
-if (require.main === module) {
-	/* Expose the NA object for isomorphism */
-	global.NA = new NA();
-	global.NA.start();
-}
-
-/* Run script with require as an API. */
-module.exports = NA;
+module.exports = require("./lib/node-atlas.js");
