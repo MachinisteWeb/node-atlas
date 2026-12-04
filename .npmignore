@@ -1,0 +1,16 @@
+# Used instead of .gitignore when packing. npm also always drops
+# the root node_modules, package-lock.json, .npmrc, .git and these ignore files.
+
+node_modules/
+test/
+.baseline/
+.github/
+*.log
+*.tgz
+
+# Written by running NodeAtlas inside the bundled templates.
+/templates/hello-world/assets/stylesheets/common.css
+/templates/hello-vue/assets/stylesheets/common.css
+/templates/hello-vue/assets/stylesheets/common.*.min.css
+/templates/hello-vue/assets/javascripts/*.min.js
+/templates/*/serverless/

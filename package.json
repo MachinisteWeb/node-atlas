@@ -118,15 +118,6 @@
     "uglify-js": "3.19.3",
     "vary": "1.1.2"
   },
-  "files": [
-    "lib",
-    "templates",
-    "bin/node-atlas.js",
-    "LICENSE",
-    "README.md",
-    "CHANGELOG.md",
-    "index.js"
-  ],
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
   },
