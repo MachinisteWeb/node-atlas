@@ -13,7 +13,7 @@
 		<meta name="og:image" content="https://node-atlas.js.org/media/images/min/logo-big.png">
 		<meta name="og:locale" content="fr-fr">
 		<meta name="og:type" content="website">
-		<meta name="og:updated_time" content="1796399631907">
+		<meta name="og:updated_time" content="1796739763738">
 
 		<meta name="robots" content="index, follow">
 
@@ -350,7 +350,7 @@ website.init({
 			<div class="content cmpt">
 				<div class="content--outer" data-name="Menu"></div>
 				<div class="content--inner">
-					<h2 id="partie-avancee">Partie avancée</h2><p>NodeAtlas offre également tout un système de fonctionnalités de développement et de packaging à travers son sytème de configuration. Voyons cela.</p><h3 id="page-404">Page 404</h3><h4 id="écouter-toutes-les-url-même-les-adresses-du-dossier-assetsrelativepath">Écouter toutes les URL, même les adresses du dossier <code>assetsRelativePath</code></h4><p>Pour afficher une page personnalisée quand une ressource n'est pas trouvée il faut :</p><ol>
+					<h2 id="partie-avancee">Partie avancée</h2><p>NodeAtlas offre également tout un système de fonctionnalités de développement et de packaging à travers son système de configuration. Voyons cela.</p><h3 id="page-404">Page 404</h3><h4 id="écouter-toutes-les-url-même-les-adresses-du-dossier-assetsrelativepath">Écouter toutes les URL, même les adresses du dossier <code>assetsRelativePath</code></h4><p>Pour afficher une page personnalisée quand une ressource n'est pas trouvée il faut :</p><ol>
 <li>Préparer une page 404.</li>
 <li>Remplir le paramètre <code>pageNotFound</code> avec comme <code>value</code> la <code>key</code> de la page 404 préparée.</li>
 </ol><p>Voyez l'exemple ci-dessous :</p><pre><code class="language-json">{
@@ -445,7 +445,7 @@ website.init({
 <li><em><a href="http://localhost/liste-des-membres/etc/lolol">http://localhost/liste-des-membres/etc/lolol</a></em></li>
 <li><em><a href="http://localhost/liste-des-membres/?example=test">http://localhost/liste-des-membres/?example=test</a></em></li>
 <li><em><a href="http://localhost/liste-des-membres/etc?example=test">http://localhost/liste-des-membres/etc?example=test</a></em> (en POST avec <code>test=This+is+a+test</code>)</li>
-</ul><p>et récupérer les valeurs de <code>:member</code>, <code>:action</code>, <code>example</code> et <code>test</code> dans le <code>changeVariations</code> (commun et specifique).</p><pre><code class="language-js">exports.changeVariations = function (next, locals, request, response) {
+</ul><p>et récupérer les valeurs de <code>:member</code>, <code>:action</code>, <code>example</code> et <code>test</code> dans le <code>changeVariations</code> (commun et spécifique).</p><pre><code class="language-js">exports.changeVariations = function (next, locals, request, response) {
 
     console.log("param request:", request.params.member);
     // $ undefined, 'toto', 'bob-eponge99', 'node-atlas' or 'etc'.
@@ -468,7 +468,7 @@ website.init({
     // $ undefined or 'This is a test'.
 
     next();
-};</code></pre><h4 id="paramètres-avancés">Paramètres avancés</h4><p>Nous voyons que nous utilisons une configuration identique pour trois routes dans l'exemple précédent. Vous pouvez également vous aider d'expressions régulières pour définir ce qui peut varier pour accéder à votre URL ou préciser quels sont les paramètres valides dans l'URL. Ce sytème est simplifié étant donné que beaucoup de caractères ne se trouvent pas dans l'URL. Il n'est donc pas nécéssaire par exemple d'échaper les <code>/</code> par exemple.</p><p>Avec la configuration suivante :</p><pre><code class="language-json">{
+};</code></pre><h4 id="paramètres-avancés">Paramètres avancés</h4><p>Nous voyons que nous utilisons une configuration identique pour trois routes dans l'exemple précédent. Vous pouvez également vous aider d'expressions régulières pour définir ce qui peut varier pour accéder à votre URL ou préciser quels sont les paramètres valides dans l'URL. Ce système est simplifié étant donné que beaucoup de caractères ne se trouvent pas dans l'URL. Il n'est donc pas nécessaire par exemple d'échapper les <code>/</code> par exemple.</p><p>Avec la configuration suivante :</p><pre><code class="language-json">{
     "routes": {
         "/liste-des-membres/?(:member([-a-zA-Z0-9]+)/?(:action(afficher|editer)/?)?)?": {
             "view": "members.htm"
@@ -502,7 +502,7 @@ website.init({
 <li><em><a href="http://localhost/liste-des-membres/etc/lolol">http://localhost/liste-des-membres/etc/lolol</a></em></li>
 <li><em><a href="http://localhost/liste-des-membres/%60toto_16%60/afficher/">http://localhost/liste-des-membres/`toto_16`/afficher/</a></em></li>
 <li><em><a href="http://localhost/liste-des-membres/toto/%60supprimer%60/">http://localhost/liste-des-membres/toto/`supprimer`/</a></em></li>
-</ul><h4 id="expressions-régulières">Expressions régulières</h4><p>Vous pouvez également activer les expressions régulières pour un chemin précis avec <code>regExp</code>. Si celui-ci vaut <code>true</code>, le précédent mode ne fonctionne plus et vous passez en mode expression régulière. Si <code>regExp</code> est une chaine de caractères, celle-ci fait office de flag (g, i, m ou y).</p><p>Voyez la configuration suivante :</p><pre><code class="language-js">{
+</ul><h4 id="expressions-régulières">Expressions régulières</h4><p>Vous pouvez également activer les expressions régulières pour un chemin précis avec <code>regExp</code>. Si celui-ci vaut <code>true</code>, le précédent mode ne fonctionne plus et vous passez en mode expression régulière. Si <code>regExp</code> est une chaîne de caractères, celle-ci fait office de flag (g, i, m ou y).</p><p>Voyez la configuration suivante :</p><pre><code class="language-js">{
     "routes": {
         "/liste-des-membres/([-a-z0-9]+)/?": {
             "view": "members.htm",
@@ -532,7 +532,7 @@ website.init({
     // $ 'toto', 'bob-eponge99', 'node-atlas' ou 'etc'.
 
     next();
-}</code></pre><p>Les règles de création d'URL dynamiques avec <code>regExp</code> sont celles des <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScripts/Reference/Global_Objects/RegExp">RegExp JavaScript</a>.</p><h3 id="routage-programmatique">Routage programmatique</h3><p>Nous avons pu voir qu'avec <code>setRoutes</code> il était possible d'injecter dynamiquement des routes. Cependant, l'injection de route ne se fait qu'à la fin car <code>NA.webconfig.routes</code> est un objet. Il n'y a donc pas de moyen d'ordonner les routes, ce qui est génant car les routes sont résolue dans l'ordre dans lesquels elles ont été injectées.</p><p>Nous allons résoudre ça en changeant la manière de créer les routes de <code>routes: { &lt;key&gt;: { ... } }</code> à <code>routes: [{ "key": &lt;key&gt;, ... }]</code>.</p><p>Voici l'ensemble de fichier suivant :</p><pre><code>├─ controllers/
+}</code></pre><p>Les règles de création d'URL dynamiques avec <code>regExp</code> sont celles des <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScripts/Reference/Global_Objects/RegExp">RegExp JavaScript</a>.</p><h3 id="routage-programmatique">Routage programmatique</h3><p>Nous avons pu voir qu'avec <code>setRoutes</code> il était possible d'injecter dynamiquement des routes. Cependant, l'injection de route ne se fait qu'à la fin car <code>NA.webconfig.routes</code> est un objet. Il n'y a donc pas de moyen d'ordonner les routes, ce qui est gênant car les routes sont résolues dans l'ordre dans lequel elles ont été injectées.</p><p>Nous allons résoudre ça en changeant la manière de créer les routes de <code>routes: { &lt;key&gt;: { ... } }</code> à <code>routes: [{ "key": &lt;key&gt;, ... }]</code>.</p><p>Voici l'ensemble de fichier suivant :</p><pre><code>├─ controllers/
 │  └─ common.js
 ├─ views/
 │  ├─ index.htm
@@ -628,7 +628,7 @@ exports.setRoutes = function (next) {
             "view": "index.htm"
         }
     }
-}</code></pre><p>Vous serez redirigé sur <code>http://localhost/membres/machinisteweb/</code> quand vous accéderez à <code>http://localhost/liste-des-membres/machinisteweb/</code> avec une entête <em>redirection permanente</em>.</p><p>Pour le second <em>match</em> utilisez $1, pour le troisième $2, etc.</p><h3 id="entetes-http">Entêtes HTTP</h3><p>Par défaut, les entêtes HTTP envoyées par NodeAtlas sont les suivantes : <code>Content-Type:text/html; charset=utf-8</code> avec un <code>statusCode</code> à 200.</p><p>Il est tout à fait possible de modifier ces valeurs pour une entrée de route (pour des APIs local au site).</p><pre><code class="language-json">{
+}</code></pre><p>Vous serez redirigé sur <code>http://localhost/membres/machinisteweb/</code> quand vous accéderez à <code>http://localhost/liste-des-membres/machinisteweb/</code> avec une entête <em>redirection permanente</em>.</p><p>Pour le second <em>match</em> utilisez $1, pour le troisième $2, etc.</p><h3 id="en-tetes-http">En-têtes HTTP</h3><p>Par défaut, les en-têtes HTTP envoyés par NodeAtlas sont les suivants : <code>Content-Type:text/html; charset=utf-8</code> avec un <code>statusCode</code> à 200.</p><p>Il est tout à fait possible de modifier ces valeurs pour une entrée de route (pour des APIs local au site).</p><pre><code class="language-json">{
     "mimeType": "application/json",
     "charset": "utf-16",
     "routes": {
@@ -643,7 +643,7 @@ exports.setRoutes = function (next) {
             "statusCode": 203
         }
     }
-}</code></pre><p>Il est également possible de modifier complètement les entêtes, ce qui écrase toutes les autres valeurs de headers (à l'exception du <code>statusCode</code> donc). Mettre une valeur à <code>false</code> retire le Headers précédemment mis en place.</p><pre><code class="language-json">{
+}</code></pre><p>Il est également possible de modifier complètement les en-têtes, ce qui écrase toutes les autres valeurs de headers (à l'exception du <code>statusCode</code> donc). Mettre une valeur à <code>false</code> retire l'en-tête précédemment mis en place.</p><pre><code class="language-json">{
     "headers": {
         "Content-Type": "application/json; charset=utf-8",
         "Access-Control-Allow-Origin": "*"
@@ -658,7 +658,7 @@ exports.setRoutes = function (next) {
             }
         }
     }
-}</code></pre><h3 id="configuration-dynamique">Configuration dynamique</h3><p>Plutôt que d'utiliser plusieurs configurations statiques <code>.json</code>, il est tout a fait possible d'utiliser des configurations dynamiques <code>.js</code>. Dans ce cas, ce que votre fichier <code>.js</code> devra retourner avec <code>module.exports</code> sera un objet JSON valide.</p><p>Nous pouvons ainsi aisément remplacer les six fichiers suivants :</p><p><em>webconfig.json</em></p><pre><code class="language-json">{
+}</code></pre><h3 id="configuration-dynamique">Configuration dynamique</h3><p>Plutôt que d'utiliser plusieurs configurations statiques <code>.json</code>, il est tout à fait possible d'utiliser des configurations dynamiques <code>.js</code>. Dans ce cas, ce que votre fichier <code>.js</code> devra retourner avec <code>module.exports</code> sera un objet JSON valide.</p><p>Nous pouvons ainsi aisément remplacer les six fichiers suivants :</p><p><em>webconfig.json</em></p><pre><code class="language-json">{
     "languageCode": "fr-fr",
     "statics": "statics.fr-fr.json",
     "routes": {
@@ -760,7 +760,7 @@ LANG=en-us</code></pre><h3 id="https">HTTPs</h3><p>Il est très simple de faire 
             "post": true
         }
     }
-}</code></pre><p><em>Note : si rien n'est précisé,</em> <code>get</code> <em>et</em> <code>post</code> <em>sont à</em> <code>true</code> <em>au niveau global et par page.</em></p><h3 id="put-delete">PUT / DELETE</h3><p>Fonctionnant exactement de la même manière que <code>get</code> et <code>post</code>, les deux actions HTTP PUT et DELETE qui part défaut ne sont pas activé peuvent être activé avec <code>put</code> et <code>delete</code>.</p><pre><code class="language-json">{
+}</code></pre><p><em>Note : si rien n'est précisé,</em> <code>get</code> <em>et</em> <code>post</code> <em>sont à</em> <code>true</code> <em>au niveau global et par page.</em></p><h3 id="put-delete">PUT / DELETE</h3><p>Fonctionnant exactement de la même manière que <code>get</code> et <code>post</code>, les deux actions HTTP PUT et DELETE qui par défaut ne sont pas activées peuvent être activées avec <code>put</code> et <code>delete</code>.</p><pre><code class="language-json">{
     "get": false,
     "post": false,
     "put": true,
@@ -813,7 +813,7 @@ LANG=en-us</code></pre><h3 id="https">HTTPs</h3><p>Il est très simple de faire 
             "delete": true
         }
     }
-}</code></pre><h4 id="demande-cross-domain">Demande cross-domain</h4><p>Si vous souhaitez authoriser une ressource du serveur NodeAtlas au requête en provenance de <code>www.domain-a.com</code> pour une page précise, vous pouvez le faire ainsi :</p><pre><code class="language-json">{
+}</code></pre><h4 id="demande-cross-domain">Demande cross-domain</h4><p>Si vous souhaitez autoriser une ressource du serveur NodeAtlas aux requêtes en provenance de <code>www.domain-a.com</code> pour une page précise, vous pouvez le faire ainsi :</p><pre><code class="language-json">{
     "routes": {
         "/api/random-quote": {
             "controller": "get-quote.js",
@@ -826,7 +826,7 @@ LANG=en-us</code></pre><h3 id="https">HTTPs</h3><p>Il est très simple de faire 
 Host: www.domain-a.com
 ...
 Origin: http://www.domain-a.com
-...</code></pre><p><strong>Demande cross-domain avec jeton</strong></p><p>Si vous souhaitez authoriser des ressources du serveur NodeAtlas aux requêtes en provenance de n'importe quel domaine externe pour la page <code>/api/random-quote</code> et une page qui attend un jeton d'authentification pour la page <code>/api/protected/random-quote</code>, vous pouvez le faire ainsi :</p><pre><code class="language-json">{
+...</code></pre><p><strong>Demande cross-domain avec jeton</strong></p><p>Si vous souhaitez autoriser des ressources du serveur NodeAtlas aux requêtes en provenance de n'importe quel domaine externe pour la page <code>/api/random-quote</code> et une page qui attend un jeton d'authentification pour la page <code>/api/protected/random-quote</code>, vous pouvez le faire ainsi :</p><pre><code class="language-json">{
     "mimeType": "application/json",
     "headers": {
         "Access-Control-Allow-Origin": "*",
@@ -847,10 +847,10 @@ Host: localhost:1337
 ...
 Origin: http://localhost
 Authorization: Bearer CODE_DU_JETON
-...</code></pre><p><strong>Autre demande cross-domain</strong></p><p>Toutes les entêtes prévues pour faire fonctionner CORS sont acceptées via le mécanisme d'ajout d'en-tête de NodeAtlas.</p><h3 id="parametres-de-sessions">Paramètres de sessions</h3><h4 id="clé-et-secret">Clé et secret</h4><p>NodeAtlas gère lui-même les sessions stockées sur le serveur avec comme paramètres initiaux :</p><ul>
+...</code></pre><p><strong>Autre demande cross-domain</strong></p><p>Tous les en-têtes prévus pour faire fonctionner CORS sont acceptées via le mécanisme d'ajout d'en-tête de NodeAtlas.</p><h3 id="parametres-de-sessions">Paramètres de sessions</h3><h4 id="clé-et-secret">Clé et secret</h4><p>NodeAtlas gère lui-même les sessions stockées sur le serveur avec comme paramètres initiaux :</p><ul>
 <li>Key : <code>nodeatlas.sid</code></li>
 <li>Secret : <code>1234567890bépo</code></li>
-</ul><p>qui permettent à un client de rester connecté à travers les pages à un même ensemble de variables personnelles côtés serveur.</p><p>Il est possible de modifier ces paramètres par défaut (et même obligatoire pour des sites en productions) avec les paramètres de <code>webconfig.json</code> suivant :</p><pre><code class="language-json">{
+</ul><p>qui permettent à un client de rester connecté à travers les pages à un même ensemble de variables personnelles côté serveur.</p><p>Il est possible de modifier ces paramètres par défaut (et même obligatoire pour des sites en production) avec les paramètres de <code>webconfig.json</code> suivants :</p><pre><code class="language-json">{
     "sessionKey": "clé personnelle",
     "sessionSecret": "secret personnel"
 }</code></pre><p>NodeAtlas utilise également un objet de stockage mémoire (MemoryStore) qui stocke les informations dans la RAM du serveur.</p><h4 id="autres-paramètres">Autres paramètres</h4><p>Il est possible de changer l'intégralité des paramètres des sessions (sauf le MemoryStore) en utilisant la configuration de <code>webconfig.json</code> suivante :</p><pre><code class="language-json">{
@@ -907,7 +907,7 @@ exports.setSessions = function (next) {
             "view": "index.htm"
         }
     }
-}</code></pre><h3 id="url-dynamiques">URL dynamiques</h3><h4 id="les-chemins-relatifs-en-absolue">Les chemins relatifs en absolue</h4><p>Il est possible que les chemins créés à partir de votre URL soient interprétés comme des sous-dossiers qui n'ont en réalité aucunes existences réelles. Cela a pour conséquence de rendre l'adresse <code>media/images/example.jpg</code> initialement accessible depuis un template affiché à <strong><a href="http://localhost">http://localhost</a></strong> impossible à récupérer quand le template est affiché à <strong><a href="http://localhost/sub-directory/">http://localhost/sub-directory/</a></strong> (puisqu'il faudrait alors que notre chemin soit plutôt <code>../media/images/example.jpg</code>).</p><p>Pour ne plus avoir à se soucier de l'accès aux ressources, peu importe l'URL qui est demandée, il suffit de transformer toutes les URL relatives telles que :</p><pre><code>&lt;link rel="stylesheet" type="text/css" href="stylesheets/common.css" /&gt;
+}</code></pre><h3 id="url-dynamiques">URL dynamiques</h3><h4 id="les-chemins-relatifs-en-absolue">Les chemins relatifs en absolue</h4><p>Il est possible que les chemins créés à partir de votre URL soient interprétés comme des sous-dossiers qui n'ont en réalité aucune existence réelle. Cela a pour conséquence de rendre l'adresse <code>media/images/example.jpg</code> initialement accessible depuis un template affiché à <strong><a href="http://localhost">http://localhost</a></strong> impossible à récupérer quand le template est affiché à <strong><a href="http://localhost/sub-directory/">http://localhost/sub-directory/</a></strong> (puisqu'il faudrait alors que notre chemin soit plutôt <code>../media/images/example.jpg</code>).</p><p>Pour ne plus avoir à se soucier de l'accès aux ressources, peu importe l'URL qui est demandée, il suffit de transformer toutes les URL relatives telles que :</p><pre><code>&lt;link rel="stylesheet" type="text/css" href="stylesheets/common.css" /&gt;
 &lt;!-- ... --&gt;
 &lt;img src="media/images/example.jpg" /&gt;
 &lt;!-- ... --&gt;
@@ -1067,7 +1067,7 @@ exports.setConfigurations = function (next) {
         &lt;/div&gt;
         &lt;script async="true" type="text/javascript" src="javascripts/{{common.classJsCommon}}.js"&gt;&lt;/script&gt;
     &lt;/body&gt;
-&lt;/html&gt;</code></pre><p>Ce que fait <code>engine</code>, c'est abandonner le système de NodeAtlas et passer par celui d'Express. Comme Express a besoin d'un objet <code>response</code> pour rendre une vue, il est impossible d'utiliser ce mécanisme via l'utilisation de la fonction <code>NA.view</code> de l'API NodeAtlas, celle-ci ne supportant que le moteur NodeAtlas, EJS et Pug.</p><h4 id="différence-entre-engine-templateenginedelimiter-et-pug">Différence entre <code>engine</code>, <code>templateEngineDelimiter</code> et <code>pug</code></h4><p>Il est tout a fait possible de passer par Express pour rendre EJS et Pug. Dans ce cas, puisque <code>node-atlas</code> embarque les modules <code>ejs</code> et <code>pug</code> en tant que dépendance, il n'est pas nécéssaire de passer par le <code>controller</code> commun et l'utilisation de <code>npm</code> pour les mettre en place. Il suffit juste d'utiliser <code>engine: "ejs"</code> ou <code>engine: "pug"</code>.</p><p>Cependant, faire cela retire les bénéfices apportés par NodeAtlas pour l'utilisation de ces deux moteurs comme par exemple le support des inclusions dynamiques pour Pug dans la <code>view</code> avec <code>#{routeParameters.view}</code>.</p><h3 id="pas-de-vue">Pas de vue</h3><p>Il est possible de ne pas utiliser de vue et de seulement faire appel au contrôleur. Dans ce cas le point d'ancrage <code>changeVariations</code> est inutile. Il va falloir alimenter vous même <code>locals.dom</code> dans le point d'ancrage <code>changeDom</code>.</p><p><em>webconfig.json</em></p><pre><code class="language-json">{
+&lt;/html&gt;</code></pre><p>Ce que fait <code>engine</code>, c'est abandonner le système de NodeAtlas et passer par celui d'Express. Comme Express a besoin d'un objet <code>response</code> pour rendre une vue, il est impossible d'utiliser ce mécanisme via l'utilisation de la fonction <code>NA.view</code> de l'API NodeAtlas, celle-ci ne supportant que le moteur NodeAtlas, EJS et Pug.</p><h4 id="différence-entre-engine-templateenginedelimiter-et-pug">Différence entre <code>engine</code>, <code>templateEngineDelimiter</code> et <code>pug</code></h4><p>Il est tout à fait possible de passer par Express pour rendre EJS et Pug. Dans ce cas, puisque <code>node-atlas</code> embarque les modules <code>ejs</code> et <code>pug</code> en tant que dépendance, il n'est pas nécessaire de passer par le <code>controller</code> commun et l'utilisation de <code>npm</code> pour les mettre en place. Il suffit juste d'utiliser <code>engine: "ejs"</code> ou <code>engine: "pug"</code>.</p><p>Cependant, faire cela retire les bénéfices apportés par NodeAtlas pour l'utilisation de ces deux moteurs comme par exemple le support des inclusions dynamiques pour Pug dans la <code>view</code> avec <code>#{routeParameters.view}</code>.</p><h3 id="pas-de-vue">Pas de vue</h3><p>Il est possible de ne pas utiliser de vue et de seulement faire appel au contrôleur. Dans ce cas le point d'ancrage <code>changeVariations</code> est inutile. Il va falloir alimenter vous même <code>locals.dom</code> dans le point d'ancrage <code>changeDom</code>.</p><p><em>webconfig.json</em></p><pre><code class="language-json">{
     "routes": {
         "/(:member/)?": {
             "controller": "index.js",
@@ -1947,7 +1947,7 @@ if (typeof module !== 'undefined' &amp;&amp; module.exports) {
       &lt;/div&gt;
    &lt;/body&gt;
 &lt;/html&gt;</code></pre><h3 id="application-isomorphique">Application isomorphique</h3><p>Une application isomorphique est une application dont le code JavaScript est en grande partie le même qu'il soit exécuté côté client ou exécuté côté serveur. NodeAtlas propose un exemple d'application isomorphique dans son template dédié à <a href="https://fr.vuejs.org/">Vue.js</a>.</p><p>Pour tester cela il vous suffit :</p><p>de créer un dossier de test</p><pre><code class="language-bash">mkdir hello-vue
-cd hello-vue</code></pre><p>d'y placer les fichier de <code>hello-vue</code></p><pre><code class="language-bash">node-atlas --create hello-vue</code></pre><p>d'installer les dépendances</p><pre><code class="language-bash">npm install</code></pre><p>et de lancer le site en français</p><pre><code class="language-bash">node-atlas --browse</code></pre><p>ou en version internationale</p><pre><code class="language-bash">node-atlas --browse --webconfig webconfig.en-us.json</code></pre><p>Vous trouverrez tout ce qu'il faut pour appréhender la partie serveur du <code>constrollers/common.js</code> sur <a href="https://ssr.vuejs.org/">https://ssr.vuejs.org/</a> et seul la partie cliente du <code>assets/javascripts/common.js</code> sur <a href="https://vuejs.org/">https://vuejs.org/</a>.</p><div><div class="before">
+cd hello-vue</code></pre><p>d'y placer les fichier de <code>hello-vue</code></p><pre><code class="language-bash">node-atlas --create hello-vue</code></pre><p>d'installer les dépendances</p><pre><code class="language-bash">npm install</code></pre><p>et de lancer le site en français</p><pre><code class="language-bash">node-atlas --browse</code></pre><p>ou en version internationale</p><pre><code class="language-bash">node-atlas --browse --webconfig webconfig.en-us.json</code></pre><p>Vous trouverrez tout ce qu'il faut pour appréhender la partie serveur du <code>controllers/common.js</code> sur <a href="https://ssr.vuejs.org/">https://ssr.vuejs.org/</a> et seule la partie cliente du <code>assets/javascripts/common.js</code> sur <a href="https://vuejs.org/">https://vuejs.org/</a>.</p><div><div class="before">
 							<a href="partie-outils.html">◄ Partie outils</a>
 						</div><div class="after">
 							<a href="anatomie-du-webconfig.html">Anatomie du webconfig ►</a>

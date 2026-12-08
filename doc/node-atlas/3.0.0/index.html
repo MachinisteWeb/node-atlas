@@ -46,24 +46,24 @@
         <article><h1>API NodeAtlas</h1>
 <p><strong>Vous êtes français ? <a href="#version-francaise">Le document vous sera peut-être plus agréable plus bas</a>.</strong></p>
 <h3>Overview</h3>
-<p>NodeAtlas is an npm module (<code>node-atlas</code>) which have dependencies for work. To understand how to use this module, this API documentation is available, and we will see how to use it below.</p>
+<p>NodeAtlas is an npm module that itself relies on various npm modules. In order to understand how to use this module, this API documentation is available, and we will see below how to use it.</p>
 <h3>The Module</h3>
-<p>NodeAtlas is an npm module (<code>node-atlas</code>) which have dependencies for work. <a href="./module-node-atlas.html/">All dependencies used by it are listed here</a>. For each module, an explanation is available. This is for example <a href="./NA_modules.external_express.html">Express</a> module explanation, <a href="./NA_modules.external_socketio.html">Socket.IO</a> module explanation or <a href="./external-ejs.html">EJS</a> module explanation. You can see all modules in <code>Modules</code> and <code>Externals</code> section.</p>
-<h4>The Classe</h4>
+<p>NodeAtlas is an npm module (<code>node-atlas</code>) which has dependencies in order to work. <a href="./module-node-atlas.html/">All of the dependencies used are listed here</a>. For each module, an explanation is available. This is for example <a href="./NA_modules.external_express.html">Express</a> module explanation, <a href="./NA_modules.external_socketio.html">Socket.IO</a> module explanation or <a href="./external-ejs.html">EJS</a> module explanation. You can see all modules in <code>Modules</code> and <code>Externals</code> section.</p>
+<h4>The Class</h4>
 <p>The <code>node-atlas</code> module provides the <code>NA</code> object.</p>
 <pre class="prettyprint source lang-bash"><code>var NA = require(&quot;node-atlas&quot;)
 </code></pre>
-<p>The <code>NA</code> object is a class because it is instantiable.</p>
+<p>The <code>NA</code> object is a class because it is instantiable. <code>require(&quot;node-atlas&quot;)</code> loads this constructor from <code>index.js</code>. Running <code>index.js</code> does not start a server. The file that starts the CLI is <code>bin/node-atlas.js</code>.</p>
 <pre class="prettyprint source lang-bash"><code>var website = new NA(); // or `var website = NA();` // or `var website = require(&quot;node-atlas&quot;)();`
 </code></pre>
-<p>You will find <a href="./NA.html">all available publics, privates and inners functions here</a>.</p>
+<p>You will find <a href="./NA.html">all of the public, private and inner functions here</a>.</p>
 <p>You can see all classes in <code>Classes</code> section.</p>
 <h4>Namespaces</h4>
-<p>The <code>NA</code> instance have many namespaces whose <code>NA#weconfig</code> that contain all root features of <code>weconfig.json</code> or also <code>NA#modules</code> that contain all npm modules used by <code>NA</code> and already required. You can see all namespaces in <code>Namespaces</code> section.</p>
+<p>The <code>NA</code> instance has several namespaces, including <code>NA#webconfig</code>, which contains every root feature of <code>webconfig.json</code>, and <code>NA#modules</code>, which contains every npm module that <code>NA</code> already depends on. You can see all namespaces in <code>Namespaces</code> section.</p>
 <h4>Encapsulations</h4>
 <p>There are several levels of accessibility for NodeAtlas attributes and objects.</p>
 <p><strong>Outer Public</strong></p>
-<p>These are all functions avaiable as soon as <code>new NodeAtlas()</code> instance is create. These are the following:</p>
+<p>These are all functions available as soon as a <code>new NodeAtlas()</code> instance is created. These are the following:</p>
 <ul>
 <li><a href="./NA.html#start">start()</a></li>
 <li><a href="./NA.html#init">init(options)</a></li>
@@ -76,27 +76,27 @@
 <p><strong>Inner Public</strong></p>
 <p>These are all functions available in <a href="./NA_controllers%255B%255D.html">NodeAtlas Controllers Hooks</a>.</p>
 <p><strong>Outer Private</strong></p>
-<p>These are all functions which have not purpose to be used but which are re-writable if you want. The prefix used for them is <code>(private)</code> in the documentation.</p>
+<p>These are all functions which are not meant to be used, but which you can redefine if you need to. The prefix used for them is <code>(private)</code> in the documentation.</p>
 <p><strong>Inner Private</strong></p>
 <p>These are all functions which are not accessible from outside but used in the <code>NA</code> class. The prefix used for them is <code>(private, inner)</code> in the documentation.</p>
 <hr>
 <div id="version-francaise"></div>
 <h2>Version française</h2>
 <h3>Avant-propos</h3>
-<p>NodeAtlas est un module npm qui repose lui-même sur divers module npm. Afin de bien comprendre comment exploiter ce module, cette documentation de l'API est a disposition, et nous allons voir ci-après comment l'utiliser.</p>
+<p>NodeAtlas est un module npm qui repose lui-même sur divers modules npm. Afin de bien comprendre comment exploiter ce module, cette documentation de l'API est à disposition, et nous allons voir ci-après comment l'utiliser.</p>
 <h3>Le module</h3>
-<p>NodeAtlas est un module npm (<code>node-atlas</code>) qui a des dépendances pour fonctionner. <a href="./module-node-atlas.html/">L'intégralité des dépendances utilisées est listés ici</a>. Pour chaque module, une explication est disponible. Voici par exemple celle des modules <a href="./NA_modules.external_express.html">Express</a>, <a href="./NA_modules.external_socketio.html">Socket.IO</a> ou <a href="./external-ejs.html">EJS</a>. Vous pourrez consulter ces modules dans les sections <code>Modules</code> et <code>Externals</code>.</p>
+<p>NodeAtlas est un module npm (<code>node-atlas</code>) qui a des dépendances pour fonctionner. <a href="./module-node-atlas.html/">L'intégralité des dépendances utilisées est listée ici</a>. Pour chaque module, une explication est disponible. Voici par exemple celle des modules <a href="./NA_modules.external_express.html">Express</a>, <a href="./NA_modules.external_socketio.html">Socket.IO</a> ou <a href="./external-ejs.html">EJS</a>. Vous pourrez consulter ces modules dans les sections <code>Modules</code> et <code>Externals</code>.</p>
 <h4>La classe</h4>
 <p>Le module <code>node-atlas</code> délivre l'objet <code>NA</code>.</p>
 <pre class="prettyprint source lang-bash"><code>var NA = require(&quot;node-atlas&quot;)
 </code></pre>
-<p>L'objet <code>NA</code> est une classe car il est fait pour être instancé.</p>
+<p>L'objet <code>NA</code> est une classe car il est fait pour être instancié. <code>require(&quot;node-atlas&quot;)</code> charge ce constructeur depuis <code>index.js</code>. Exécuter <code>index.js</code> ne démarre pas de serveur. Le fichier qui démarre la CLI est <code>bin/node-atlas.js</code>.</p>
 <pre class="prettyprint source lang-bash"><code>var website = new NA(); // ou `var website = NA();` // ou `var website = require(&quot;node-atlas&quot;)();`
 </code></pre>
-<p>Vous trouverez l'<a href="./NA.html">intégralité des fonctions disponible de manière publique, privés et interne et privés ici</a>.</p>
+<p>Vous trouverez l'<a href="./NA.html">intégralité des fonctions publiques, privées et internes ici</a>.</p>
 <p>Vous pourrez consulter cette classe dans la section <code>Classes</code>.</p>
 <h4>Les espaces de nom</h4>
-<p>L'instance de <code>NA</code> possède plusieurs namespaces dont <code>NA#weconfig</code> contenant l'intégralité des fonctionalités racine du <code>weconfig.json</code> ou encore <code>NA#modules</code> contenant l'intégralité des modules npm dont <code>NA</code> dépend déjà inclus. Vous pourrez consulter ces namespaces dans la section <code>Namespaces</code>.</p>
+<p>L'instance de <code>NA</code> possède plusieurs namespaces dont <code>NA#webconfig</code> contenant l'intégralité des fonctionnalités racine du <code>webconfig.json</code> ou encore <code>NA#modules</code> contenant l'intégralité des modules npm dont <code>NA</code> dépend déjà inclus. Vous pourrez consulter ces namespaces dans la section <code>Namespaces</code>.</p>
 <h4>Les encapsulations</h4>
 <p>Il y a plusieurs niveaux de visibilité pour les attributs et objets de NodeAtlas.</p>
 <p><strong>Publique externe</strong></p>
@@ -111,9 +111,9 @@
 <li><a href="./NA.html#created">created(callback)</a></li>
 </ul>
 <p><strong>Publique interne</strong></p>
-<p>Ce sont toutes les fonctions disponibles dans <a href="./NA_controllers%255B%255D.html">les points d'encrage des contrôleurs de NodeAtlas</a>.</p>
+<p>Ce sont toutes les fonctions disponibles dans <a href="./NA_controllers%255B%255D.html">les points d'ancrage des contrôleurs de NodeAtlas</a>.</p>
 <p><strong>Privée externe</strong></p>
-<p>Ce sont toutes les fonctions qui n'ont pas pour but d'être utilisée mais qui sont redéfinissable au besoin. Elles sont préfixées par <code>(private)</code> dans la documentation.</p>
+<p>Ce sont toutes les fonctions qui n'ont pas pour but d'être utilisées mais qui sont redéfinissables au besoin. Elles sont préfixées par <code>(private)</code> dans la documentation.</p>
 <p><strong>Privée interne</strong></p>
 <p>Ce sont toutes les fonctions qui sont inaccessibles à part dans le code source de NodeAtlas. Elles sont préfixées par <code>(private, inner)</code> dans la documentation.</p></article>
     </section>
@@ -132,7 +132,7 @@
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 3.6.7</a> on Fri Dec 04 2026 17:09:26 GMT+0100 (Central European Standard Time)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 3.6.7</a> on Tue Dec 08 2026 15:24:11 GMT+0100 (Central European Standard Time)
 </footer>
 
 <script> prettyPrint(); </script>

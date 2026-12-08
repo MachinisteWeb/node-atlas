@@ -13,7 +13,7 @@
 		<meta name="og:image" content="https://node-atlas.js.org/media/images/min/logo-big.png">
 		<meta name="og:locale" content="fr-fr">
 		<meta name="og:type" content="website">
-		<meta name="og:updated_time" content="1796399631639">
+		<meta name="og:updated_time" content="1796739763804">
 
 		<meta name="robots" content="index, follow">
 
@@ -350,7 +350,7 @@ website.init({
 			<div class="content cmpt">
 				<div class="content--outer" data-name="Menu"></div>
 				<div class="content--inner">
-					<h2 id="partie-outils">Partie outils</h2><h3 id="minifier-les-css-js">Minifier les CSS / JS</h3><p>Vous pouvez automatiquement générer des fichiers CSS et JS minifiés et offusqués en créant des paquetages en référençant les groupes de fichiers d'entrée par leur chemin d'accès et le chemin du fichier de sortie. Vous pouvez bien entendu en faire autant que vous le souhaitez. La génération des fichiers se fait à chaque démarrage de NodeAtlas que ce soit en tant que serveur ou via la commande <code>--generate</code> pour peu qu'un paquetage existe dans le webconfig.</p><h4 id="créer-des-paquetages">Créer des paquetages</h4><p>Avec la configuration suivante :</p><pre><code class="language-json">{
+					<h2 id="partie-outils">Partie outils</h2><h3 id="minifier-les-css-js">Minifier les CSS / JS</h3><p>Vous pouvez automatiquement générer des fichiers CSS et JS minifiés et obfusqués en créant des paquetages en référençant les groupes de fichiers d'entrée par leur chemin d'accès et le chemin du fichier de sortie. Vous pouvez bien entendu en faire autant que vous le souhaitez. La génération des fichiers se fait à chaque démarrage de NodeAtlas que ce soit en tant que serveur ou via la commande <code>--generate</code> pour peu qu'un paquetage existe dans le webconfig.</p><h4 id="créer-des-paquetages">Créer des paquetages</h4><p>Avec la configuration suivante :</p><pre><code class="language-json">{
    "bundles": {
       "javascripts": {
          "javascripts/boot.min.js": [
@@ -644,7 +644,7 @@ website.init({
          "view": "index.htm"
       }
    }
-}</code></pre><p><em>Note : ceci n'est pas conseillé en production car cela ralenti les réponses des pages.</em></p><h4 id="la-version-dans-les-noms-de-fichiers-générés">La version dans les noms de fichiers générés</h4><p>Afin de forcer le navigateur à charger de nouveau vos fichiers en cache il est intéressant de changer leur nom pour chaque version. Ainsi l'occurence <code>{version}</code>, sera remplacée par le numéro de version de votre site actuel (par défaut <code>0.0.0</code>).</p><p>Ainsi, si vous avez un fichier <code>package.json</code> ou un <code>webconfig.json</code> valide avec un numéro de version indiqué sous la propriété version, ce numéro remplacera la valeur <code>{version}</code>. Ainsi avec le webconfig suivant :</p><p><em>webconfig</em></p><pre><code class="language-js">{
+}</code></pre><p><em>Note : ceci n'est pas conseillé en production car cela ralentit les réponses des pages.</em></p><h4 id="la-version-dans-les-noms-de-fichiers-générés">La version dans les noms de fichiers générés</h4><p>Afin de forcer le navigateur à charger de nouveau vos fichiers en cache il est intéressant de changer leur nom pour chaque version. Ainsi l'occurrence <code>{version}</code>, sera remplacée par le numéro de version de votre site actuel (par défaut <code>0.0.0</code>).</p><p>Ainsi, si vous avez un fichier <code>package.json</code> ou un <code>webconfig.json</code> valide avec un numéro de version indiqué sous la propriété version, ce numéro remplacera la valeur <code>{version}</code>. Ainsi avec le webconfig suivant :</p><p><em>webconfig</em></p><pre><code class="language-js">{
    "version": "1.0.0",
    "bundles": "bundles.json"
    "routes": "routes.json"
@@ -686,7 +686,7 @@ website.init({
          "view": "index.htm"
       }
    }
-}</code></pre><h3 id="generer-les-css-avec-less">Générer les CSS avec Less</h3><p>Vous pouvez utiliser le préprocesseur Less pour créer vos CSS. Le fonctionnement est le suivant : à chaque fois qu'une requête CSS est effectuée, si un équivalent Less existe il est lu et celui-ci génère la CSS. Une fois l'opération effectuée, on renvoi la CSS demandée.</p><p>Avec la structure suivante :</p><pre><code>├─ assets/
+}</code></pre><h3 id="generer-les-css-avec-less">Générer les CSS avec Less</h3><p>Vous pouvez utiliser le préprocesseur Less 4 pour créer vos CSS. À chaque requête vers un fichier <code>.css</code>, NodeAtlas compile le fichier <code>.less</code> de même nom, puis renvoie la CSS. Une requête vers <code>nom.min.css</code> ou <code>nom-min.css</code> compile aussi <code>nom.less</code>.</p><p>Avec la structure suivante :</p><pre><code>├─ assets/
 │  └─ stylesheets
 │     └─ common.less
 ├─ views/
@@ -708,7 +708,7 @@ website.init({
    &lt;/body&gt;
 &lt;/html&gt;</code></pre><p><em>assets/stylesheets/common.less</em></p><pre><code class="language-css">p {
    color: #f00;
-}</code></pre><p>vous génèrerez le fichier <code>assets/stylesheets/common.css</code> en appelant l'URL <code>http://localhost/</code> ou <code>http://localhost/stylesheets/common.css</code>.</p><h4 id="source-map-minification-et-autoprefix">Source Map, minification et autoprefix</h4><p>Par défaut, dans l'exemple ci-dessus un fichier <code>common.css.map</code> sera généré. Celui-ci permet à votre navigateur de vous indiquer qu'elle ligne du fichier <code>.less</code> a générée la propriété CSS de l'élément que vous avez sélectionné dans votre débogueur.</p><p>Cela se désactive avec <code>less.sourceMap</code> à <code>false</code> :</p><pre><code class="language-json">   "less": {
+}</code></pre><p>vous générerez le fichier <code>assets/stylesheets/common.css</code> en appelant l'URL <code>http://localhost/</code> ou <code>http://localhost/stylesheets/common.css</code>.</p><h4 id="source-map-minification-et-autoprefix">Source Map, minification et autoprefix</h4><p>Par défaut, dans l'exemple ci-dessus un fichier <code>common.css.map</code> sera généré. Celui-ci permet à votre navigateur de vous indiquer quelle ligne du fichier <code>.less</code> a généré la propriété CSS de l'élément que vous avez sélectionné dans votre débogueur.</p><p>Cela se désactive avec <code>less.sourceMap</code> à <code>false</code> :</p><pre><code class="language-json">   "less": {
       "sourceMap": false
    },
    "routes": {
@@ -718,12 +718,12 @@ website.init({
    },
    "routes": {
       "/": "index.htm"
-   }</code></pre><p>Pour finir, vous pouvez également ajouter automatiquement les prefix vendeur comme <code>--webkit</code>, <code>--moz</code>, <code>--ms</code>, <code>--o</code> lors de la génération sans vous en préoccuper dans vos sources !</p><pre><code class="language-json">   "less": {
+   }</code></pre><p>Pour finir, vous pouvez également ajouter automatiquement les préfixes vendeurs comme <code>--webkit</code>, <code>--moz</code>, <code>--ms</code>, <code>--o</code> lors de la génération sans vous en préoccuper dans vos sources !</p><pre><code class="language-json">   "less": {
       "autoprefix": true
    },
    "routes": {
       "/": "index.htm"
-   }</code></pre><h4 id="compiler-les-less-avec---generate">Compiler les Less avec <code>--generate</code></h4><p>Comme les Less sont compilés à la volé, quand le fichier est demandé en HTTP(s), toutes modifications dans le Less demandera de faire tourner le site pour la répercuter dans la CSS. Ensuite seulement vous pourrez minifier vos CSS. Il est possible d'automatiser cette tâche pour ne pas avoir à démarrer le site grâce à <code>less.files</code>.</p><p>Avec le <code>webconfig.json</code> suivant :</p><pre><code class="language-json">{
+   }</code></pre><h4 id="compiler-les-less-avec---generate">Compiler les Less avec <code>--generate</code></h4><p>Comme les Less sont compilés à la volée, quand le fichier est demandé en HTTP(s), toute modification dans le Less demandera de faire tourner le site pour la répercuter dans la CSS. Ensuite seulement vous pourrez minifier vos CSS. Il est possible d'automatiser cette tâche pour ne pas avoir à démarrer le site grâce à <code>less.files</code>.</p><p>Avec le <code>webconfig.json</code> suivant :</p><pre><code class="language-json">{
    "less": {
       "files": [
          "stylesheets/common.less",
@@ -757,7 +757,7 @@ website.init({
    "routes": {
       "/": "index.htm"
    }
-}</code></pre><h3 id="generer-les-css-avec-stylus">Générer les CSS avec Stylus</h3><p>Vous pouvez utiliser le préprocesseur Stylus pour créer vos CSS. Le fonctionnement est le suivant : à chaque fois qu'une requête CSS est effectuée, si un équivalent Stylus existe il est lu et celui-ci génère la CSS. Une fois l'opération effectuée, on renvoi la CSS demandée.</p><p>Avec la structure suivante :</p><pre><code>├─ assets/
+}</code></pre><h3 id="generer-les-css-avec-stylus">Générer les CSS avec Stylus</h3><p>Vous pouvez utiliser le préprocesseur Stylus pour créer vos CSS. Le fonctionnement est le suivant : à chaque fois qu'une requête CSS est effectuée, si un équivalent Stylus existe il est lu et celui-ci génère la CSS. Une fois l'opération effectuée, on renvoie la CSS demandée.</p><p>Avec la structure suivante :</p><pre><code>├─ assets/
 │  └─ stylesheets
 │     └─ common.styl
 ├─ views/
@@ -778,7 +778,7 @@ website.init({
       &lt;p&gt;Cette ligne est rouge.&lt;/p&gt;
    &lt;/body&gt;
 &lt;/html&gt;</code></pre><p><em>assets/stylesheets/common.styl</em></p><pre><code class="language-css">p
-   color: #f00</code></pre><p>vous générerez le fichier <code>assets/stylesheets/common.css</code> en appelant l'URL <code>http://localhost/</code> ou <code>http://localhost/stylesheets/common.css</code>.</p><h4 id="source-map-minification-et-autoprefix-1">Source Map, minification et autoprefix</h4><p>Par défaut, dans l'exemple ci-dessus un fichier <code>common.css.map</code> sera généré. Celui-ci permet à votre navigateur de vous indiquer qu'elle ligne du fichier <code>.styl</code> a générée la propriété CSS de l'élément que vous avez sélectionné dans votre débogueur.</p><p>Cela se désactive avec <code>stylus.sourceMap</code> à <code>false</code> :</p><pre><code class="language-json">   "stylus": {
+   color: #f00</code></pre><p>vous générerez le fichier <code>assets/stylesheets/common.css</code> en appelant l'URL <code>http://localhost/</code> ou <code>http://localhost/stylesheets/common.css</code>.</p><h4 id="source-map-minification-et-autoprefix-1">Source Map, minification et autoprefix</h4><p>Par défaut, dans l'exemple ci-dessus un fichier <code>common.css.map</code> sera généré. Celui-ci permet à votre navigateur de vous indiquer quelle ligne du fichier <code>.styl</code> a généré la propriété CSS de l'élément que vous avez sélectionné dans votre débogueur.</p><p>Cela se désactive avec <code>stylus.sourceMap</code> à <code>false</code> :</p><pre><code class="language-json">   "stylus": {
       "sourceMap": false
    },
    "routes": {
@@ -788,12 +788,12 @@ website.init({
    },
    "routes": {
       "/": "index.htm"
-   }</code></pre><p>Pour finir, vous pouvez également ajouter automatiquement les prefix vendeur comme <code>--webkit</code>, <code>--moz</code>, <code>--ms</code>, <code>--o</code> lors de la génération sans vous en préoccuper dans vos sources !</p><pre><code class="language-json">   "stylus": {
+   }</code></pre><p>Pour finir, vous pouvez également ajouter automatiquement les préfixes vendeurs comme <code>--webkit</code>, <code>--moz</code>, <code>--ms</code>, <code>--o</code> lors de la génération sans vous en préoccuper dans vos sources !</p><pre><code class="language-json">   "stylus": {
       "autoprefix": true
    },
    "routes": {
       "/": "index.htm"
-   }</code></pre><p><em>Note:</em> Plus d'options sur <a href="https://www.npmjs.com/package/stylus">la documentation du module Stylus</a>.</p><h4 id="compiler-les-stylus-avec---generate">Compiler les Stylus avec <code>--generate</code></h4><p>Comme les Stylus sont compilés à la volé, quand le fichier est demandé en HTTP(s), toutes modifications dans le Stylus demandera de faire tourner le site pour la répercuter dans la CSS. Ensuite seulement vous pourrez minifier vos CSS. Il est possible d'automatiser cette tâche pour ne pas avoir à démarrer le site grâce à <code>stylus.files</code>.</p><p>Avec le <code>webconfig.json</code> suivant :</p><pre><code class="language-json">{
+   }</code></pre><p><em>Note:</em> Plus d'options sur <a href="https://www.npmjs.com/package/stylus">la documentation du module Stylus</a>.</p><h4 id="compiler-les-stylus-avec---generate">Compiler les Stylus avec <code>--generate</code></h4><p>Comme les Stylus sont compilés à la volée, quand le fichier est demandé en HTTP(s), toute modification dans le Stylus demandera de faire tourner le site pour la répercuter dans la CSS. Ensuite seulement vous pourrez minifier vos CSS. Il est possible d'automatiser cette tâche pour ne pas avoir à démarrer le site grâce à <code>stylus.files</code>.</p><p>Avec le <code>webconfig.json</code> suivant :</p><pre><code class="language-json">{
    "stylus": {
       "files": [
          "stylesheets/common.styl",
@@ -828,7 +828,7 @@ website.init({
       "/": "index.htm"
    }
 }</code></pre><h3 id="optimiser-les-images-supprime-de-la-v2-0-2+">Optimiser les images (Supprimé de la v2.0.2+)</h3><blockquote>
-<p>Cette fonctionnalité n'existe plus dans la v2.0.2. La v2.0.1 est identique a cette version avec cette fonctionnalité en plus. Les versions suivantes n'incluront plus ces dépendances souffrant de vulnérabilités et n'étant plus correctement maintenues. Vous pouvez vous tourner vers d'autres outils qui ferront cela beaucoup mieux.</p>
+<p>Cette fonctionnalité n'existe plus dans la v2.0.2. La v2.0.1 est identique à cette version avec cette fonctionnalité en plus. Les versions suivantes n'incluront plus ces dépendances souffrant de vulnérabilités et n'étant plus correctement maintenues. Vous pouvez vous tourner vers d'autres outils qui feront cela beaucoup mieux.</p>
 </blockquote><p>Vous pouvez automatiquement optimiser les images que vous allez utiliser dans votre site pour en limiter le poids de chargement en créant des Optimizations en référençant les fichiers d'entrés par leur chemin d'accès et le chemin du dossier de sortie. Vous pouvez bien entendu en faire autant que vous le souhaitez. L'optimisation des images se fait à chaque démarrage de NodeAtlas que ce soit en tant que serveur ou via la commande <code>--generate</code> pour peu que des optimisations existe dans le webconfig.</p><h4 id="créer-des-optimisations">Créer des optimisations</h4><p>Avec la configuration suivante :</p><pre><code class="language-json">{
    "optimizations": {
       "images": {
@@ -877,7 +877,7 @@ website.init({
          "view": "index.htm"
       }
    }
-}</code></pre><h4 id="ajouter-des-options-aux-optimisations">Ajouter des options aux optimisations</h4><p>Il est possible de redéfinir les options par défaut pour l'optimisation via ses 4 objets :</p><pre><code class="language-json">{
+}</code></pre><h4 id="ajouter-des-options-aux-optimisations">Ajouter des options aux optimisations</h4><p>Il est possible de redéfinir les options par défaut pour l'optimisation via ces 4 objets :</p><pre><code class="language-json">{
    "optimizations": {
       "jpg": { "progressive": false },
       "gif": { "interlaced": false },
@@ -990,7 +990,7 @@ website.init({
          "view": "index.htm"
       }
    }
-}</code></pre><p><em>Note : si vos optimisations sont dans un fichier partagé, vous pouvez également les désactiver simplement en retirant la ligne <code>"optimizations": "optimizations.json"</code>.</em></p><h4 id="ré-générer-les-optimizations-avant-chaque-rendu-de-page">Ré-générer les optimizations avant chaque rendu de page</h4><p>Vous pouvez demander à ce que les fichiers soient régénérés avant chaque affichage de page avec les propriétés <code>"imgOptimizationsBeforeResponse": true</code>.</p><pre><code class="language-json">{
+}</code></pre><p><em>Note : si vos optimisations sont dans un fichier partagé, vous pouvez également les désactiver simplement en retirant la ligne <code>"optimizations": "optimizations.json"</code>.</em></p><h4 id="régénérer-les-optimisations-avant-chaque-rendu-de-page">Régénérer les optimisations avant chaque rendu de page</h4><p>Vous pouvez demander à ce que les fichiers soient régénérés avant chaque affichage de page avec les propriétés <code>"imgOptimizationsBeforeResponse": true</code>.</p><pre><code class="language-json">{
    "imgOptimizationsBeforeResponse": false,
    "optimizations": {
       "images": {
@@ -1005,7 +1005,7 @@ website.init({
          "view": "index.htm"
       }
    }
-}</code></pre><p><em>Note : ceci n'est pas conseillé en production car cela ralenti les réponses des pages.</em></p><h3 id="injection-de-css-sur-les-balises">Injection de CSS sur les balises</h3><p>Quand on crée des templates pour envoyer des lettres d'informations par email, ou même de simple message, on ne peut pas attacher de feuille de style. Le seul moyen à notre disposition est d'écrire les instructions CSS dans le template à l'intérieur de l'attribut <code>style</code> brisant ainsi la séparation du font et de la forme.</p><h4 id="injection-spécifique">Injection spécifique</h4><p>Avec <code>injectCss</code>, il vous suffit d'habiller votre template comme à votre habitude via une feuille de style et NodeAtlas injectera à chaque rendu les styles dans l'attribut <code>style</code>. Il ne vous restera plus qu'à générer vos templates.</p><p>Avec par exemple la configuration suivante :</p><pre><code class="language-json">{
+}</code></pre><p><em>Note : ceci n'est pas conseillé en production car cela ralentit les réponses des pages.</em></p><h3 id="injection-de-css-sur-les-balises">Injection de CSS sur les balises</h3><p>Quand on crée des templates pour envoyer des lettres d'informations par email, ou même de simples messages, on ne peut pas attacher de feuille de style. Le seul moyen à notre disposition est d'écrire les instructions CSS dans le template à l'intérieur de l'attribut <code>style</code> brisant ainsi la séparation du fond et de la forme.</p><h4 id="injection-spécifique">Injection spécifique</h4><p>Avec <code>injectCss</code>, il vous suffit d'habiller votre template comme à votre habitude via une feuille de style et NodeAtlas injectera à chaque rendu les styles dans l'attribut <code>style</code>. Il ne vous restera plus qu'à générer vos templates. L'injection lit la feuille avec PostCSS : le texte du sélecteur ou de la valeur écrit dans <code>style</code> peut différer de la feuille source.</p><p>Avec par exemple la configuration suivante :</p><pre><code class="language-json">{
    "routes": {
       "/": {
          "view": "email.htm",

@@ -30,8 +30,8 @@
 <li><code>http://localhost/</code> (répond à la racine),</li>
 <li><code>http://localhost/membre.html</code> (ne répondra pas si demandée en POST),</li>
 <li><code>http://localhost/membre-sans-extension/</code> (ne répondra pas si demandée en GET),</li>
-<li><code>http://localhost/a-propos.html</code> (renvoi « Cannot GET about.html » car le contenu d'une route doit <strong>obligatoirement</strong> commencer par un <code>/</code> pour être référencée),</li>
-<li><code>http://localhost/erreur.html</code> (renvoi du contenu plein texte (sans balise) avec une erreur 404).</li>
+<li><code>http://localhost/a-propos.html</code> (renvoie « Cannot GET about.html » car le contenu d'une route doit <strong>obligatoirement</strong> commencer par un <code>/</code> pour être référencée),</li>
+<li><code>http://localhost/erreur.html</code> (renvoie du contenu plein texte (sans balise) avec une erreur 404).</li>
 </ul><p><em>Note : si</em> <code>viewsRelativePath</code> <em>n'est pas présent dans <code>webconfig.json</code>, par défaut le dossier des vues est bien</em> <code>views</code>. <code>viewsRelativePath</code> <em>est donc utile seulement pour changer le nom / chemin du répertoire.</em></p><h4 id="raccourci-de-route">Raccourci de route</h4><p>La configuration ci-dessous est équivalente à la configuration de la section juste au-dessus</p><pre><code class="language-json">{
     "viewsRelativePath": "views",
     "routes": {
@@ -178,7 +178,7 @@
     &lt;?- include("partials/foot.htm") ?&gt;</code></pre><p>vous aurez accès aux adresses :</p><ul>
 <li><code>http://localhost/</code></li>
 <li><code>http://localhost/liste-des-membres/</code></li>
-</ul><p><em>Note : pour plus d'information sur la différence entre <code>&lt;?</code>, <code>&lt;?-</code>, <code>&lt;?=</code>, etc. vous pouvez vous référez à la section <a href="#moteur-de-template-ejs">moteur de template</a>.</em></p><h3 id="variations">Variations</h3><p>Il est possible avec la même vue et les mêmes inclusions de générer des pages aux contenus différents (utile en mode génération de maquettes HTML). Activer les variations avec la configuration suivante :</p><pre><code class="language-json">{
+</ul><p><em>Note : pour plus d'information sur la différence entre <code>&lt;?</code>, <code>&lt;?-</code>, <code>&lt;?=</code>, etc. vous pouvez vous référer à la section <a href="#moteur-de-template-ejs">moteur de template</a>.</em></p><h3 id="variations">Variations</h3><p>Il est possible avec la même vue et les mêmes inclusions de générer des pages aux contenus différents (utile en mode génération de maquettes HTML). Activer les variations avec la configuration suivante :</p><pre><code class="language-json">{
     "variation": "common.json",
     "variationsRelativePath": "variations",
     "routes": {
@@ -315,7 +315,7 @@
 <li><code>http://localhost/</code></li>
 <li><code>http://localhost/home/</code></li>
 <li><code>http://localhost/accueil/</code></li>
-</ul><p><em>Note : par défaut c'est le</em> <code>languageCode</code> <em>racine qui conditionne la langue d'affichage du site. Il est aussi possible de changer la langue avec un</em> <code>languageCode</code> par page. <em>Il faut également savoir que dès que le site ou une page à un</em> <code>languageCode</code> <em>dans la configuration, ses fichiers de variations doivent être placées dans un sous répertoire portant le nom du</em> <code>languageCode</code>.</p><h4 id="utiliser-variations-et-localisations-ensemble">Utiliser variations et localisations ensemble</h4><p>Vous avez peut-être constaté dans l'exemple précédent que le fichier <code>landing.json</code> n'était pas dans le dossier <code>en-us/</code> ou <code>fr-fr/</code>. Cela est tout à fait possible et signifie qu'il sera utilisé dans les langues qui ne le possèdent pas dans leur dossier.</p><p>Aussi, quand un <code>languageCode</code> est précisé, NodeAtlas part d'abord chercher la valeur dans le fichier du dossier correspondant. Si celle-ci n'y est pas, alors il part la chercher dans le dossier parent (celui utilisé en standard pour les variations sans localisation).</p><p>Cela va vous permettre par exemple de gérer la langue maître directement dans le dossier de variation. Ainsi avec l'exemple suivant :</p><pre><code class="language-txt">┊┉
+</ul><p><em>Note : par défaut c'est le</em> <code>languageCode</code> <em>racine qui conditionne la langue d'affichage du site. Il est aussi possible de changer la langue avec un</em> <code>languageCode</code> par page. <em>Il faut également savoir que dès que le site ou une page a un</em> <code>languageCode</code> <em>dans la configuration, ses fichiers de variations doivent être placés dans un sous-répertoire portant le nom du</em> <code>languageCode</code>.</p><h4 id="utiliser-variations-et-localisations-ensemble">Utiliser variations et localisations ensemble</h4><p>Vous avez peut-être constaté dans l'exemple précédent que le fichier <code>landing.json</code> n'était pas dans le dossier <code>en-us/</code> ou <code>fr-fr/</code>. Cela est tout à fait possible et signifie qu'il sera utilisé dans les langues qui ne le possèdent pas dans leur dossier.</p><p>Aussi, quand un <code>languageCode</code> est précisé, NodeAtlas part d'abord chercher la valeur dans le fichier du dossier correspondant. Si celle-ci n'y est pas, alors il part la chercher dans le dossier parent (celui utilisé en standard pour les variations sans localisation).</p><p>Cela va vous permettre par exemple de gérer la langue maître directement dans le dossier de variation. Ainsi avec l'exemple suivant :</p><pre><code class="language-txt">┊┉
 ├─ variations/
 │  ├─ common.json
 │  ├─ home.json
@@ -342,7 +342,7 @@
 │  └─ members.htm
 ├─ webconfig.json
 ├─ webconfig.en-us.json
-└─ webconfig.fr-fr.json</code></pre><p>vous pourriez avoir les <code>webconfig.json</code> suivant :</p><p><em>webconfig.json</em></p><pre><code class="language-json">{
+└─ webconfig.fr-fr.json</code></pre><p>vous pourriez avoir les <code>webconfig.json</code> suivants :</p><p><em>webconfig.json</em></p><pre><code class="language-json">{
     "routes": {
         "/": {
             "view": "landing.htm",
@@ -558,7 +558,7 @@
     "titlePage": "Bienvenue",
     "classPage": "index",
     "content": "&lt;p&gt;C'est la page d'accueil.&lt;/p&gt;"
-}</code></pre><p>vous pourez générer avec ces vues :</p><p><em>views/common.htm</em></p><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+}</code></pre><p>vous pourrez générer avec ces vues :</p><p><em>views/common.htm</em></p><pre><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html lang="fr-fr"&gt;
     &lt;head&gt;
         &lt;meta charset="utf-8"&gt;
@@ -577,7 +577,7 @@
 
         &lt;script async="true" type="text/javascript" src="javascripts/&lt;?= common.classJsCommon ?&gt;.js"&gt;&lt;/script&gt;
     &lt;/body&gt;
-&lt;/html&gt;</code></pre><p><em>views/partals/header.htm</em></p><pre><code class="language-html">    &lt;? if (specific.titlePage) { ?&gt;
+&lt;/html&gt;</code></pre><p><em>views/partials/header.htm</em></p><pre><code class="language-html">    &lt;? if (specific.titlePage) { ?&gt;
     &lt;header&gt;
         &lt;h1&gt;&lt;?= specific.titlePage ?&gt;&lt;/h1&gt;
     &lt;/header&gt;
@@ -615,7 +615,7 @@
         &lt;/div&gt;
         &lt;script async="true" type="text/javascript" src="javascripts/common.js"&gt;&lt;/script&gt;
     &lt;/body&gt;
-&lt;/html&gt;</code></pre><h3 id="fichiers-partages">Fichiers partagés</h3><p>Il est possible de partager plus de contenu que ce qu'il y a dans le dossier hébergé par <code>assetsRelativePath</code>. Il est tout à fait possible de partager des vues ou des modèles avec la partie cliente par exemple. On appel les fichiers de ses dossiers des fichiers statiques.</p><p>Voyons l'exemple suivant :</p><p>avec cet ensemble de fichiers</p><pre><code class="language-txt">├─ models/
+&lt;/html&gt;</code></pre><h3 id="fichiers-partages">Fichiers partagés</h3><p>Il est possible de partager plus de contenu que ce qu'il y a dans le dossier hébergé par <code>assetsRelativePath</code>. Il est tout à fait possible de partager des vues ou des modèles avec la partie cliente par exemple. On appelle les fichiers de ses dossiers des fichiers statiques.</p><p>Voyons l'exemple suivant :</p><p>avec cet ensemble de fichiers</p><pre><code class="language-txt">├─ models/
 │  └─ user.js
 ├─ views/
 │  └─ index.htm
@@ -673,7 +673,7 @@
             return publics;
         }
     };
-}));</code></pre><p>Nous pourrons accéder aux fichiers HTML <code>http://localhost/</code> et au JavaScript <code>http://localhost/javascripts/user.js</code>.</p><h4 id="maxage-etag-etc-1">maxAge, Etag, etc.</h4><p>Il est possible de configurer les informations livrées par NodeAtlas à la demande d'une ressource statique (comme le <code>maxAge</code>, l'<code>Etag</code>, etc.) via la propriété <code>staticOptions</code>. Dans ce cas, on ne fournit plus une <code>string</code> mais un <code>Object</code> et la propriété initiale devient le paramètre <code>path</code>. Par défaut les <code>staticOptions</code> sont celle global au webconfig (voir les options d'<a href="http://expressjs.com/fr/api.html">Express</a>).</p><pre><code class="language-json">{
+}));</code></pre><p>Nous pourrons accéder aux fichiers HTML <code>http://localhost/</code> et au JavaScript <code>http://localhost/javascripts/user.js</code>.</p><h4 id="maxage-etag-etc-1">maxAge, Etag, etc.</h4><p>Il est possible de configurer les informations livrées par NodeAtlas à la demande d'une ressource statique (comme le <code>maxAge</code>, l'<code>Etag</code>, etc.) via la propriété <code>staticOptions</code>. Dans ce cas, on ne fournit plus une <code>string</code> mais un <code>Object</code> et la propriété initiale devient le paramètre <code>path</code>. Par défaut les <code>staticOptions</code> sont celles globales au webconfig (voir les options d'<a href="http://expressjs.com/fr/api.html">Express</a>).</p><pre><code class="language-json">{
     "statics": {
         "/javascripts/models": {
             "path": "models",
@@ -742,7 +742,7 @@
 <li><code>http://localhost/</code></li>
 <li><code>http://localhost/liste-des-membres/</code></li>
 <li><code>http://localhost/parametre/output/</code></li>
-</ul><p><em>Note : Il n'y a pas de génération pour <code>/liste-des-membres/?foo=bar</code> car <code>output</code> est à <code>false</code>. Utilisez cette valeur pour ignorer des routes à la génération.</em></p><p>La génération s'enclenche quand on affiche la page uniquement parce que <code>htmlGenerationBeforeResponse</code> existe et est à <code>true</code>.</p><h4 id="générer-un-site-sans-partie-serveur">Générer un site sans partie serveur</h4><p>Il est également possible de gérer la création d'un site en simple page HTML avec la commande <code>--generate</code>.</p><p>Si <code>htmlGenerationBeforeResponse</code> est passé à <code>false</code> (ou enlevé) le seul moyen de générer toutes les pages du site sera via la commande <code>node-atlas --generate</code> qui génèrera toutes les pages d'un coup dans le dossier <code>serverlessRelativePath</code> à la condition que le <code>output</code> global soit à <code>true</code>.</p><p>De plus avec <code>--generate</code>, l'intégralité du dossier <code>assetsRelativePath</code> (dossier des fichiers publics) sera copié dans le dossier <code>serverlessRelativePath</code> si les deux dossiers n'ont pas un chemin identique à condition que <code>assetsCopy</code> soit à <code>true</code>.</p><p>Cela vous permet réellement d'obtenir en sortie dans le dossier de génération des pages « stand-alone » avec l'intégralité des fichiers auxquels elles font appel (CSS / JS / Images, etc.).</p><p>Voyons cela avec la configuration suivante :</p><pre><code class="language-json">{
+</ul><p><em>Note : Il n'y a pas de génération pour <code>/liste-des-membres/?foo=bar</code> car <code>output</code> est à <code>false</code>. Utilisez cette valeur pour ignorer des routes à la génération.</em></p><p>La génération s'enclenche quand on affiche la page uniquement parce que <code>htmlGenerationBeforeResponse</code> existe et est à <code>true</code>.</p><h4 id="générer-un-site-sans-partie-serveur">Générer un site sans partie serveur</h4><p>Il est également possible de gérer la création d'un site en simple page HTML avec la commande <code>--generate</code>.</p><p>Si <code>htmlGenerationBeforeResponse</code> est passé à <code>false</code> (ou enlevé) le seul moyen de générer toutes les pages du site sera via la commande <code>node-atlas --generate</code> qui générera toutes les pages d'un coup dans le dossier <code>serverlessRelativePath</code> à la condition que le <code>output</code> global soit à <code>true</code>.</p><p>De plus avec <code>--generate</code>, l'intégralité du dossier <code>assetsRelativePath</code> (dossier des fichiers publics) sera copié dans le dossier <code>serverlessRelativePath</code> si les deux dossiers n'ont pas un chemin identique à condition que <code>assetsCopy</code> soit à <code>true</code>.</p><p>Cela vous permet réellement d'obtenir en sortie dans le dossier de génération des pages « stand-alone » avec l'intégralité des fichiers auxquels elles font appel (CSS / JS / Images, etc.).</p><p>Voyons cela avec la configuration suivante :</p><pre><code class="language-json">{
     "output": true,
     "assetsCopy": true,
     "languageCode": "fr-fr",
@@ -780,7 +780,7 @@
 │  ├─ cv.html
 │  └─ en/
 │     └─ cv.html
-┊┉</code></pre><p><em>Note : si</em> <code>serverlessRelativePath</code> <em>n'est pas présent dans <code>webconfig.js</code>, par défaut le dossier des générations est bien</em> <code>serverless/</code>. <code>serverlessRelativePath</code> <em>est donc utile seulement pour changer le nom / chemin répertoire.</em></p><h4 id="générer-les-fichiers-statics">Générer les fichiers statics</h4><p>Les fichiers définis dans <code>statics</code> sont également copiable dans le dossier <code>serverlessRelativePath</code> lors de l'appel à <code>--generate</code>. Pour permettre cela, vous pouvez utiliser pour chaque dossier statique le paramètre <code>output</code> mis à <code>true</code>.</p><pre><code class="language-json">{
+┊┉</code></pre><p><em>Note : si</em> <code>serverlessRelativePath</code> <em>n'est pas présent dans <code>webconfig.js</code>, par défaut le dossier des générations est bien</em> <code>serverless/</code>. <code>serverlessRelativePath</code> <em>est donc utile seulement pour changer le nom / chemin répertoire.</em></p><h4 id="générer-les-fichiers-statiques">Générer les fichiers statiques</h4><p>Les fichiers définis dans <code>statics</code> sont également copiable dans le dossier <code>serverlessRelativePath</code> lors de l'appel à <code>--generate</code>. Pour permettre cela, vous pouvez utiliser pour chaque dossier statique le paramètre <code>output</code> mis à <code>true</code>.</p><pre><code class="language-json">{
     "statics": {
         "/javascripts/models": {
             "path": "models",
@@ -788,11 +788,11 @@
         }
     },
 }</code></pre><h3 id="moteurs-de-template">Moteurs de template</h3><p>Par défaut, NodeAtlas utilise déjà le <a href="http://ejs.co/">moteur de template EJS</a>, c'est ce qui vous permet d'utiliser du JavaScript dans les balises <code>&lt;?</code> et <code>?&gt;</code>.</p><p>Les balises <code>&lt;?</code> et <code>?&gt;</code> permettent d'inclure du JavaScript au sein même de vos templates. Il existe différentes variantes de la balise vous permettant d'afficher le résultat JavaScript dans votre template (comme vous le feriez avec un <code>document.write</code>). Les voici :</p><ul>
-<li><code>&lt;?</code> La balise « Scriptlet » par défaut, pour les structure de contrôle, pas de sortie.</li>
-<li><code>&lt;?=</code> Affiché le résultat des expressions dans le template (échappement HTML).</li>
-<li><code>&lt;?-</code> Affiché le résultat des expressions dans le template tel quel.</li>
+<li><code>&lt;?</code> La balise « Scriptlet » par défaut, pour les structures de contrôle, pas de sortie.</li>
+<li><code>&lt;?=</code> Affiche le résultat des expressions dans le template (échappement HTML).</li>
+<li><code>&lt;?-</code> Affiche le résultat des expressions dans le template tel quel.</li>
 <li><code>&lt;?#</code> Balise commentaire, pas d'exécution, pas de sortie.</li>
-<li><code>&lt;?%</code> Affiche litéralement le contenu d'une <code>&lt;?</code></li>
+<li><code>&lt;?%</code> Affiche littéralement le contenu d'une <code>&lt;?</code></li>
 <li><code>?&gt;</code> La balise de fermeture.</li>
 <li><code>-?&gt;</code> La balise Mode trim, exécute un trim sur les nouvelles lignes.</li>
 </ul><h4 id="ejs">EJS</h4><p>Cependant, EJS fonctionne normalement avec les balises <code>&lt;%</code> et <code>%&gt;</code>. Vous pouvez remettre ces valeurs ou même utiliser celles que vous souhaitez.</p><pre><code class="language-json">{
@@ -901,7 +901,7 @@ html(lang="fr-fr")
     h2 #{specific.titlePage}
     | !{specific.content}</code></pre><p>Pour tout savoir sur les possibilités du moteur de template consultez <a href="https://pugjs.org/">la documentation Pug</a>.</p><p><em>Note : si rien n'est précisé,</em> <code>pug</code> <em>vaut</em> <code>false</code>.</p><h4 id="vuejs">Vue.js</h4><p><a href="https://vuejs.org/">Vue</a> est un framework MVVM évolutif comme Angular ou React qui est utilisable en tant que moteur de rendu côté serveur pour NodeAtlas. L'avantage ici, c'est que côté client il reprend la main en hydratant le code généré depuis le serveur pour le rendre réactif côté client !</p><blockquote>
 <p>N'hésitez pas à reconsulter cette partie plus tard car elle utilise divers mécanismes de contrôleur que nous allons apprendre à utiliser dans la prochaine partie.</p>
-</blockquote><p>Nous vous proposons de mettre en place l'utilisation de <a href="https://fr.vuejs.org/">Vue</a> + <a href="https://router.vuejs.org/fr/">Vue Router</a> + <a href="https://ssr.vuejs.org/fr/">Vue Server Renderer</a> à travers la commande suivante :</p><pre><code class="language-bash">node-atlas --create hello-vue</code></pre><p>puis de l'initialiser à l'aide de la commande</p><pre><code class="language-bash">cd ./hello-vue/
+</blockquote><p>Nous vous proposons de mettre en place l'utilisation de <a href="https://fr.vuejs.org/">Vue</a> 3 + <a href="https://router.vuejs.org/fr/">Vue Router</a> 4 + <a href="https://fr.vuejs.org/guide/scaling-up/ssr.html"><code>@vue/server-renderer</code></a> à travers la commande suivante :</p><pre><code class="language-bash">node-atlas --create hello-vue</code></pre><p>puis de l'initialiser à l'aide de la commande</p><pre><code class="language-bash">cd ./hello-vue/
 npm install</code></pre><p>et enfin de le démarrer avec la commande</p><pre><code class="language-bash">node-atlas --browse</code></pre><ul>
 <li><a href="https://github.com/MachinisteWeb/node-atlas-hello-vue">Retrouvez les sources et toutes les explications d'utilisation sur le dépôt GitHub dédié</a>.</li>
 </ul><div><div class="before">

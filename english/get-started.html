@@ -13,7 +13,7 @@
 		<meta name="og:image" content="https://node-atlas.js.org/media/images/min/logo-big.png">
 		<meta name="og:locale" content="en-us">
 		<meta name="og:type" content="website">
-		<meta name="og:updated_time" content="1796399632654">
+		<meta name="og:updated_time" content="1796739764417">
 
 		<meta name="robots" content="index, follow">
 
@@ -368,7 +368,7 @@ website.init({
             "view": "index.htm"
         }
     }
-}</code></pre><p>equivalent to</p><p><em>webconfig.json</em></p><pre><code class="language-json">{ "routes": { "/": "index.htm" } }</code></pre><h3 id="run-the-website">Run the Website</h3><h4 id="with-the-node-atlas-command-line">With the <code>node-atlas</code> command line</h4><p><strong>If you have installed NodeAtlas with <code>npm install -g node-atlas</code></strong> you can use the <code>node-atlas</code> command. <code>node-atlas</code> is a alias for the command <code>node &lt;/path/to/globals/&gt;node_modules/node-atlas/</code>.</p><blockquote>
+}</code></pre><p>equivalent to</p><p><em>webconfig.json</em></p><pre><code class="language-json">{ "routes": { "/": "index.htm" } }</code></pre><h3 id="run-the-website">Run the Website</h3><h4 id="with-the-node-atlas-command-line">With the <code>node-atlas</code> command line</h4><p><strong>If you have installed NodeAtlas with <code>npm install -g node-atlas</code></strong> you can use the <code>node-atlas</code> command. <code>node-atlas</code> is an alias for the command <code>node &lt;/path/to/globals/&gt;node_modules/node-atlas/bin/node-atlas.js</code>. The package file <code>index.js</code> exports the <code>NA</code> constructor and does not start the server.</p><blockquote>
 <p><em>Note: you can also use the <code>atlas</code> command which is an alias of <code>node-atlas</code> for writing it more simply.</em></p>
 </blockquote><p>Position yourself with the prompt console in the folder <code>hello-world/</code> and run the following command.</p><pre><code class="language-bash">$ node-atlas</code></pre><blockquote>
 <p>Note: if your port 80 is in use or if you don't have the privilege to access it, you can use the <code>--httpPort</code> options.</p>

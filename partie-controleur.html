@@ -13,7 +13,7 @@
 		<meta name="og:image" content="https://node-atlas.js.org/media/images/min/logo-big.png">
 		<meta name="og:locale" content="fr-fr">
 		<meta name="og:type" content="website">
-		<meta name="og:updated_time" content="1796399631586">
+		<meta name="og:updated_time" content="1796739763634">
 
 		<meta name="robots" content="index, follow">
 
@@ -350,7 +350,7 @@ website.init({
 			<div class="content cmpt">
 				<div class="content--outer" data-name="Menu"></div>
 				<div class="content--inner">
-					<h2 id="partie-controleur">Partie contrôleur</h2><p>NodeAtlas ne se contente pas uniquement de faciliter la génération de page web en fonction de variables dans les fichiers de variation. NodeAtlas vous permet également d'intéragir avec le contenu des fichiers de variations ou avec le DOM généré à partir de ceux-ci en fonction :</p><ul>
+					<h2 id="partie-controleur">Partie contrôleur</h2><p>NodeAtlas ne se contente pas uniquement de faciliter la génération de page web en fonction de variables dans les fichiers de variation. NodeAtlas vous permet également d'interagir avec le contenu des fichiers de variations ou avec le DOM généré à partir de ceux-ci en fonction :</p><ul>
 <li>des paramètres dans la partie query de l'URL (GET),</li>
 <li>des paramètres dans le corps de la requête (POST)</li>
 </ul><p>mais également, couplé à des fonctionnalités natives de Node.js ou de npm, en fonction :</p><ul>
@@ -426,10 +426,10 @@ website.init({
       ┊  ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
       └─[Envoi de la réponse]
         ┊
-        ∞</code></pre><h3 id="point-d-ancrage-changevariations">Point d'ancrage <code>changeVariations</code></h3><p>Pour intercepter les variations, vous pouvez soit utiliser le contrôleur commun pour tout le site et / ou également le contrôleur par page.</p><p><code>changeVariations(next, locals, request, response)</code> est une fonction a <code>exports</code> et fournissant :</p><ul>
+        ∞</code></pre><h3 id="point-d-ancrage-changevariations">Point d'ancrage <code>changeVariations</code></h3><p>Pour intercepter les variations, vous pouvez soit utiliser le contrôleur commun pour tout le site et / ou également le contrôleur par page.</p><p><code>changeVariations(next, locals, request, response)</code> est une fonction à <code>exports</code> et fournissant :</p><ul>
 <li>L'objet <code>NA</code> en tant que <code>this</code>.</li>
 <li>En premier argument la fonction de rappel <code>next()</code>.</li>
-<li>En deuxième argument l'objet <code>locals</code> contenant entre autre la variation <code>locals.common</code> pour accéder aux variations communes et la variation <code>locals.specific</code> pour accéder aux variations spécifiques.</li>
+<li>En deuxième argument l'objet <code>locals</code> contenant entre autres la variation <code>locals.common</code> pour accéder aux variations communes et la variation <code>locals.specific</code> pour accéder aux variations spécifiques.</li>
 <li>En troisième argument l'objet <code>request</code> pour cette page.</li>
 <li>En quatrième argument l'objet <code>response</code> pour cette page.</li>
 </ul><p>Voici un exemple utilisant les deux points d'entrée, d'abord la commune à plusieurs pages, puis celle de chaque page :</p><pre><code class="language-json">{
@@ -454,7 +454,7 @@ website.init({
 │  │  ├─ head.htm
 │  │  └─ foot.htm
 │  └─ index.htm
-└─ webconfig.json</code></pre><p>En demandant la page <code>http://localhost/exemple/?title=MachinisteWeb</code> en POST avec une variable <code>example=Ceci+est+un+test</code> dans le corps de requête, les fichiers suivants (entre autre) seront utilisés :</p><p><em>variations/common.json</em></p><pre><code class="language-json">{
+└─ webconfig.json</code></pre><p>En demandant la page <code>http://localhost/exemple/?title=MachinisteWeb</code> en POST avec une variable <code>example=Ceci+est+un+test</code> dans le corps de requête, les fichiers suivants (entre autres) seront utilisés :</p><p><em>variations/common.json</em></p><pre><code class="language-json">{
     "titleWebsite": "Titre du site"
 }</code></pre><p><em>variations/index.json</em></p><pre><code class="language-json">{
     "titlePage": "Bienvenue",
@@ -552,10 +552,10 @@ exports.changeVariations = function (next, locals, request, response) {
             Ceci est un test
         &lt;/div&gt;
     &lt;/body&gt;
-&lt;/html&gt;</code></pre><h3 id="point-d-ancrage-changedom">Point d'ancrage <code>changeDom</code></h3><p>Pour intercepter le DOM avant qu'il ne soit renvoyé, vous pouvez soit utiliser le contrôleur commun pour tout le site et / ou également le contrôleur par page.</p><p><code>changeDom(next, locals, request, response)</code> est une fonction a <code>exports</code> et fournissant :</p><ul>
+&lt;/html&gt;</code></pre><h3 id="point-d-ancrage-changedom">Point d'ancrage <code>changeDom</code></h3><p>Pour intercepter le DOM avant qu'il ne soit renvoyé, vous pouvez soit utiliser le contrôleur commun pour tout le site et / ou également le contrôleur par page.</p><p><code>changeDom(next, locals, request, response)</code> est une fonction à <code>exports</code> et fournissant :</p><ul>
 <li>L'objet <code>NA</code> en tant que <code>this</code>.</li>
-<li>En premier argument la fonction de retour <code>next([dom])</code> acceptant optionellement en premier argument un objet' <code>dom</code> utilisée pour manipuler le DOM virtuel.</li>
-<li>En deuxième argument l'objet <code>locals</code> contenant entre autre la chaine de caractères <code>locals.dom</code> contenant la réponse ou la fonction <code>locals.virtualDom()</code> générant un Dom virtuel manipulable.</li>
+<li>En premier argument la fonction de retour <code>next([dom])</code> acceptant optionnellement en premier argument un objet <code>dom</code> utilisée pour manipuler le DOM virtuel.</li>
+<li>En deuxième argument l'objet <code>locals</code> contenant entre autres la chaîne de caractères <code>locals.dom</code> contenant la réponse ou la fonction <code>locals.virtualDom()</code> générant un Dom virtuel manipulable.</li>
 <li>En troisième argument l'objet <code>request</code> pour cette page.</li>
 <li>En quatrième argument l'objet <code>response</code> pour cette page.</li>
 </ul><p>Voici un exemple utilisant les deux points d'entrée, d'abord la commune à plusieurs pages, puis celle de chaque page :</p><pre><code class="language-json">{
@@ -576,7 +576,7 @@ exports.changeVariations = function (next, locals, request, response) {
 │  └─ index.js
 ├─ views/
 │  └─ index.htm
-└─ webconfig.json</code></pre><p>En demandant la page <code>http://localhost/</code> les fichiers suivants (entre autre) seront utilisés :</p><p><em>variations/common.json</em></p><pre><code class="language-json">{
+└─ webconfig.json</code></pre><p>En demandant la page <code>http://localhost/</code> les fichiers suivants (entre autres) seront utilisés :</p><p><em>variations/common.json</em></p><pre><code class="language-json">{
     "titleWebsite": "Titre du site"
 }</code></pre><p><em>variations/index.json</em></p><pre><code class="language-json">{
     "titlePage": "Bienvenue",
@@ -644,7 +644,7 @@ exports.changeDom = function (next, locals, request, response) {
             &lt;p&gt;C'est la page d'accueil.&lt;/p&gt;
         &lt;/div&gt;
     &lt;/body&gt;
-&lt;/html&gt;</code></pre><h3 id="point-d-ancrage-setsockets">Point d'ancrage <code>setSockets</code></h3><p>Pour maintenir une connexion temps réel entre votre partie cliente et serveur à travers toutes les pages ouvertes sur tous les navigateurs de tous les ordinateurs sur le web, vous aller pouvoir définir vos WebSockets ici <a href="partie-controleur.html#echanges-websockets">Plus de détail dans la partie Socket.IO</a>.</p><p><code>setSockets()</code> est une fonction a <code>exports</code> et fournissant :</p><ul>
+&lt;/html&gt;</code></pre><h3 id="point-d-ancrage-setsockets">Point d'ancrage <code>setSockets</code></h3><p>Pour maintenir une connexion temps réel entre votre partie cliente et serveur à travers toutes les pages ouvertes sur tous les navigateurs de tous les ordinateurs sur le web, vous aller pouvoir définir vos WebSockets ici <a href="partie-controleur.html#echanges-websockets">Plus de détail dans la partie Socket.IO</a>.</p><p><code>setSockets()</code> est une fonction à <code>exports</code> et fournissant :</p><ul>
 <li>L'objet <code>NA</code> en tant que <code>this</code>.</li>
 </ul><p>Voici un exemple utilisant les deux points d'entrée, d'abord le commun à plusieurs pages, puis celui pour chaque page :</p><pre><code class="language-json">{
     "socketClientFile": "/node-atlas/socket.io.js",
@@ -665,7 +665,7 @@ exports.changeDom = function (next, locals, request, response) {
 │  └─ test.js
 ├─ views/
 │  └─ index.htm
-└─ webconfig.json</code></pre><p>En demandant la page <code>http://localhost/</code> les fichiers suivants (entre autre) seront utilisés :</p><p><em>views/index.htm</em></p><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+└─ webconfig.json</code></pre><p>En demandant la page <code>http://localhost/</code> les fichiers suivants (entre autres) seront utilisés :</p><p><em>views/index.htm</em></p><pre><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html lang="fr-fr"&gt;
     &lt;head&gt;
         &lt;meta charset="utf-8" /&gt;
@@ -681,7 +681,7 @@ exports.changeDom = function (next, locals, request, response) {
         &lt;script type="text/javascript" src="javascripts/test.js"&gt;&lt;/script&gt;
         &lt;script type="text/javascript" src="javascripts/index.js"&gt;&lt;/script&gt;
     &lt;/body&gt;
-&lt;/html&gt;</code></pre><p><em>Note : si</em> <code>socketClientFile</code> <em>et</em> <code>socketServerOptions</code> <em>ne sont pas présent dans <code>webconfig.json</code>, par défaut le fichier client et les options serveurs pour configurer les sockets sont bien</em> <code>/node-atlas/socket.io.js</code> <em>et</em> <code>{ transports: ['polling', 'websocket'] }</code>. <em>Il sont donc utiles seulement pour changer le chemin du fichier ou les transports des sockets permis. Si vous mettez <code>socketClientFile</code> à <code>false</code>, le fichier client ne sera pas accessible.</em></p><p><em>assets/javascripts/test.js</em></p><pre><code class="language-js">(function (expose, factory) {
+&lt;/html&gt;</code></pre><p><em>Note : si</em> <code>socketClientFile</code> <em>et</em> <code>socketServerOptions</code> <em>ne sont pas présents dans <code>webconfig.json</code>, par défaut le fichier client et les options serveur pour configurer les sockets sont bien</em> <code>/node-atlas/socket.io.js</code> <em>et</em> <code>{ transports: ['polling', 'websocket'] }</code>. <em>Ils sont donc utiles seulement pour changer le chemin du fichier ou les transports des sockets permis. Si vous mettez <code>socketClientFile</code> à <code>false</code>, le fichier client ne sera pas accessible.</em></p><p><em>assets/javascripts/test.js</em></p><pre><code class="language-js">(function (expose, factory) {
     if (typeof module !== 'undefined' &amp;&amp; module.exports) {
         module.exports = factory;
     } else {
@@ -741,7 +741,7 @@ input.addEventListener("keyup", function () {
 NA.socket.on("update-text", function (data) {
     content.innerHTML = data.text;
     input.value = data.text;
-});</code></pre><p>Vous pourrez, en ouvrant divers navigateurs, et divers onglets, constater que tout est bien mis à jour chez tout le monde. Chaque nouvel onglet ouvert affiche sur le serveur le message de connexion, et chaque onglet fermé, le message de deconnexion sur la console serveur.</p><p><em>Note : vous pouvez changer le fichier <code>node-atlas/socket.io.js</code> par un fichier fournis par vous-même pour changer la variable <code>optionsSocket</code>. Vous pouvez aussi changer la valeur de <code>NA.optionsSocket</code> côté client (avant l'insertion de <code>node-atlas/socket.io.js</code>) avec un objet d'options personnalisées.</em></p><h3 id="point-d-ancrage-setmodules">Point d'ancrage <code>setModules</code></h3><p>Pour charger d'autres modules qui ne sont pas fournis avec NodeAtlas vous pouvez utiliser le contrôleur commun pour tout le site afin de les charger une seule fois et de les rendres disponible dans tous vos contrôleurs.</p><p><code>setModules()</code> est une fonction a <code>exports</code> et fournissant :</p><ul>
+});</code></pre><p>Vous pourrez, en ouvrant divers navigateurs, et divers onglets, constater que tout est bien mis à jour chez tout le monde. Chaque nouvel onglet ouvert affiche sur le serveur le message de connexion, et chaque onglet fermé, le message de déconnexion sur la console serveur.</p><p><em>Note : vous pouvez changer le fichier <code>node-atlas/socket.io.js</code> par un fichier fournis par vous-même pour changer la variable <code>optionsSocket</code>. Vous pouvez aussi changer la valeur de <code>NA.optionsSocket</code> côté client (avant l'insertion de <code>node-atlas/socket.io.js</code>) avec un objet d'options personnalisées.</em></p><h3 id="point-d-ancrage-setmodules">Point d'ancrage <code>setModules</code></h3><p>Pour charger d'autres modules qui ne sont pas fournis avec NodeAtlas vous pouvez utiliser le contrôleur commun pour tout le site afin de les charger une seule fois et de les rendres disponible dans tous vos contrôleurs.</p><p><code>setModules()</code> est une fonction à <code>exports</code> et fournissant :</p><ul>
 <li>L'objet <code>NA</code> en tant que <code>this</code>.</li>
 </ul><p>Voici un exemple utilisant un module externe à NodeAtlas :</p><pre><code class="language-json">{
     "controller": "common.js",
@@ -756,7 +756,7 @@ NA.socket.on("update-text", function (data) {
 │  └─ index.js
 ├─ views/
 │  └─ index.htm
-└─ webconfig.json</code></pre><p>En demandant la page <code>http://localhost/</code> les fichiers suivants (entre autre) seront utilisés :</p><p><em>views/index.htm</em></p><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+└─ webconfig.json</code></pre><p>En demandant la page <code>http://localhost/</code> les fichiers suivants (entre autres) seront utilisés :</p><p><em>views/index.htm</em></p><pre><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html lang="fr-fr"&gt;
     &lt;head&gt;
         &lt;meta charset="utf-8" /&gt;
@@ -801,7 +801,7 @@ exports.changeVariations = function (next, locals) {
             &lt;p&gt;J'utilise &lt;strong&gt;markdown&lt;/strong&gt;.&lt;/p&gt;
         &lt;/div&gt;
     &lt;/body&gt;
-&lt;/html&gt;</code></pre><h3 id="point-d-ancrage-setconfigurations">Point d'ancrage <code>setConfigurations</code></h3><p>Pour configurer le serveur web de NodeAtlas (<a href="http://expressjs.com/">Express</a>) vous pouvez utiliser le contrôleur commun pour tout le site afin de faire vos modifications avant le démarrage du serveur.</p><p><code>setConfigurations(next)</code> est une fonction a <code>exports</code> et fournissant :</p><ul>
+&lt;/html&gt;</code></pre><h3 id="point-d-ancrage-setconfigurations">Point d'ancrage <code>setConfigurations</code></h3><p>Pour configurer le serveur web de NodeAtlas (<a href="http://expressjs.com/">Express</a>) vous pouvez utiliser le contrôleur commun pour tout le site afin de faire vos modifications avant le démarrage du serveur.</p><p><code>setConfigurations(next)</code> est une fonction à <code>exports</code> et fournissant :</p><ul>
 <li>L'objet <code>NA</code> en tant que <code>this</code>.</li>
 <li>En premier argument la fonction de rappel <code>next()</code>.</li>
 </ul><p>Voici un exemple utilisant un middleware pour <a href="http://expressjs.com/">Express</a> :</p><pre><code class="language-json">{
@@ -817,7 +817,7 @@ exports.changeVariations = function (next, locals) {
 │  └─ index.js
 ├─ views/
 │  └─ index.htm
-└─ webconfig.json</code></pre><p>En demandant la page <code>http://localhost/</code> les fichiers suivants (entre autre) seront utilisés :</p><p><em>views/index.htm</em></p><pre><code class="language-html">&lt;?- content ?&gt;</code></pre><p><em>controllers/common.js</em></p><pre><code class="language-js">// On intervient au niveau du serveur avant que celui-ci ne soit démarré.
+└─ webconfig.json</code></pre><p>En demandant la page <code>http://localhost/</code> les fichiers suivants (entre autres) seront utilisés :</p><p><em>views/index.htm</em></p><pre><code class="language-html">&lt;?- content ?&gt;</code></pre><p><em>controllers/common.js</em></p><pre><code class="language-js">// On intervient au niveau du serveur avant que celui-ci ne soit démarré.
 // Ce code sera exécuté au lancement de NodeAtlas.
 exports.setConfigurations = function (next) {
     // Récupérer l'instance NodeAtlas du moteur.
@@ -856,7 +856,7 @@ exports.changeVariations = function (next, locals) {
     "routeParameters": { /* ... */ },
     "route": "/",
     "webconfig": { /* ... */ }
-}</code></pre><h3 id="point-d-ancrage-setsessions">Point d'ancrage <code>setSessions</code></h3><p>Pour configurer les sessions client-serveur de NodeAtlas vous pouvez utiliser le contrôleur commun pour tout le site afin de définir vos sessions avant le démarrage du serveur. Voici un exemple de gestion de session avec <a href="http://redis.io/">Redis</a>.</p><p><code>setSessions(next)</code> est une fonction a <code>exports</code> et fournissant :</p><ul>
+}</code></pre><h3 id="point-d-ancrage-setsessions">Point d'ancrage <code>setSessions</code></h3><p>Pour configurer les sessions client-serveur de NodeAtlas vous pouvez utiliser le contrôleur commun pour tout le site afin de définir vos sessions avant le démarrage du serveur. Voici un exemple de gestion de session avec <a href="http://redis.io/">Redis</a>.</p><p><code>setSessions(next)</code> est une fonction à <code>exports</code> et fournissant :</p><ul>
 <li>L'objet <code>NA</code> en tant que <code>this</code>.</li>
 <li>En premier paramètre la fonction de retour <code>next()</code>.</li>
 </ul><p>Voici l'ensemble de fichier suivant :</p><pre><code class="language-txt">├─ controllers/
@@ -895,7 +895,7 @@ exports.setSessions = function (next) {
 
     // On redonne la main à NodeAtlas pour la suite.
     next();
-};</code></pre><h3 id="point-d-ancrage-setroutes">Point d'ancrage <code>setRoutes</code></h3><p>Pour configurer les routes de NodeAtlas dynamiquement vous pouvez utiliser le contrôleur commun pour tout le site afin de les charger une seule fois et de les rendres disponible dans tous vos contrôleurs.</p><p><code>setRoutes(next)</code> est une fonction a <code>exports</code> et fournissant :</p><ul>
+};</code></pre><h3 id="point-d-ancrage-setroutes">Point d'ancrage <code>setRoutes</code></h3><p>Pour configurer les routes de NodeAtlas dynamiquement vous pouvez utiliser le contrôleur commun pour tout le site afin de les charger une seule fois et de les rendres disponible dans tous vos contrôleurs.</p><p><code>setRoutes(next)</code> est une fonction à <code>exports</code> et fournissant :</p><ul>
 <li>L'objet <code>NA</code> en tant que <code>this</code>.</li>
 <li>En premier argument la fonction de rappel <code>next()</code>.</li>
 </ul><p>Voici l'ensemble de fichier suivant :</p><pre><code class="language-txt">├─ controllers/
@@ -930,7 +930,7 @@ exports.setRoutes = function (next) {
 
     // On redonne la main à NodeAtlas pour la suite.
     next();
-};</code></pre><h3 id="echanges-websockets">Échanges WebSockets</h3><p>Afin de conserver une liaison ouverte entre la partie cliente et la partie serveur de vos applications, NodeAtlas utilise <a href="http://socket.io/">Socket.IO</a> 4 dont vous trouverez plus de détail sur le site officiel. Le fichier <code>/socket.io/socket.io.js</code> servi par NodeAtlas est ce client.</p><p>Grâce à cela, vous pourrez changer des informations en temps réel sur votre page, mais également sur toutes les autres pages ouvertes à travers tous les autres navigateurs.</p><p>Avec l'ensemble de fichier suivant :</p><pre><code class="language-txt">├─ assets/
+};</code></pre><h3 id="echanges-websockets">Échanges WebSockets</h3><p>Afin de conserver une liaison ouverte entre la partie cliente et la partie serveur de vos applications, NodeAtlas utilise <a href="http://socket.io/">Socket.IO</a> 4 dont vous trouverez plus de détail sur le site officiel. Le fichier <code>/socket.io/socket.io.js</code> servi par NodeAtlas est ce client. <code>NA.io</code> et <code>io.connect</code> restent en place. Une page qui charge encore un client Socket.IO 2 doit charger ce client Socket.IO 4.</p><p>Grâce à cela, vous pourrez changer des informations en temps réel sur votre page, mais également sur toutes les autres pages ouvertes à travers tous les autres navigateurs.</p><p>Avec l'ensemble de fichier suivant :</p><pre><code class="language-txt">├─ assets/
 │  └─ javascripts/
 │     └─ index.js
 ├─ controllers/
@@ -951,13 +951,13 @@ exports.setRoutes = function (next) {
             "controller": "index.js"
         }
     }
-}</code></pre><p>et contenant les fichiers de template suivant :</p><p><em>views/partials/index.htm</em></p><pre><code class="language-html">        &lt;div class="title"&gt;&lt;?- common.titleWebsite ?&gt;&lt;/div&gt;
+}</code></pre><p>et contenant les fichiers de templates suivants :</p><p><em>views/partials/index.htm</em></p><pre><code class="language-html">        &lt;div class="title"&gt;&lt;?- common.titleWebsite ?&gt;&lt;/div&gt;
         &lt;div&gt;
             &lt;h1&gt;&lt;?- specific.titlePage ?&gt;&lt;/h1&gt;
             &lt;?- specific.content ?&gt;
             &lt;div&gt;&lt;?- new Date() ?&gt;&lt;/div&gt;
         &lt;/div&gt;
-        &lt;button&gt;Mettre à jour&lt;/button&gt;</code></pre><p><em>Note : chaque clique sur <code>button</code> raffraichira le contenu de <code>views/partials/index.htm</code>.</em></p><p><em>views/index.htm</em></p><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+        &lt;button&gt;Mettre à jour&lt;/button&gt;</code></pre><p><em>Note : chaque clic sur <code>button</code> rafraîchira le contenu de <code>views/partials/index.htm</code>.</em></p><p><em>views/index.htm</em></p><pre><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html lang="fr-fr"&gt;
     &lt;head&gt;
         &lt;meta charset="utf-8" /&gt;
@@ -1027,11 +1027,11 @@ NA.socket.on("server-render", function (data) {
 
     // ...et ré-affectons l'action au bouton du nouveau contenu.
     setServerRender();
-});</code></pre><p>Lancer votre projet et rendez-vous à l'adresse <code>http://localhost/</code> dans deux onglets différent, voir même, dans deux navigateurs différent. Vous constaterez alors qu'à chaque clique sur « Mettre à jour », la page se remettra à jour (comme le montre la date courante) sur tous les onglets ouvert.</p><p>Grâce à <code>NA.specific</code>, <code>NA.common</code> et <code>NA.view</code>, il est possible de générer une nouvelle compilation d'une vue et d'une variation commune et spécifique.</p><p>Si <code>data.lang</code> dans notre exemple est de type <code>undefined</code>, alors les fichiers seront cherchés à la racine. Si <code>locals</code> est de type <code>undefined</code> alors un objet contenant uniquement le scope demandé sera renvoyé.</p><p>Note : pour permettre à <code>view</code> d'utiliser le moteur Pug au lieu de celui d'EJS, il faut mettre la valeur <code>locals.pug</code> à <code>true</code> avant d'utiliser <code>NA.common</code> et <code>NA.specific</code>.</p><h3 id="middlewares">Middlewares</h3><p>NodeAtlas repose en partie sur le module npm <a href="http://expressjs.com/">Express</a>. Vous pouvez accéder à l'objet Express d'une instance NodeAtlas par l'intermédiaire de <code>NA#express</code>. Cela vous permet d'ajouter des middlewares Express de la même manière que vous l'auriez fait avec Express seul.</p><p>En ce qui concerne la préconfiguration d'Express avec un webconfig vide, elle est faites ainsi :</p><pre><code class="language-js">NA.express.set("strict routing", true);
+});</code></pre><p>Lancez votre projet et rendez-vous à l'adresse <code>http://localhost/</code> dans deux onglets différents, voire, dans deux navigateurs différents. Vous constaterez alors qu'à chaque clic sur « Mettre à jour », la page se remettra à jour (comme le montre la date courante) sur tous les onglets ouverts.</p><p>Grâce à <code>NA.specific</code>, <code>NA.common</code> et <code>NA.view</code>, il est possible de générer une nouvelle compilation d'une vue et d'une variation commune et spécifique.</p><p>Si <code>data.lang</code> dans notre exemple est de type <code>undefined</code>, alors les fichiers seront cherchés à la racine. Si <code>locals</code> est de type <code>undefined</code> alors un objet contenant uniquement le scope demandé sera renvoyé.</p><p>Note : pour permettre à <code>view</code> d'utiliser le moteur Pug au lieu de celui d'EJS, il faut mettre la valeur <code>locals.pug</code> à <code>true</code> avant d'utiliser <code>NA.common</code> et <code>NA.specific</code>.</p><h3 id="middlewares">Middlewares</h3><p>NodeAtlas repose en partie sur le module npm <a href="http://expressjs.com/">Express</a>. Vous pouvez accéder à l'objet Express d'une instance NodeAtlas par l'intermédiaire de <code>NA#express</code>. Cela vous permet d'ajouter des middlewares Express de la même manière que vous l'auriez fait avec Express seul.</p><p>En ce qui concerne la préconfiguration d'Express avec un webconfig vide, elle est faites ainsi :</p><pre><code class="language-js">NA.express.set("strict routing", true);
 /* ... */
 NA.express.set("x-powered-by", false);
 /* ... */
-/* Activation de gzip, deflate et cie. */
+/* Compression des réponses en gzip, deflate ou brotli. */
 NA.express.use(compress());
 /* ... */
 /* Parse le type d'encryption "x-www-form-urlencoded". */

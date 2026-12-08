@@ -1,17 +1,20 @@
-<h2 id="environnement-de-production">Environnement de Production</h2><p>C'est bien de développer, mais il est temps de faire tourner vos réalisations sur des serveurs de production. Voici divers exemple.</p><blockquote>
+<h2 id="environnement-de-production">Environnement de Production</h2><p>C'est bien de développer, mais il est temps de faire tourner vos réalisations sur des serveurs de production. Voici divers exemples.</p><blockquote>
 <p>IMPORTANT : il est fortement recommandé d'utiliser l'option <code>"cache": true</code> dans le webconfig de production afin de permettre au moteur d'être optimisé ou mettre votre variable d'environnement <code>NODE_ENV</code> à <code>production</code>.</p>
 </blockquote><hr><blockquote>
-<p>NOTE : il est possible que le proxy que vous utilisiez ne gère pas les websockets. Dans ce cas il faudra limiter le transport à <code>"socketServerOptions": { transports: ['polling'] }</code> (par défaut en l'absence de cette valeur les transports sont progressivement testé comme suit <code>{ transports: ['polling', 'websocket'] }</code>.</p>
+<p>NOTE : il est possible que le proxy que vous utilisiez ne gère pas les websockets. Dans ce cas il faudra limiter le transport à <code>"socketServerOptions": { transports: ['polling'] }</code> (par défaut en l'absence de cette valeur les transports sont progressivement testés comme suit <code>{ transports: ['polling', 'websocket'] }</code>.</p>
 </blockquote><h3 id="dans-un-environnement-windows-server-avec-iisnode">Dans un environnement Windows Server avec iisnode</h3><p>Dans un environnement Windows Server 2013 avec IIS8 il faut :</p><ol>
 <li>Installer <a href="http://nodejs.org/download/">l’exécutable node.exe</a> capable d’exécuter du code JavaScript.</li>
 <li>Installer <a href="http://www.iis.net/downloads/microsoft/url-rewrite">le module IIS8 UrlRewrite</a> pour mapper les pages exécutées à une Url de sortie.</li>
-<li>Installer <a href="https://github.com/tjanczuk/iisnode/downloads">le module IIS8 issnode</a> pour lire des web.config et manager des site via IIS (Management de pool d’application, démarrage/arrêt de site, etc...).</li>
+<li>Installer <a href="https://github.com/tjanczuk/iisnode/downloads">le module IIS8 iisnode</a> pour lire des web.config et gérer des sites via IIS (Management de pool d’application, démarrage/arrêt de site, etc...).</li>
 </ol><h4 id="créer-une-application">Créer une application</h4><p>Dans IIS8, créez un Website et créez une Application.</p><p>Le contenu de votre application sera celui du site mélangé à celui de NodeAtlas. Cela signifie donc que ceci :</p><pre><code>node-atlas/
 ├─ node_modules/
 │  ┊┉
-├─ languages/
-│  ┊┉
-│  └─ default.json
+├─ bin/
+│  └─ node-atlas.js
+├─ lib/
+│  └─ locales/
+│     ┊┉
+│     └─ default.json
 ┊┉
 └─ index.js
 site-hello-world/
@@ -22,19 +25,22 @@ site-hello-world/
 └─ webconfig.json</code></pre><p>devient ceci :</p><pre><code>site-hello-world/
 ├─ node_modules/
 │  ┊┉
-├─ languages/
-│  ┊┉
-│  └─ default.json
+├─ bin/
+│  └─ node-atlas.js
+├─ lib/
+│  └─ locales/
+│     ┊┉
+│     └─ default.json
 ┊┉
 ├─ assets/
 │  ┊┉
 ├─ views/
 │  └─ index.htm
 ├─ index.js
-└─ webconfig.json</code></pre><p>Vous rajouterez à cet ensemble de fichiers, un fichier supplémentaire nommé <code>web.config</code> dont le contenu est le suivant :</p><pre><code class="language-xml">&lt;configuration&gt;
+└─ webconfig.json</code></pre><p>Le fichier lancé par iisnode est <code>bin/node-atlas.js</code> : c'est lui qui démarre le serveur. <code>index.js</code> exporte le constructeur et ne démarre pas le serveur.</p><p>Vous rajouterez à cet ensemble de fichiers, un fichier supplémentaire nommé <code>web.config</code> dont le contenu est le suivant :</p><pre><code class="language-xml">&lt;configuration&gt;
     &lt;system.webServer&gt;
         &lt;handlers&gt;
-            &lt;add name="iisnode" path="node-atlas.js" verb="*" modules="iisnode" /&gt;
+            &lt;add name="iisnode" path="bin/node-atlas.js" verb="*" modules="iisnode" /&gt;
         &lt;/handlers&gt;
         &lt;rewrite&gt;
             &lt;rules&gt;
@@ -42,7 +48,7 @@ site-hello-world/
                      &lt;match url="^[a-zA-Z0-9_\-]+\.js\.logs\/\d+\.txt$"/&gt;
                 &lt;/rule&gt;
                 &lt;rule name="NodeInspector" patternSyntax="ECMAScript" stopProcessing="true"&gt;
-                    &lt;match url="^node-atlas.js\/debug[\/]?" /&gt;
+                    &lt;match url="^bin/node-atlas.js\/debug[\/]?" /&gt;
                 &lt;/rule&gt;
                 &lt;rule name="StaticContent"&gt;
                      &lt;action type="Rewrite" url="assets{REQUEST_URI}"/&gt;
@@ -51,7 +57,7 @@ site-hello-world/
                      &lt;conditions&gt;
                           &lt;add input="{REQUEST_FILENAME}" matchType="IsFile" negate="True"/&gt;
                      &lt;/conditions&gt;
-                     &lt;action type="Rewrite" url="node-atlas.js"/&gt;
+                     &lt;action type="Rewrite" url="bin/node-atlas.js"/&gt;
                 &lt;/rule&gt;
             &lt;/rules&gt;
         &lt;/rewrite&gt;
@@ -59,9 +65,12 @@ site-hello-world/
 &lt;/configuration&gt;</code></pre><p>pour au final obtenir :</p><pre><code>site-hello-world/
 ├─ node_modules/
 │  ┊┉
-├─ languages/
-│  ┊┉
-│  └─ default.json
+├─ bin/
+│  └─ node-atlas.js
+├─ lib/
+│  └─ locales/
+│     ┊┉
+│     └─ default.json
 ┊┉
 ├─ assets/
 │  ┊┉
@@ -80,7 +89,7 @@ site-hello-world/
 <li>Installer <a href="http://nodejs.org/download/">l’exécutable node.exe</a> capable d’exécuter du code JavaScript.</li>
 <li>Installer <a href="https://github.com/nodejitsu/forever">le CLI tool forever</a> pour manager vos sites en continue (démarrage, arrêt, redémarrage, etc.).</li>
 <li>Faire tourner en plus de vos sites un reverse-proxy pour que toutes vos applications tournent sur le port 80.</li>
-</ol><h4 id="quelques-commandes-forever">Quelques commandes forever</h4><p>Pour manager un nouveau site en continue il faut utiliser la commande :</p><pre><code>$ forever start &lt;/path/to/&gt;node-atlas/ --path &lt;/path/to/your/website/directory/&gt;</code></pre><p>Pour le stopper, il faut repérer son <strong>uid</strong> avec la commande <code>forever list</code></p><pre><code>$ forever list</code></pre><p>puis utiliser la commande :</p><pre><code>$ forever stop &lt;uid&gt;</code></pre><p>ou <code>&lt;uid&gt;</code> est l'<strong>uid</strong> du site qui tourne.</p><h4 id="webconfig-exemple-1">webconfig exemple</h4><p>Un webconfig exemple pour une production :</p><pre><code class="language-json">{
+</ol><h4 id="quelques-commandes-forever">Quelques commandes forever</h4><p>Pour manager un nouveau site en continue il faut utiliser la commande :</p><pre><code>$ forever start &lt;/path/to/&gt;node-atlas/bin/node-atlas.js --path &lt;/path/to/your/website/directory/&gt;</code></pre><p>Pour le stopper, il faut repérer son <strong>uid</strong> avec la commande <code>forever list</code></p><pre><code>$ forever list</code></pre><p>puis utiliser la commande :</p><pre><code>$ forever stop &lt;uid&gt;</code></pre><p>ou <code>&lt;uid&gt;</code> est l'<strong>uid</strong> du site qui tourne.</p><h4 id="webconfig-exemple-1">webconfig exemple</h4><p>Un webconfig exemple pour une production :</p><pre><code class="language-json">{
     "urlPort": 80,
     "httpPort": 7777,
     "httpHostname": "www.example.fr",

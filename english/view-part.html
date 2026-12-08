@@ -13,7 +13,7 @@
 		<meta name="og:image" content="https://node-atlas.js.org/media/images/min/logo-big.png">
 		<meta name="og:locale" content="en-us">
 		<meta name="og:type" content="website">
-		<meta name="og:updated_time" content="1796399632555">
+		<meta name="og:updated_time" content="1796739764500">
 
 		<meta name="robots" content="index, follow">
 
@@ -350,7 +350,7 @@ website.init({
 			<div class="content cmpt">
 				<div class="content--outer" data-name="Menu"></div>
 				<div class="content--inner">
-					<h2 id="view-part">View Part</h2><p>NodeAtlas works with a configuration with the usage of <code>webconfig.json</code> that allows its to scale and upgrade possibilities in a versatile way. For example, to create a website without JavaScript server-side (no controller), just add a <code>view</code> parameter to each route.</p><p>It's still possible to use JavaScript inline into views with the capabilities offered by template engine <a href="http://ejs.co/">EJS</a> used by NodeAtlas by default.</p><p>We will see all possibilities with couples of view files together.</p><h3 id="routing">Routing</h3><p>To display the content of a file behind an URL, we will register to the <code>webconfig.json</code> some files. The accès address to this files are called routes, and the content of this routes is called a page.</p><h4 id="more-one-page">More One Page</h4><p>Below is a sample configuration of <code>webconfig.json</code> for many pages.</p><pre><code class="language-json">{
+					<h2 id="view-part">View Part</h2><p>NodeAtlas works with a configuration with the usage of <code>webconfig.json</code> that allows its to scale and upgrade possibilities in a versatile way. For example, to create a website without JavaScript server-side (no controller), just add a <code>view</code> parameter to each route.</p><p>It's still possible to use JavaScript inline into views with the capabilities offered by template engine <a href="http://ejs.co/">EJS</a> used by NodeAtlas by default.</p><p>We will see all possibilities with couples of view files together.</p><h3 id="routing">Routing</h3><p>To display the content of a file behind an URL, we will register to the <code>webconfig.json</code> some files. The access addresses of these files are called routes, and the content of these routes is called a page.</p><h4 id="several-pages">Several Pages</h4><p>Below is a sample configuration of <code>webconfig.json</code> for many pages.</p><pre><code class="language-json">{
     "viewsRelativePath": "views",
     "routes": {
         "/": {
@@ -530,7 +530,7 @@ website.init({
     &lt;?- include("partials/foot.htm") ?&gt;</code></pre><p>you will have access to the addresses:</p><ul>
 <li><code>http://localhost/</code></li>
 <li><code>http://localhost/list-of-members/</code></li>
-</ul><p><em>Note: for more informations to the differences between <code>&lt;?</code>, <code>&lt;?-</code>, <code>&lt;?=</code>, etc. you can refer to the section <a href="#ejs-template-engine">emplate engine</a>.</em></p><h3 id="variations">Variations</h3><p>It is possible with the same view and the same includes, generating pages with different contents (useful in generation HTML assets mode). Activate the variations with the following configuration:</p><pre><code class="language-json">{
+</ul><p><em>Note: for more information on the differences between <code>&lt;?</code>, <code>&lt;?-</code>, <code>&lt;?=</code>, etc. you can refer to the section <a href="#ejs-template-engine">template engine</a>.</em></p><h3 id="variations">Variations</h3><p>It is possible with the same view and the same includes, generating pages with different contents (useful in generation HTML assets mode). Activate the variations with the following configuration:</p><pre><code class="language-json">{
     "variation": "common.json",
     "variationsRelativePath": "variations",
     "routes": {
@@ -667,7 +667,7 @@ website.init({
 <li><code>http://localhost/</code></li>
 <li><code>http://localhost/home/</code></li>
 <li><code>http://localhost/accueil/</code></li>
-</ul><p><em>Note: by default is the</em> <code>languageCode</code> <em>root that determines the display language of the wesite. It's also possible to change the page language with a</em> <code>languageCode</code> for a page. <em>You should also know that once the site or page has a</em> <code>languageCode</code> <em>in the configuration, variations files must be placed in a subdirectory named with the</em> <code>languageCode</code>.</p><h4 id="use-both-variations-and-localizations">Use both variations and localizations</h4><p>You may have noticed in the previous example that the <code>landing.json</code> file was not in the <code>en-us/</code> or <code>fr-fr/</code>. This is quite possible and means that will be used in languages that do not have it in their file.</p><p>Also, when a <code>languageCode</code> is specified, NodeAtlas seek first hand the value in the corresponding folder file. If it was not there, so he went to fetch the parent folder (the one used as a standard for variations without localization).</p><p>This will allow you, for example, to manage master language directly in the variation folder. So with the following example:</p><pre><code class="language-txt">┊┉
+</ul><p><em>Note: by default is the</em> <code>languageCode</code> <em>root that determines the display language of the website. It's also possible to change the page language with a</em> <code>languageCode</code> for a page. <em>You should also know that once the site or page has a</em> <code>languageCode</code> <em>in the configuration, variations files must be placed in a subdirectory named with the</em> <code>languageCode</code>.</p><h4 id="use-both-variations-and-localizations">Use both variations and localizations</h4><p>You may have noticed in the previous example that the <code>landing.json</code> file was not in the <code>en-us/</code> or <code>fr-fr/</code>. This is quite possible and means that will be used in languages that do not have it in their file.</p><p>Also, when a <code>languageCode</code> is specified, NodeAtlas seek first hand the value in the corresponding folder file. If it was not there, so he went to fetch the parent folder (the one used as a standard for variations without localization).</p><p>This will allow you, for example, to manage master language directly in the variation folder. So with the following example:</p><pre><code class="language-txt">┊┉
 ├─ variations/
 │  ├─ common.json
 │  ├─ home.json
@@ -694,7 +694,7 @@ website.init({
 │  └─ members.htm
 ├─ webconfig.json
 ├─ webconfig.en-us.json
-└─ webconfig.fr-fr.json</code></pre><p>you could have <code>webconfig.json</code> next:</p><p><em>webconfig.json</em></p><pre><code class="language-json">{
+└─ webconfig.fr-fr.json</code></pre><p>you could have the following <code>webconfig.json</code> files:</p><p><em>webconfig.json</em></p><pre><code class="language-json">{
     "routes": {
         "/": {
             "view": "landing.htm",
@@ -910,7 +910,7 @@ website.init({
     "titlePage": "Welcome",
     "classPage": "index",
     "content": "&lt;p&gt;This is the Homepage.&lt;/p&gt;"
-}</code></pre><p>you could create with this views:</p><p><em>views/common.htm</em></p><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+}</code></pre><p>you will be able to generate with these views:</p><p><em>views/common.htm</em></p><pre><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html lang="en-us"&gt;
     &lt;head&gt;
         &lt;meta charset="utf-8"&gt;
@@ -929,7 +929,7 @@ website.init({
 
         &lt;script async="true" type="text/javascript" src="javascripts/&lt;?= common.classJsCommon ?&gt;.js"&gt;&lt;/script&gt;
     &lt;/body&gt;
-&lt;/html&gt;</code></pre><p><em>views/partals/header.htm</em></p><pre><code class="language-html">    &lt;? if (specific.titlePage) { ?&gt;
+&lt;/html&gt;</code></pre><p><em>views/partials/header.htm</em></p><pre><code class="language-html">    &lt;? if (specific.titlePage) { ?&gt;
     &lt;header&gt;
         &lt;h1&gt;&lt;?= specific.titlePage ?&gt;&lt;/h1&gt;
     &lt;/header&gt;
@@ -967,7 +967,7 @@ website.init({
         &lt;/div&gt;
         &lt;script async="true" type="text/javascript" src="javascripts/common.js"&gt;&lt;/script&gt;
     &lt;/body&gt;
-&lt;/html&gt;</code></pre><h3 id="public-files">Public files</h3><p>It is possible to share more than only the <code>assetsRelativePath</code> public directory. You could for example share views or models with to the client-side. We call them statics files.</p><p>We see the following example:</p><p>with this set of files</p><pre><code class="language-txt">├─ models/
+&lt;/html&gt;</code></pre><h3 id="public-files">Public files</h3><p>It is possible to share more than only the <code>assetsRelativePath</code> public directory. You could for example share views or models with the client side, for example. The files in these directories are called static files.</p><p>We see the following example:</p><p>with this set of files</p><pre><code class="language-txt">├─ models/
 │  └─ user.js
 ├─ views/
 │  └─ index.htm
@@ -1025,7 +1025,7 @@ website.init({
             return publics;
         }
     };
-}));</code></pre><p>We can access to the HTML files <code>http://localhost/</code> and JavaScript <code>http://localhost/javascripts/user.js</code>.</p><h4 id="maxage-etag-etc-1">maxAge, Etag, etc.</h4><p>It's possible to manage information provided by NodeAtlas when a static resource is requested (like <code>maxAge</code>, <code>Etag</code>, etc.) via the <code>staticOptions</code>. In this case, the parameter is not a <code>string</code> anymore but an <code>Object</code> and the initial property become the <code>path</code> parameter. By default, <code>staticOptions</code> are the same as global webconfig (more information at <a href="http://expressjs.com/en/api.html">Express</a> documentation).</p><pre><code class="language-json">{
+}));</code></pre><p>We can access to the HTML files <code>http://localhost/</code> and JavaScript <code>http://localhost/javascripts/user.js</code>.</p><h4 id="maxage-etag-etc-1">maxAge, Etag, etc.</h4><p>It's possible to manage information provided by NodeAtlas when a static resource is requested (like <code>maxAge</code>, <code>Etag</code>, etc.) via the <code>staticOptions</code>. In this case, the parameter is not a <code>string</code> anymore but an <code>Object</code> and the initial property become the <code>path</code> parameter. By default, <code>staticOptions</code> are the global ones from the webconfig (more information at <a href="http://expressjs.com/en/api.html">Express</a> documentation).</p><pre><code class="language-json">{
     "statics": {
         "/javascripts/models": {
             "path": "models",
@@ -1094,7 +1094,7 @@ website.init({
 <li><code>http://localhost/</code></li>
 <li><code>http://localhost/list-of-members/</code></li>
 <li><code>http://localhost/no/output/parameter/</code></li>
-</ul><p><em>Note: no output page are generated for <code>/list-of-members/?foo=bar</code> because <code>output</code> is set to <code>false</code>. Use this value to ignore a route generation.</em></p><p>The generation starts when displaying the page if <code>htmlGenerationBeforeResponse</code> exists and if it is <code>true</code>.</p><h4 id="generate-website-without-server-side">Generate website without server-side</h4><p>You can also manage a simple HTML website page with <code>--generate</code> command.</p><p>If <code>htmlGenerationBeforeResponse</code> is set to <code>false</code> (or removed) the only way to generate all the pages of the website will be via the command <code>node-atlas --generate</code> will generate all pages into <code>serverlessRelativePath</code> only if global <code>output</code> is set to <code>true</code>.</p><p>Also with <code>--generate</code> , the entire <code>assetsRelativePath</code> folder (public folder files) will be copied in the <code>serverlessRelativePath</code> if both folders does not have the same path only if global <code>assetsCopy</code> is set to <code>true</code>.</p><p>It really allows you to get the stand-alone pages you want in output folder with all files which they call (CSS / JS / Images, etc.).</p><p>See this with the following configuration:</p><pre><code class="language-json">{
+</ul><p><em>Note: no output page are generated for <code>/list-of-members/?foo=bar</code> because <code>output</code> is set to <code>false</code>. Use this value to ignore a route generation.</em></p><p>The generation starts when displaying the page if <code>htmlGenerationBeforeResponse</code> exists and if it is <code>true</code>.</p><h4 id="generate-website-without-server-side">Generate website without server-side</h4><p>You can also manage a simple HTML website page with <code>--generate</code> command.</p><p>If <code>htmlGenerationBeforeResponse</code> is set to <code>false</code> (or removed) the only way to generate all the pages of the website will be via the command <code>node-atlas --generate</code> which will generate all pages into <code>serverlessRelativePath</code> only if global <code>output</code> is set to <code>true</code>.</p><p>Also with <code>--generate</code> , the entire <code>assetsRelativePath</code> folder (public folder files) will be copied in the <code>serverlessRelativePath</code> if both folders does not have the same path only if global <code>assetsCopy</code> is set to <code>true</code>.</p><p>It really allows you to get the stand-alone pages you want in output folder with all files which they call (CSS / JS / Images, etc.).</p><p>See this with the following configuration:</p><pre><code class="language-json">{
     "output": true,
     "assetsCopy": true,
     "languageCode": "fr-fr",
@@ -1139,7 +1139,7 @@ website.init({
             "output": true
         }
     },
-}</code></pre><h3 id="template-engines">Template Engines</h3><p>By default, NodeAtlas already use <a href="http://ejs.co/">EJS template engine</a>, it's that allows you to use JavaScript between <code>&lt;?</code> and <code>?&gt;</code> tags.</p><p>Tags <code>&lt;?</code> and <code>?&gt;</code> allow you to include JavaScript into templates. There are many different tag format allow you to display JavaScript output into your template (in the same way you should with <code>document.write</code>). See below:</p><ul>
+}</code></pre><h3 id="template-engines">Template Engines</h3><p>By default, NodeAtlas already use <a href="http://ejs.co/">EJS template engine</a>, it's that allows you to use JavaScript between <code>&lt;?</code> and <code>?&gt;</code> tags.</p><p>Tags <code>&lt;?</code> and <code>?&gt;</code> allow you to include JavaScript into templates. There are several tag variants that let you display JavaScript output into your template (in the same way you should with <code>document.write</code>). See below:</p><ul>
 <li><code>&lt;?</code> Opening 'scriptlet' tag by default for control-flow, no output provided.</li>
 <li><code>&lt;?=</code> Outputs the value into the template (HTML escaped).</li>
 <li><code>&lt;?-</code> Outputs the unescaped value into the template.</li>
@@ -1253,7 +1253,7 @@ html(lang="fr-fr")
     h2 #{specific.titlePage}
     | !{specific.content}</code></pre><p>Learn all about the possibilities of the template engine consult <a href="https://pugjs.org/">the documentation Pug</a>.</p><p><em>Note: if nothing is set,</em> <code>pug</code> <em>is set to</em> <code>false</code>.</p><h4 id="vuejs">Vue.js</h4><p><a href="https://vuejs.org/">Vue</a> is a progressive MVVM framework like Angular or React which can be used as a server template engine for NodeAtlas. The main useful feature is the client-side hydrate this code from the response of server and made reactivity and route with it!</p><blockquote>
 <p>Feel free to back to this section later because some controller mechanisms are used and will be explained later in the next chapter.</p>
-</blockquote><p>We propose us to set up an usage of <a href="https://vuejs.org/">Vue</a> + <a href="https://router.vuejs.org/en/">Vue Router</a> + <a href="https://ssr.vuejs.org/en/">Vue Server Renderer</a> with the following command:</p><pre><code class="language-bash">node-atlas --create hello-vue</code></pre><p>then initialize project with the command</p><pre><code class="language-bash">cd ./hello-vue/
+</blockquote><p>We propose to set up <a href="https://vuejs.org/">Vue</a> 3 + <a href="https://router.vuejs.org/">Vue Router</a> 4 + <a href="https://vuejs.org/guide/scaling-up/ssr.html"><code>@vue/server-renderer</code></a> with the following command:</p><pre><code class="language-bash">node-atlas --create hello-vue</code></pre><p>then initialize project with the command</p><pre><code class="language-bash">cd ./hello-vue/
 npm install</code></pre><p>and then, run it with the command</p><pre><code class="language-bash">node-atlas --browse</code></pre><ul>
 <li><a href="https://github.com/MachinisteWeb/node-atlas-hello-vue">Check the sources and more usage possibilities on the GitHub repository</a>.</li>
 </ul><div><div class="before">

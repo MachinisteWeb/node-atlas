@@ -13,7 +13,7 @@
 		<meta name="og:image" content="https://node-atlas.js.org/media/images/min/logo-big.png">
 		<meta name="og:locale" content="fr-fr">
 		<meta name="og:type" content="website">
-		<meta name="og:updated_time" content="1796399631893">
+		<meta name="og:updated_time" content="1796739763526">
 
 		<meta name="robots" content="index, follow">
 
@@ -350,7 +350,7 @@ website.init({
 			<div class="content cmpt">
 				<div class="content--outer" data-name="Menu"></div>
 				<div class="content--inner">
-					<h2 id="introduction">Introduction</h2><p>Une instance de site NodeAtlas est pilotée par le fichier <code>webconfig.json</code>. Tout site NodeAtlas en possède un, c'est ce qui force le moteur à passer de « Simple serveur web » à « Serveur web NodeAtlas ».</p><p>NodeAtlas n'est pas une architecture MVC standard. L'une des particularités de NodeAtlas est que le contrôleur s'occupe lui-même de rendre la page sans développement de votre part. Aussi le minimum vital pour créer une page est de référencer un fichier de vue.</p><p>Nous allons voir pour commencer comment mettre en place l'ensemble de fichiers minimals afin de réaliser un « Hello World ! ».</p><h3 id="ensemble-de-fichiers">Ensemble de fichiers</h3><p>Après avoir installé NodeAtlas, créez-vous un ensemble de fichiers représentant un site dans le dossier de votre choix. Nous allons dans cet exemple le faire dans un dossier <code>hello-world</code> :</p><pre><code class="language-txt">hello-world/
+					<h2 id="introduction">Introduction</h2><p>Une instance de site NodeAtlas est pilotée par le fichier <code>webconfig.json</code>. Tout site NodeAtlas en possède un, c'est ce qui force le moteur à passer de « Simple serveur web » à « Serveur web NodeAtlas ».</p><p>NodeAtlas n'est pas une architecture MVC standard. L'une des particularités de NodeAtlas est que le contrôleur s'occupe lui-même de rendre la page sans développement de votre part. Aussi le minimum vital pour créer une page est de référencer un fichier de vue.</p><p>Nous allons voir pour commencer comment mettre en place l'ensemble de fichiers minimaux afin de réaliser un « Hello World ! ».</p><h3 id="ensemble-de-fichiers">Ensemble de fichiers</h3><p>Après avoir installé NodeAtlas, créez-vous un ensemble de fichiers représentant un site dans le dossier de votre choix. Nous allons dans cet exemple le faire dans un dossier <code>hello-world</code> :</p><pre><code class="language-txt">hello-world/
 ├─ views/
 │  └─ index.htm
 └─ webconfig.json</code></pre><p>Nous allons donc délivrer derrière une adresse HTTP le contenu de la vue <code>views/index.htm</code> :</p><pre><code class="language-html">&lt;!DOCTYPE html&gt;
@@ -368,7 +368,7 @@ website.init({
             "view": "index.htm"
         }
     }
-}</code></pre><p>équivalente à</p><p><em>webconfig.json</em></p><pre><code class="language-json">{ "routes": { "/": "index.htm" } }</code></pre><h3 id="lancer-le-site">Lancer le site</h3><h4 id="avec-la-commande-node-atlas">Avec la commande <code>node-atlas</code></h4><p><strong>Si vous avez installé NodeAtlas avec <code>npm install -g node-atlas</code></strong> vous pouvez utiliser la commande <code>node-atlas</code>. <code>node-atlas</code> est un raccourci de la commande <code>node &lt;/path/to/globals/&gt;node_modules/node-atlas/</code>.</p><blockquote>
+}</code></pre><p>équivalente à</p><p><em>webconfig.json</em></p><pre><code class="language-json">{ "routes": { "/": "index.htm" } }</code></pre><h3 id="lancer-le-site">Lancer le site</h3><h4 id="avec-la-commande-node-atlas">Avec la commande <code>node-atlas</code></h4><p><strong>Si vous avez installé NodeAtlas avec <code>npm install -g node-atlas</code></strong> vous pouvez utiliser la commande <code>node-atlas</code>. <code>node-atlas</code> est un raccourci de la commande <code>node &lt;/path/to/globals/&gt;node_modules/node-atlas/bin/node-atlas.js</code>. Le fichier <code>index.js</code> du paquet exporte le constructeur <code>NA</code> et ne démarre pas le serveur.</p><blockquote>
 <p><em>Note : vous pouvez également utiliser la commande <code>atlas</code> qui est un alias de <code>node-atlas</code> mais plus rapide à écrire.</em></p>
 </blockquote><p>Placez-vous avec votre invité de commande dans le dossier <code>hello-world/</code> et exécutez la commande suivante.</p><pre><code class="language-bash">$ node-atlas</code></pre><blockquote>
 <p>Note : Si votre port 80 est utilisé ou que vous n'avez pas accès à celui-ci, vous pouvez utiliser l'option <code>--httpPort</code>.</p>

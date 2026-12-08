@@ -13,7 +13,7 @@
 		<meta name="og:image" content="https://node-atlas.js.org/media/images/min/logo-big.png">
 		<meta name="og:locale" content="en-us">
 		<meta name="og:type" content="website">
-		<meta name="og:updated_time" content="1796399632816">
+		<meta name="og:updated_time" content="1796739764626">
 
 		<meta name="robots" content="index, follow">
 
@@ -350,7 +350,7 @@ website.init({
 			<div class="content cmpt">
 				<div class="content--outer" data-name="Menu"></div>
 				<div class="content--inner">
-					<h2 id="advanced-part">Advanced Part</h2><p>NodeAtlas offers also a large set of features for development or packaging with the configuration system. We will see that.</p><h3 id="page-not-found">Page Not Found</h3><h4 id="listen-all-urls-and-also-file-provide-by-assetsrelativepath">Listen all URLs, and also file provide by <code>assetsRelativePath</code></h4><p>To display a custom page when a resource is not found you must:</p><ol>
+					<h2 id="advanced-part">Advanced Part</h2><p>NodeAtlas also offers a whole set of development and packaging features through its configuration system. Let us look at that.</p><h3 id="page-not-found">Page Not Found</h3><h4 id="listen-all-urls-and-also-file-provide-by-assetsrelativepath">Listen all URLs, and also file provide by <code>assetsRelativePath</code></h4><p>To display a custom page when a resource is not found you must:</p><ol>
 <li>Prepare a 404 page.</li>
 <li>Fill the parameter with <code>pageNotFound</code> with the following <code>value</code> : <code>key</code> of the prepared 404 page.</li>
 </ol><p>See the example below:</p><pre><code class="language-json">{
@@ -538,7 +538,7 @@ website.init({
 │  ├─ index.htm
 │  ├─ content.htm
 │  └─ error.htm
-└─ webconfig.json</code></pre><p>With the <code>webconfig.json</code> originaly like this <code>routes: &lt;Object&gt;</code>:</p><pre><code class="language-json">{
+└─ webconfig.json</code></pre><p>With the <code>webconfig.json</code> originally like this <code>routes: &lt;Object&gt;</code>:</p><pre><code class="language-json">{
     "controller": "common.js",
     "routes": {
         "/doc/index.html": {
@@ -628,7 +628,7 @@ exports.setRoutes = function (next) {
             "view": "index.htm"
         }
     }
-}</code></pre><p>You will be redirected to <code>http://localhost/list-of-members/machinisteweb/</code> when you access to <code>http://localhost/list-of-members/machinisteweb</code> with a header <em>permanent redirect</em>.</p><p>For the second <em>match</em> use $1, the third $2, etc.</p><h3 id="http-headers">HTTP Headers</h3><p>By défault, sent headers by NodeAtlas are followings: <code>Content-Type:text/html; charset=utf-8</code> with a 200 <code>statusCode</code>.</p><p>It's possible to modify this values for a specific route (for local API for example).</p><pre><code class="language-json">{
+}</code></pre><p>You will be redirected to <code>http://localhost/list-of-members/machinisteweb/</code> when you access to <code>http://localhost/list-of-members/machinisteweb</code> with a header <em>permanent redirect</em>.</p><p>For the second <em>match</em> use $1, the third $2, etc.</p><h3 id="http-headers">HTTP Headers</h3><p>By default, the headers sent by NodeAtlas are the following: <code>Content-Type:text/html; charset=utf-8</code> with a 200 <code>statusCode</code>.</p><p>It's possible to modify this values for a specific route (for local API for example).</p><pre><code class="language-json">{
     "mimeType": "application/json",
     "charset": "utf-16",
     "routes": {
@@ -643,7 +643,7 @@ exports.setRoutes = function (next) {
             "statusCode": 203
         }
     }
-}</code></pre><p>It's also possible to modify all headers values, this erase all shortcuts before (except the <code>statusCode</code>). Set a value to false remove this header previously setted.</p><pre><code class="language-json">{
+}</code></pre><p>It's also possible to modify all headers values, this erase all shortcuts before (except the <code>statusCode</code>). Setting a value to <code>false</code> removes a header that was previously set.</p><pre><code class="language-json">{
     "headers": {
         "Content-Type": "application/json; charset=utf-8",
         "Access-Control-Allow-Origin": "*"
@@ -658,7 +658,7 @@ exports.setRoutes = function (next) {
             }
         }
     }
-}</code></pre><h3 id="dynamic-configuration">Dynamic Configuration</h3><p>In replacement of static <code>.json</code> config files, you can use dynamic <code>.js</code> config files. In this case, your <code>.js</code> file can provide in <code>module.exports</code> a valide JSON file.</p><p>And it is possible to replace this six following files:</p><p><em>webconfig.json</em></p><pre><code class="language-json">{
+}</code></pre><h3 id="dynamic-configuration">Dynamic Configuration</h3><p>In replacement of static <code>.json</code> config files, you can use dynamic <code>.js</code> config files. In this case, your <code>.js</code> file can provide in <code>module.exports</code> a valid JSON object.</p><p>And it is possible to replace this six following files:</p><p><em>webconfig.json</em></p><pre><code class="language-json">{
     "languageCode": "fr-fr",
     "statics": "statics.fr-fr.json"
     "routes": {
@@ -760,7 +760,7 @@ LANG=en-us</code></pre><h3 id="https">HTTPs</h3><p>It is very simple to run an i
             "post": true
         }
     }
-}</code></pre><p><em>Note: if nothing is set,</em> <code>get</code> <em>and</em> <code>post</code> <em>are set to</em> <code>true</code> <em>in  global webconfig and by route.</em></p><h3 id="put-delete">PUT / DELETE</h3><p>They work in the same way as <code>get</code> and <code>post</code>. This two HTTP actions PUT and DELETE are by default not activated. To active it use <code>put</code> and <code>delete</code>.</p><pre><code class="language-json">{
+}</code></pre><p><em>Note: if nothing is set,</em> <code>get</code> <em>and</em> <code>post</code> <em>are set to</em> <code>true</code> <em>in  global webconfig and by route.</em></p><h3 id="put-delete">PUT / DELETE</h3><p>They work in the same way as <code>get</code> and <code>post</code>. The two HTTP actions PUT and DELETE are not enabled by default. They can be enabled with <code>put</code> and <code>delete</code>.</p><pre><code class="language-json">{
     "get": false,
     "post": false,
     "put": true,
@@ -794,7 +794,7 @@ LANG=en-us</code></pre><h3 id="https">HTTPs</h3><p>It is very simple to run an i
             "put": false
         }
     }
-}</code></pre><p>With the configuration below, only one HTTP action is possible by route, this is a great way to create APIs REST easily with NodeAtlas.</p><h3 id="cors-and-options">CORS and OPTIONS</h3><p>By default preflighted requests are not enable. You will need its, for example, to do CORS requests. Prefilghted requests are send with OPTIONS HTTP method.</p><p>To activate OPTIONS for a route, use the <code>options</code> property on a route of the webconfig. To activate OPTIONS on all routes, use in this case the property <code>options</code> in the webconfig in global.</p><pre><code class="language-json">{
+}</code></pre><p>With the configuration below, only one HTTP action is possible by route, this is a great way to create APIs REST easily with NodeAtlas.</p><h3 id="cors-and-options">CORS and OPTIONS</h3><p>By default, preflighted requests are not enabled. You will need them, for example, to make cross-domain or CORS requests. Preflighted requests use the HTTP OPTIONS method.</p><p>To activate OPTIONS for a route, use the <code>options</code> property on a route of the webconfig. To activate OPTIONS on all routes, use in this case the property <code>options</code> in the webconfig in global.</p><pre><code class="language-json">{
     "options": true,
     "routes": {
         "/read-all-entry/": {
@@ -813,7 +813,7 @@ LANG=en-us</code></pre><h3 id="https">HTTPs</h3><p>It is very simple to run an i
             "delete": true
         }
     }
-}</code></pre><h4 id="cross-domain-request">Cross-Domain Request</h4><p>If you want authorize a ressource on the NodeAtlas server requested by domain <code>www.domain-a.com</code> for a single page, you could do like this:</p><pre><code class="language-json">{
+}</code></pre><h4 id="cross-domain-request">Cross-Domain Request</h4><p>If you want to authorize a resource on the NodeAtlas server requested by domain <code>www.domain-a.com</code> for a single page, you could do like this:</p><pre><code class="language-json">{
     "routes": {
         "/api/random-quote": {
             "controller": "get-quote.js",
@@ -826,7 +826,7 @@ LANG=en-us</code></pre><h3 id="https">HTTPs</h3><p>It is very simple to run an i
 Host: www.domain-a.com
 ...
 Origin: http://www.domain-a.com
-...</code></pre><p><strong>Cross-Domain Request with Token</strong></p><p>If you want authorize resources from NodeAtlas server to the request from anywhere for the <code>/api/random-quote</code> page and the page <code>/api/protected/random-quote</code> that claims an authentification token, you could do that like this:</p><pre><code class="language-json">{
+...</code></pre><p><strong>Cross-Domain Request with Token</strong></p><p>If you want authorize resources from NodeAtlas server to the request from anywhere for the <code>/api/random-quote</code> page and the page <code>/api/protected/random-quote</code> that claims an authentication token, you could do that like this:</p><pre><code class="language-json">{
     "mimeType": "application/json",
     "headers": {
         "Access-Control-Allow-Origin": "*",
@@ -842,7 +842,7 @@ Origin: http://www.domain-a.com
             "options": true
         }
     }
-}</code></pre><p>NodeAtlas will parse a token from the external domain if this token is sent by <code>Authorization</code> headers in the request. For allows NodeAtlas to accept this request, define it into <code>Access-Control-Allow-Headers</code> with the accepted value <code>Authorization</code>. Send a token need a preflight request so it's required to set <code>options</code> to <code>true</code> to authorize HTTP Request with OPTIONS method.</p><p>Now, you will be able to accept for example the following request which sends an authentification token to our server for the <code>/api/protected/random-quote</code> resource:</p><pre><code class="language-bash">GET /api/protected/random-quote HTTP/1.1
+}</code></pre><p>NodeAtlas will parse a token from the external domain if this token is sent by <code>Authorization</code> headers in the request. For allows NodeAtlas to accept this request, define it into <code>Access-Control-Allow-Headers</code> with the accepted value <code>Authorization</code>. Send a token need a preflight request so it's required to set <code>options</code> to <code>true</code> to authorize HTTP Request with OPTIONS method.</p><p>Now, you will be able to accept for example the following request which sends an authentication token to our server for the <code>/api/protected/random-quote</code> resource:</p><pre><code class="language-bash">GET /api/protected/random-quote HTTP/1.1
 Host: localhost:1337
 ...
 Origin: http://localhost
@@ -850,7 +850,7 @@ Authorization: Bearer CODE_DU_JETON
 ...</code></pre><p><strong>Other Cross-Domain requests</strong></p><p>All headers for CORS features are accepted by the headers adding mechanism of NodeAtlas.</p><h3 id="settings-of-sessions">Settings of Sessions</h3><h4 id="key-and-secret">Key and Secret</h4><p>NodeAtlas itself manages sessions stored on the server as initial settings:</p><ul>
 <li>Key : <code>nodeatlas.sid</code></li>
 <li>Secret : <code>1234567890bépo</code></li>
-</ul><p>that allows customers to stay connected through the pages to a single set of personal server-side variable.</p><p>It is possible to change the default settings (and even compulsory for productions sites) with the parameters of <code>webconfig.json</code> following:</p><pre><code class="language-json">{
+</ul><p>that allows customers to stay connected through the pages to a single set of personal server-side variables.</p><p>It is possible to change the default settings (and even compulsory for production sites) with the following <code>webconfig.json</code> parameters:</p><pre><code class="language-json">{
     "sessionKey": "personal key",
     "sessionSecret": "personal secret"
 }</code></pre><p>NodeAtlas also employs a memory storage object (MemoryStore) to stock the information in the RAM of the server.</p><h4 id="other-parameters">Other Parameters</h4><p>It is possible to change all the parameters of the sessions (except MemoryStore) using the configuration of next <code>webconfig.json</code>:</p><pre><code class="language-json">{
@@ -954,7 +954,7 @@ exports.setSessions = function (next) {
 }</code></pre><p>force me to modify the previous template like that:</p><pre><code class="language-html">&lt;!-- ... --&gt;
 &lt;a href="http://localhost:7777/home.html"&gt;Link to home&lt;/a&gt;
 &lt;a href="http://localhost:7777/contact-us.html"&gt;Link to contact&lt;/a&gt;
-&lt;!-- ... --&gt;</code></pre><p>You can solve this problem by giving a key to a specific path and deporting are way in the <code>url</code> property.</p><p>With the followinh webconfig:</p><pre><code class="language-json">{
+&lt;!-- ... --&gt;</code></pre><p>You can solve this problem by giving a key to a specific path and deporting are way in the <code>url</code> property.</p><p>With the following webconfig:</p><pre><code class="language-json">{
     "routes": {
         "index": {
             "url": "/index.html",
@@ -987,7 +987,7 @@ exports.setSessions = function (next) {
 &lt;!-- ... --&gt;</code></pre>
 <p> <em>Note : <code>urlBasePathSlice</code> return <code>http://localhost</code> in place of <code>http://localhost/</code> or <code>http://localhost:7777/sub/folder</code> in place of <code>http://localhost:7777/sub/folder/</code>.</em></p>
 </li>
-</ol><h4 id="utilisation-de-la-clé-pour-mapper-les-pages">Utilisation de la clé pour mapper les pages</h4><p>It's maybe useful to know the key used for the current page displayed for find the equivalent page in an other language.</p><p>With the following webconfig:</p><pre><code class="language-json">{
+</ol><h4 id="using-the-key-to-map-pages">Using the key to map pages</h4><p>It's maybe useful to know the key used for the current page displayed for find the equivalent page in an other language.</p><p>With the following webconfig:</p><pre><code class="language-json">{
     "languageCode": "en-us",
     "routes": {
         "index_en-us": {
@@ -1052,7 +1052,7 @@ exports.setConfigurations = function (next) {
     NA.express.engine("hbs", exphbs());
 
     next();
-};</code></pre><p>finaly, see what could be the content of <code>index.hbs</code>:</p><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+};</code></pre><p>finally, see what could be the content of <code>index.hbs</code>:</p><pre><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html lang="en-us"&gt;
     &lt;head&gt;
         &lt;meta charset="utf-8"&gt;
@@ -1712,14 +1712,14 @@ module.exports = User;</code></pre><p>based on <code>user</code> class shared be
 &lt;html lang="en-us"&gt;
     &lt;head&gt;
         &lt;meta charset="utf-8" /&gt;
-        &lt;title&gt;MySql Exemple&lt;/title&gt;
+        &lt;title&gt;MySQL Example&lt;/title&gt;
     &lt;/head&gt;
     &lt;body&gt;
-        &lt;div class="title"&gt;MySql Exemple&lt;/div&gt;
+        &lt;div class="title"&gt;MySQL Example&lt;/div&gt;
         &lt;div&gt;
             &lt;h1&gt;Table User&lt;/h1&gt;
             &lt;div class="first"&gt;
-                &lt;p&gt;Détail de la première entrée.&lt;/p&gt;
+                &lt;p&gt;Detail of the first entry.&lt;/p&gt;
                 &lt;ul&gt;
                     &lt;li&gt;Id: &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
                     &lt;li&gt;Lastname: &lt;strong&gt;Elric&lt;/strong&gt;&lt;/li&gt;
@@ -1734,7 +1734,7 @@ module.exports = User;</code></pre><p>based on <code>user</code> class shared be
                 &lt;/ul&gt;
             &lt;/div&gt;
             &lt;div class="all"&gt;
-                &lt;p&gt;Détail de toutes les entrées.&lt;/p&gt;
+                &lt;p&gt;Detail of all entries.&lt;/p&gt;
                 &lt;ul&gt;
                     &lt;li&gt;Id: &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
                     &lt;li&gt;Lastname: &lt;strong&gt;Elric&lt;/strong&gt;&lt;/li&gt;
@@ -1761,7 +1761,7 @@ module.exports = User;</code></pre><p>based on <code>user</code> class shared be
                 &lt;/ul&gt;
             &lt;/div&gt;
             &lt;div class="last"&gt;
-                &lt;p&gt;Détail de l'utilisateur ajouté puis modifié.&lt;/p&gt;
+                &lt;p&gt;Detail of the user who was added and then modified.&lt;/p&gt;
                 &lt;p&gt;insertId: 3&lt;/p&gt;
                 &lt;p&gt;numberUpdate: 1&lt;/p&gt;
                 &lt;ul&gt;
@@ -1937,8 +1937,8 @@ if (typeof module !== 'undefined' &amp;&amp; module.exports) {
                 &lt;li&gt;Lastname: &lt;strong&gt;Doe&lt;/strong&gt;&lt;/li&gt;
                 &lt;li&gt;Firstname: &lt;strong&gt;John&lt;/strong&gt;&lt;/li&gt;
                 &lt;li&gt;Email: &lt;strong&gt;john.doe@unknown.com&lt;/strong&gt;&lt;/li&gt;
-                &lt;li&gt;Birthdate: &lt;strong&gt;Mon Jan 01 1970 00:00:00 GMT+0200 (Paris, Madrid (heure d’été))&lt;/strong&gt;&lt;/li&gt;
-                &lt;li&gt;Gender: &lt;strong&gt;Homme&lt;/strong&gt;&lt;/li&gt;
+                &lt;li&gt;Birthdate: &lt;strong&gt;Mon Jan 01 1970 00:00:00 GMT+0200 (Paris, Madrid (daylight saving time))&lt;/strong&gt;&lt;/li&gt;
+                &lt;li&gt;Gender: &lt;strong&gt;Male&lt;/strong&gt;&lt;/li&gt;
                 &lt;li&gt;Country: &lt;strong&gt;Unknown&lt;/strong&gt;&lt;/li&gt;
                 &lt;li&gt;Town: &lt;strong&gt;Unknown&lt;/strong&gt;&lt;/li&gt;
                 &lt;li&gt;Zipcode: &lt;strong&gt;00000&lt;/strong&gt;&lt;/li&gt;
@@ -1947,7 +1947,7 @@ if (typeof module !== 'undefined' &amp;&amp; module.exports) {
         &lt;/div&gt;
     &lt;/body&gt;
 &lt;/html&gt;</code></pre><h3 id="isomorphic-app">Isomorphic App</h3><p>An isomorphic app is an app which JavaScript source code is for a big part the same as client-side executed code and as server-side executed code. NodeAtlas provide an example of an isomorphic app in the template dedicated to <a href="https://vuejs.org/">Vue.js</a>.</p><p>For test this, just:</p><p>create a test folder:</p><pre><code class="language-bash">mkdir hello-vue
-cd hello-vue</code></pre><p>then place it the <code>hello-vue</code> content</p><pre><code class="language-bash">node-atlas --create hello-vue</code></pre><p>then install dependencies</p><pre><code class="language-bash">npm install</code></pre><p>and finaly run the french version</p><pre><code class="language-bash">node-atlas --browse</code></pre><p>or the international version</p><pre><code class="language-bash">node-atlas --browse --webconfig webconfig.en-us.json</code></pre><p>You will find all you need about server-side code from <code>constrollers/common.js</code> and client-side code on <a href="https://ssr.vuejs.org/">https://ssr.vuejs.org/</a> and from <code>assets/javascripts/common.js</code> on <a href="https://vuejs.org/">https://vuejs.org/</a>.</p><div><div class="before">
+cd hello-vue</code></pre><p>then place it the <code>hello-vue</code> content</p><pre><code class="language-bash">node-atlas --create hello-vue</code></pre><p>then install dependencies</p><pre><code class="language-bash">npm install</code></pre><p>and finally run the French version</p><pre><code class="language-bash">node-atlas --browse</code></pre><p>or the international version</p><pre><code class="language-bash">node-atlas --browse --webconfig webconfig.en-us.json</code></pre><p>You will find all you need about server-side code from <code>controllers/common.js</code> and client-side code on <a href="https://ssr.vuejs.org/">https://ssr.vuejs.org/</a> and from <code>assets/javascripts/common.js</code> on <a href="https://vuejs.org/">https://vuejs.org/</a>.</p><div><div class="before">
 							<a href="tools-part.html">◄ Tools Part</a>
 						</div><div class="after">
 							<a href="webconfig-s-anatomy.html">Webconfig's Anatomy ►</a>

@@ -12,46 +12,46 @@
 
 NodeAtlas is an MVC(2) JavaScript Server-Side Framework as an [npm module](https://www.npmjs.com/package/node-atlas) (the [node-atlas](https://www.npmjs.com/package/node-atlas) module) and designed to run with [Node.js](https://nodejs.org/). NodeAtlas allows you to:
 
-- Create, maintain and run internationalized websites without using a single JavaScript server file. That's it's perfect for beginners and for developing brand website or single web app with high performance quickly.
+- Create, maintain and run internationalized (and localizable) websites without setting up a single server-side JavaScript file. Particularly suited to brochure websites or highly performant, maintainable single-page web applications, delivered in record time.
 
-	> Exemple : [Simple Web Page](https://bruno.lesieur.name/) or [Scrollable OnePage](http://www.impaakt.com/).
+	> Example : [Simple Web Page](https://bruno.lesieur.name/) or [Navigable single page](http://www.impaakt.com/).
 
-- Create, maintain and document a set of assets HTML / CSS / JavaScript user interfaces to provide solid guidelines for the realization of website or webapp (i.e. for brands) on create serverless website (i.e. for GitHub Pages).
+- Create, maintain and document HTML / CSS / JavaScript user interfaces in order to provide a coherent set of client deliverables as a style guide for various websites or web applications, or to build sites with no server part (for example for GitHub Pages).
 
-	> Exemple : [Pages, Componants and Web Interface Documentation](https://www.lesieur.name/doc-atlas/) or [the official NodeAtlas website](https://node-atlas.js.org/english/).
+	> Example : [Pages, components and web interface documentation](https://www.lesieur.name/doc-atlas/) or [the official NodeAtlas website](https://node-atlas.js.org/english/).
 
-- Develop Node.js internationalized websites, scalable [Node.js](https://nodejs.org/) applications or distant APIs running of all sizes with server-based source code for high performance, indexability for SEO and W3C compliance. Distant REST APIs are also easy to create.
+- Develop websites, applications or remote APIs in [Node.js](https://nodejs.org/) in a scalable way, running server-side, while the [npm](https://www.npmjs.com/) ecosystem and the built-in functions let you create real-time client content, package and optimize your sites for high performance, and stay component-oriented, with HTTP responses that pass W3C validation and are fully indexable by search engines for SEO.
 
-	> Exemple : [Blog](https://blog.lesieur.name/), [Portfolio](https://www.lesieur.name/), [Website](https://www.coup-critique.com/) or [Distant API](https://www.lesieur.name/api/).
+	> Example : [Blog](https://blog.lesieur.name/), [Portfolio](https://www.lesieur.name/), [Website](https://www.coup-critique.com/) or [Remote API](https://www.lesieur.name/api/).
 
 
 
 ### Why NodeAtlas? ###
 
-NodeAtlas is designed to create scalable websites and to allow front-end and back-end developers to embrace [Node.js](https://nodejs.org/en/) and offer an easy learning curve.
+NodeAtlas is designed to create scalable websites and to allow front-end and back-end developers to embrace [Node.js](https://nodejs.org/en/) by offering them an easy learning curve.
 
 Starting with a single HTML page,
 
 - then create other pages,
 - then internationalize them,
-- then minify/obfuscate/optimized your sources,
-- then use preprocessor like [Stylus](http://stylus-lang.com/), [Less](http://lesscss.org/) or [Pug](https://pugjs.org/api/getting-started.html) easily,
-- then use files for drive back-end part with code with hooks and [Express](http://expressjs.com/),
+- then minify/obfuscate/compress your sources,
+- then simply use preprocessors such as [Stylus](http://stylus-lang.com/), [Less](http://lesscss.org/) and/or [Pug](https://pugjs.org/api/getting-started.html),
+- then take control of the server logic with the hooks and [Express](http://expressjs.com/),
 - then use [Socket.IO](https://socket.io/) for server-side reactivity and real-time exchanges,
-- then connect you to [MySQL](https://www.mysql.com/), [MongoDB](https://www.mongodb.com/), [ElasticSearch](https://www.elastic.co/)...,
+- then connect to [MySQL](https://www.mysql.com/), [MongoDB](https://www.mongodb.com/), [ElasticSearch](https://www.elastic.co/)...,
 - then use [Vue](https://vuejs.org/) or [React](https://react.dev/) for isomorphism and client-side reactivity,
 - then be component-based and/or service-oriented with projects like [ComponentAtlas](https://github.com/MachinisteWeb/ComponentAtlas) and/or [ApiAtlas](https://github.com/MachinisteWeb/ApiAtlas),
-- then let your customer edit website itself with [EditAtlas](https://github.com/MachinisteWeb/EditAtlas)
+- then let your client edit their site with [EditAtlas](https://github.com/MachinisteWeb/EditAtlas),
 - then create plugins,
 - then...
 
 
 
-### Others Frameworks? ###
+### Other Frameworks? ###
 
-In opposition to others client-side JavaScript frameworks like Vue, Angular or React, NodeAtlas run server-side and provide some real URLs by HTTP response. Websites are indexable and W3C compliant, that means each page is constructed by HTTP response and after by asynchronous (AJAX, Websocket...) mechanisms. So, NodeAtlas is not an alternative to others client-side JavaScript frameworks that only use [Node.js](https://nodejs.org/en/) for use after [npm](https://www.npmjs.com/), [jspm](http://jspm.io/), [gulp](http://gulpjs.com/), etc. So, NodeAtlas is same as Sails or Meteor. And that means NodeAtlas is a substituent to PHP, Java or C# server-side. In the same way as [Meteor](https://www.meteor.com/), NodeAtlas allow you to set your working environment and you have not need of [gulp](http://gulpjs.com/) but by an opposition of [Meteor](https://www.meteor.com/), the `NA` object is not provided client-side by default. It's your responsibility to spread server-side mechanism to client-side.
+Unlike client-side JavaScript frameworks such as Vue, Angular or React, NodeAtlas runs server-side and delivers its content behind URLs through an HTTP response. The sites are indexable and W3C-valid: the useful code is returned by the HTTP response first, and is then modified by an asynchronous request (AJAX, WebSocket...) if you wish. NodeAtlas is therefore not an alternative to the many client-side JavaScript frameworks that only use [Node.js](https://nodejs.org/en/) in order to use [npm](https://www.npmjs.com/), [jspm](http://jspm.io/), [gulp](http://gulpjs.com/), and so on. NodeAtlas is rather an alternative to Sails or Meteor. It forms a layer on top of Node.js and readily replaces your PHP, Java or C# server-side code. Like [Meteor](https://www.meteor.com/), NodeAtlas gives you a working environment and an initial structure (which you can change) and tools that let you do without [gulp](http://gulpjs.com/), but unlike [Meteor](https://www.meteor.com/) the `NA` object is only available server-side by default. You can therefore choose to extend the NodeAtlas mechanisms to your client side, or to use the structure of your choice.
 
-To comparate NodeAtlas with others JavaScript Server-side library / framework / API, [you could check this grid](#nodeatlas-vs-others).
+For a comparison with other server-side JavaScript libraries, frameworks or APIs, [you can consult this grid](#nodeatlas-vs-others).
 
 
 
@@ -59,7 +59,7 @@ To comparate NodeAtlas with others JavaScript Server-side library / framework / 
 
 You'll find a list of GitHub repositories provided by NodeAtlas community to analyze and understand how NodeAtlas works:
 
-- [All examples provided by NodeAtlas GitHub Communauty](https://github.com/NodeAtlas).
+- [All examples provided by NodeAtlas GitHub Community](https://github.com/NodeAtlas).
 
 
 
@@ -68,105 +68,105 @@ You'll find a list of GitHub repositories provided by NodeAtlas community to ana
 ### Table of Contents ###
 
 - [Overview](#overview)
- - [Why NodeAtlas](#why-nodeatlas)
- - [Others Frameworks?](#others-frameworks)
- - [Examples of creation](#examples-of-websites)
- - [Table of Contents](#table-of-contents)
- - [Documentation](#documentation)
- - [Contributing](#contributing)
+  - [Why NodeAtlas](#why-nodeatlas)
+  - [Other Frameworks?](#other-frameworks)
+  - [Examples of creation](#examples-of-creation)
+  - [Table of Contents](#table-of-contents)
+  - [Documentation](#documentation)
+  - [Contributing](#contributing)
 - [Installation](#installation)
- - [Install NodeAtlas](#install-nodeatlas)
- - [Install Node.js](#install-nodejs)
+  - [Install NodeAtlas](#install-nodeatlas)
+  - [Install Node.js](#install-nodejs)
 - [Get Started](#get-started)
- - [Fileset](#fileset)
- - [Minimum Requirements](#minimum-requirements)
- - [Run the Website](#run-the-website)
- - [Hello World Skeleton](#hello-world-skeleton)
+  - [Fileset](#fileset)
+  - [Minimum Requirements](#minimum-requirements)
+  - [Run the Website](#run-the-website)
+  - [Hello World Skeleton](#hello-world-skeleton)
 - [View Part](#view-part)
- - [Routing](#routing)
- - [Assets](#assets)
- - [Partial Files](#partial-files)
- - [Variations](#variations)
- - [Internationalization (i18n)](#internationalization-i18n)
- - [URL Values](#url-values)
- - [Webconfig Variables](#webconfig-variables)
- - [Global Layout](#global-layout)
- - [Public Files](#public-files)
- - [Static Generate Files](#static-generate-files)
- - [Template Engines](#template-engines)
+  - [Routing](#routing)
+  - [Assets](#assets)
+  - [Partial Files](#partial-files)
+  - [Variations](#variations)
+  - [Internationalization (i18n)](#internationalization-i18n)
+  - [URL Values](#url-values)
+  - [Webconfig Variables](#webconfig-variables)
+  - [Global Layout](#global-layout)
+  - [Public Files](#public-files)
+  - [Static Generate Files](#static-generate-files)
+  - [Template Engines](#template-engines)
 - [Controller Part](#controller-part)
- - [Lifecycle](#lifecycle)
- - [`changeVariations` Hook](#changevariations-hook)
- - [`changeDom` Hook](#changedom-hook)
- - [`setSockets Hook](#setsockets-hook)
- - [`setModules Hook](#setmodules-hook)
- - [`setConfigurations Hook](#setconfigurations-hook)
- - [`setSessions Hook](#setsessions-hook)
- - [`setRoutes` Hook](#setroutes-hook)
- - [Websockets Exchanges](#websockets-exchanges)
- - [Middlewares](#middleware)
+  - [Lifecycle](#lifecycle)
+  - [`changeVariations` Hook](#changevariations-hook)
+  - [`changeDom` Hook](#changedom-hook)
+  - [`setSockets` Hook](#setsockets-hook)
+  - [`setModules` Hook](#setmodules-hook)
+  - [`setConfigurations` Hook](#setconfigurations-hook)
+  - [`setSessions` Hook](#setsessions-hook)
+  - [`setRoutes` Hook](#setroutes-hook)
+  - [Websockets Exchanges](#websockets-exchanges)
+  - [Middlewares](#middlewares)
 - [Tools Part](#tools-part)
- - [Minify CSS / JS](#minify-css--js)
- - [CSS generation with Less](#css-generation-with-less)
- - [CSS generation with Stylus](#css-generation-with-stylus)
- - [Optimize Images Files](#optimize-images-files)
- - [CSS Inline Injection](#css-inline-injection)
+  - [Minify CSS / JS](#minify-css--js)
+  - [CSS generation with Less](#css-generation-with-less)
+  - [CSS generation with Stylus](#css-generation-with-stylus)
+  - [Optimize Images Files](#optimize-images-files)
+  - [CSS Inline Injection](#css-inline-injection)
 - [Advanced Part](#advanced-part)
- - [Page Not Found](#page-not-found)
- - [Dynamic Routing](#dynamic-routing)
- - [Programmatic Routing](#programmatic-routing)
- - [Redirects](#redirects)
- - [HTTP Headers](#http-headers)
- - [Dynamic Configuration](#dynamic-configuration)
- - [HTTPs](#https)
- - [GET / POST](#get--post)
- - [PUT / DELETE](#put--delete)
- - [CORS and OPTIONS](#cors-and-options)
- - [Settings of Sessions](#settings-of-sessions)
- - [Storage Sessions](#storage-sessions)
- - [Listening URL](#listening-url)
- - [Dynamic URLs](#dynamic-urls)
- - [Custom Template Engine](#custom-template-engine)
- - [No view](#no-view)
- - [Cache](#cache)
- - [SQL Database](#sql-database)
- - [NoSQL Database](#nosql-database)
- - [Isomorphic App](#isomorphic-app)
+  - [Page Not Found](#page-not-found)
+  - [Dynamic Routing](#dynamic-routing)
+  - [Programmatic Routing](#programmatic-routing)
+  - [Redirects](#redirects)
+  - [HTTP Headers](#http-headers)
+  - [Dynamic Configuration](#dynamic-configuration)
+  - [HTTPs](#https)
+  - [GET / POST](#get--post)
+  - [PUT / DELETE](#put--delete)
+  - [CORS and OPTIONS](#cors-and-options)
+  - [Settings of Sessions](#settings-of-sessions)
+  - [Storage Sessions](#storage-sessions)
+  - [Listening URL](#listening-url)
+  - [Dynamic URLs](#dynamic-urls)
+  - [Custom Template Engine](#custom-template-engine)
+  - [No view](#no-view)
+  - [Cache](#cache)
+  - [SQL Database](#sql-database)
+  - [NoSQL Database](#nosql-database)
+  - [Isomorphic App](#isomorphic-app)
 - [Webconfig's Anatomy](#webconfigs-anatomy)
 - [CLI / Running commands](#cli--running-commands)
- - [--help](#--help)
- - [--version](#--version)
- - [--browse](#--browse)
- - [--path](#--path)
- - [--webconfig](#--webconfig)
- - [--httpHostname](#--httphostname)
- - [--httpPort](#--httpport)
- - [--generate](#--generate)
- - [--cache](#--cache)
- - [--create](#--create)
- - [--httpSecure](#--httpsecure)
- - [--lang](#--lang)
+  - [--help](#--help)
+  - [--version](#--version)
+  - [--browse](#--browse)
+  - [--path](#--path)
+  - [--webconfig](#--webconfig)
+  - [--httpHostname](#--httphostname)
+  - [--httpPort](#--httpport)
+  - [--generate](#--generate)
+  - [--cache](#--cache)
+  - [--create](#--create)
+  - [--httpSecure](#--httpsecure)
+  - [--lang](#--lang)
 - [API / NodeAtlas as npm module](#api--nodeatlas-as-npm-module)
- - [&lt;NA>.start()](#nastart)
- - [&lt;NA>.init(options)](#nainitoptions)
- - [&lt;NA>.run(options)](#narunoptions)
- - [&lt;NA>.started(callback)](#nastartedcallback)
- - [&lt;NA>.stopped(callback)](#nastoppedcallback)
- - [&lt;NA>.generated(callback)](#nageneratedcallback)
- - [&lt;NA>.created(callback)](#nacreatedcallback)
+  - [&lt;NA>.start()](#nastart)
+  - [&lt;NA>.init(options)](#nainitoptions)
+  - [&lt;NA>.run(options)](#narunoptions)
+  - [&lt;NA>.started(callback)](#nastartedcallback)
+  - [&lt;NA>.stopped(callback)](#nastoppedcallback)
+  - [&lt;NA>.generated(callback)](#nageneratedcallback)
+  - [&lt;NA>.created(callback)](#nacreatedcallback)
 - [NodeAtlas as a simple web server](#nodeatlas-as-a-simple-web-server)
 - [Development Environment](#development-environment)
- - [Front-end Debug](#front-end-debug)
- - [Back-end Debug](#back-end-debug)
- - [Devices Tests](#devices-tests)
- - [Hot Reloading](#hot-reloading)
+  - [Front-end Debug](#front-end-debug)
+  - [Back-end Debug](#back-end-debug)
+  - [Devices Tests](#devices-tests)
+  - [Hot Reloading](#hot-reloading)
 - [Production Environment](#production-environment)
- - [In a Windows Server environment with iisnode](#in-a-windows-server-environment-with-iisnode)
- - [In a Unix environment with forever](#in-a-unix-environment-with-forever)
- - [In a Unix environment with NGINX](#in-a-unix-environment-with-nginx)
- - [Proxy](#proxy)
+  - [In a Windows Server environment with iisnode](#in-a-windows-server-environment-with-iisnode)
+  - [In a Unix environment with forever](#in-a-unix-environment-with-forever)
+  - [In a Unix environment with NGINX](#in-a-unix-environment-with-nginx)
+  - [Proxy](#proxy)
 - [More About NodeAtlas](#more-about-nodeatlas)
- - [NodeAtlas vs. Others](#nodeatlas-vs-others)
+  - [NodeAtlas vs. Others](#nodeatlas-vs-others)
 
 
 
@@ -373,7 +373,7 @@ equivalent to
 
 #### With the `node-atlas` command line ####
 
-**If you have installed NodeAtlas with `npm install -g node-atlas`** you can use the `node-atlas` command. `node-atlas` is a alias for the command `node </path/to/globals/>node_modules/node-atlas/`.
+**If you have installed NodeAtlas with `npm install -g node-atlas`** you can use the `node-atlas` command. `node-atlas` is an alias for the command `node </path/to/globals/>node_modules/node-atlas/bin/node-atlas.js`. The package file `index.js` exports the `NA` constructor and does not start the server.
 
 > *Note: you can also use the `atlas` command which is an alias of `node-atlas` for writing it more simply.*
 
@@ -451,9 +451,9 @@ We will see all possibilities with couples of view files together.
 
 ### Routing ###
 
-To display the content of a file behind an URL, we will register to the `webconfig.json` some files. The accès address to this files are called routes, and the content of this routes is called a page.
+To display the content of a file behind an URL, we will register to the `webconfig.json` some files. The access addresses of these files are called routes, and the content of these routes is called a page.
 
-#### More One Page ####
+#### Several Pages ####
 
 Below is a sample configuration of `webconfig.json` for many pages.
 
@@ -801,7 +801,7 @@ you will have access to the addresses:
 - `http://localhost/`
 - `http://localhost/list-of-members/`
 
-*Note: for more informations to the differences between `<?`, `<?-`, `<?=`, etc. you can refer to the section [emplate engine](#ejs-template-engine).*
+*Note: for more information on the differences between `<?`, `<?-`, `<?=`, etc. you can refer to the section [template engine](#ejs-template-engine).*
 
 
 
@@ -1060,7 +1060,7 @@ you will have access to the addresses:
 - `http://localhost/home/`
 - `http://localhost/accueil/`
 
-*Note: by default is the* `languageCode` *root that determines the display language of the wesite. It's also possible to change the page language with a* `languageCode` for a page. *You should also know that once the site or page has a* `languageCode` *in the configuration, variations files must be placed in a subdirectory named with the* `languageCode`.
+*Note: by default is the* `languageCode` *root that determines the display language of the website. It's also possible to change the page language with a* `languageCode` for a page. *You should also know that once the site or page has a* `languageCode` *in the configuration, variations files must be placed in a subdirectory named with the* `languageCode`.
 
 
 #### Use both variations and localizations ####
@@ -1115,7 +1115,7 @@ You can also choose to configure each language in a `webconfig.json` different. 
 └─ webconfig.fr-fr.json
 ```
 
-you could have `webconfig.json` next:
+you could have the following `webconfig.json` files:
 
 *webconfig.json*
 
@@ -1486,7 +1486,7 @@ and this two variation files:
 }
 ```
 
-you could create with this views:
+you will be able to generate with these views:
 
 *views/common.htm*
 
@@ -1513,7 +1513,7 @@ you could create with this views:
 </html>
 ```
 
-*views/partals/header.htm*
+*views/partials/header.htm*
 
 ```html
 	<? if (specific.titlePage) { ?>
@@ -1587,7 +1587,7 @@ an display the following URL:
 
 ### Public files ###
 
-It is possible to share more than only the `assetsRelativePath` public directory. You could for example share views or models with to the client-side. We call them statics files.
+It is possible to share more than only the `assetsRelativePath` public directory. You could for example share views or models with the client side, for example. The files in these directories are called static files.
 
 We see the following example:
 
@@ -1677,7 +1677,7 @@ We can access to the HTML files `http://localhost/` and JavaScript `http://local
 
 #### maxAge, Etag, etc. ####
 
-It's possible to manage information provided by NodeAtlas when a static resource is requested (like `maxAge`, `Etag`, etc.) via the `staticOptions`. In this case, the parameter is not a `string` anymore but an `Object` and the initial property become the `path` parameter. By default, `staticOptions` are the same as global webconfig (more information at [Express](http://expressjs.com/en/api.html) documentation).
+It's possible to manage information provided by NodeAtlas when a static resource is requested (like `maxAge`, `Etag`, etc.) via the `staticOptions`. In this case, the parameter is not a `string` anymore but an `Object` and the initial property become the `path` parameter. By default, `staticOptions` are the global ones from the webconfig (more information at [Express](http://expressjs.com/en/api.html) documentation).
 
 ```json
 {
@@ -1796,7 +1796,7 @@ The generation starts when displaying the page if `htmlGenerationBeforeResponse`
 
 You can also manage a simple HTML website page with `--generate` command.
 
-If `htmlGenerationBeforeResponse` is set to `false` (or removed) the only way to generate all the pages of the website will be via the command `node-atlas --generate` will generate all pages into `serverlessRelativePath` only if global `output` is set to `true`.
+If `htmlGenerationBeforeResponse` is set to `false` (or removed) the only way to generate all the pages of the website will be via the command `node-atlas --generate` which will generate all pages into `serverlessRelativePath` only if global `output` is set to `true`.
 
 Also with `--generate` , the entire ` assetsRelativePath` folder (public folder files) will be copied in the `serverlessRelativePath` if both folders does not have the same path only if global `assetsCopy` is set to `true`.
 
@@ -1883,7 +1883,7 @@ Files defined into `statics` are also copyable into `serverlessRelativePath` whe
 
 By default, NodeAtlas already use [EJS template engine](http://ejs.co/), it's that allows you to use JavaScript between `<?` and `?>` tags.
 
-Tags `<?` and `?>` allow you to include JavaScript into templates. There are many different tag format allow you to display JavaScript output into your template (in the same way you should with `document.write`). See below:
+Tags `<?` and `?>` allow you to include JavaScript into templates. There are several tag variants that let you display JavaScript output into your template (in the same way you should with `document.write`). See below:
 
 - `<?` Opening 'scriptlet' tag by default for control-flow, no output provided.
 - `<?=` Outputs the value into the template (HTML escaped).
@@ -2117,7 +2117,7 @@ Learn all about the possibilities of the template engine consult [the documentat
 
 > Feel free to back to this section later because some controller mechanisms are used and will be explained later in the next chapter.
 
-We propose us to set up an usage of [Vue](https://vuejs.org/) + [Vue Router](https://router.vuejs.org/en/) + [Vue Server Renderer](https://ssr.vuejs.org/en/) with the following command:
+We propose to set up [Vue](https://vuejs.org/) 3 + [Vue Router](https://router.vuejs.org/) 4 + [`@vue/server-renderer`](https://vuejs.org/guide/scaling-up/ssr.html) with the following command:
 
 ```bash
 node-atlas --create hello-vue
@@ -2144,7 +2144,7 @@ node-atlas --browse
 
 ## Controller Part ##
 
-NodeAtlas is useful for more than simply generate template web page easily based on your variations files. NodeAtlas allow you to dynamically interact with variations var and with the DOM with usage of:
+NodeAtlas is useful for more than simply generate template web page easily based on your variations files. NodeAtlas also lets you interact with variations var and with the DOM with usage of:
 
 - parameters in the query part of URL (GET),
 - parameters in request body (POST),
@@ -2663,7 +2663,7 @@ Do a request on `http://localhost/` will use the following files (and others fil
 </html>
 ```
 
-*Note: if* `socketClientFile` *and* `socketServerOptions` *are not present in `webconfig.json`, default client file and server options for sockets for config sockets are* `/node-atlas/socket.io.js` *and* `{ transports: ['polling', 'websocket'] }`. `socketClientFile`. *They are useful only to change the name of file or the sockets transports alloweds. If you set `socketClientFile` to `false`, the client file will be not adding on accessible routes.*
+*Note: if* `socketClientFile` *and* `socketServerOptions` *are not present in `webconfig.json`, default client file and server options for sockets for config sockets are* `/node-atlas/socket.io.js` *and* `{ transports: ['polling', 'websocket'] }`. `socketClientFile`. *They are useful only to change the name of file or the sockets allowed transports. If you set `socketClientFile` to `false`, the client file will not be added on accessible routes.*
 
 *assets/javascripts/test.js*
 
@@ -3090,7 +3090,7 @@ exports.setRoutes = function (next) {
 
 ### Websockets Exchanges ###
 
-To keep a link between client-side and server-side part of the website, NodeAtlas use [Socket.IO](http://socket.io/) 4 (more details on official website). The `/socket.io/socket.io.js` file served by NodeAtlas is that client.
+To keep a link between client-side and server-side part of the website, NodeAtlas use [Socket.IO](http://socket.io/) 4 (more details on official website). The `/socket.io/socket.io.js` file served by NodeAtlas is that client. `NA.io` and `io.connect` stay in place. A page that still loads a Socket.IO 2 client must load this Socket.IO 4 client.
 
 Thanks to this, you could change in real-time data on your page, but also change data from another tabs or browsers.
 
@@ -3127,7 +3127,7 @@ With this `webconfig.json`:
 }
 ```
 
-and with this views files:
+and containing the following template files:
 
 *views/partials/index.htm*
 
@@ -3253,7 +3253,7 @@ NA.socket.on("server-render", function (data) {
 });
 ```
 
-Run your project and go on `http://localhost/` across multiple tab and/or multiple browsers. You will see when you click on "Update", the page (current date) will be updated on all tabs open.
+Launch your project and open `http://localhost/` in two different tabs, or even in two different browsers. You will then see that each click on "Update" refreshes the page (as the current date shows) on every open tab.
 
 Thanks to `NA.specific`, `NA.common` and `NA.view`, it's possible to generate a new view and variation compilation.
 
@@ -3274,7 +3274,7 @@ NA.express.set("strict routing", true);
 /* ... */
 NA.express.set("x-powered-by", false);
 /* ... */
-/* Activate gzip, deflate and co. */
+/* Compress responses with gzip, deflate or brotli. */
 NA.express.use(compress());
 /* ... */
 /* Parsing "x-www-form-urlencoded" encryption type. */
@@ -3805,7 +3805,7 @@ It is also possible to not execute the minification when run a website with Node
 }
 ```
 
-*Note : if your bundle is in shared file, you could desactivated it also without the `"bundles": "bundles.json"`. Just remove it.*
+*Note : if your bundle is in shared file, you can deactivate it also without the `"bundles": "bundles.json"`. Just remove it.*
 
 #### Regenerate Bundles before each Page Response ####
 
@@ -3849,7 +3849,7 @@ For test your page with minified files, you can ask it to be regenerated before 
 }
 ```
 
-*Note : this is not recommanded for production environment because it's slowed responses pages.*
+*Note : this is not recommended for production environment because it slows down page responses.*
 
 #### Version into generate file names ####
 
@@ -3937,7 +3937,7 @@ In the following example, virtual `/node-atlas/socket.io.js` file will be added 
 
 ### CSS generation with Less ###
 
-You can use the preprocessor Less to create your CSS. The operation is as follows: whenever a CSS request is made, if a Less equivalent exists it is read and it generates the CSS. Once done, the new CSS is responded.
+You can use the Less 4 preprocessor to create your CSS. On each request for a `.css` file, NodeAtlas compiles the sibling `.less` file and sends the CSS back. A request for `name.min.css` or `name-min.css` also compiles `name.less`.
 
 With the following structure:
 
@@ -3991,7 +3991,7 @@ you will build the `assets/stylesheets/common.css` by calling the URL `http://lo
 
 #### Source Map, Minification and Autoprefix ####
 
-By default, in the above example, a `common.css.map` file will be generated. This allows your browser to indicated you that line in the `.less`  file has generated the CSS property of the item you have selected in your debugger.
+By default, in the above example, a `common.css.map` file will be generated. This allows your browser to show you which line of the `.less` file generated the CSS property of the item you have selected in your debugger.
 
 Disable this with `less.sourceMap` to `false`:
 
@@ -4015,7 +4015,7 @@ You can also generate CSS files already minify with:
 	}
 ```
 
-Finally, you can also automaticly add vendor prefix like `--webkit`, `--moz`, `--ms`, `--o` for generated file without care about it in your sources files!
+Finally, you can also automatically add vendor prefixes such as `--webkit`, `--moz`, `--ms` and `--o` when generating, without worrying about them in your source files!
 
 ```json
 	"less": {
@@ -4028,7 +4028,7 @@ Finally, you can also automaticly add vendor prefix like `--webkit`, `--moz`, `-
 
 #### Compile Less files with `--generate` ####
 
-Because of Less files are compilated on the fly, when a file is requested in HTTP(S), modification needed the running website for generating CSS output. Then you can use CSS. It's possible to skip running step and directly compilated Less before minifying CSS with `less.files`.
+Because Less files are compiled on the fly, when a file is requested over HTTP(S), any change in the Less file requires the site to be running before it shows up in the CSS. Only then can you minify your CSS. This task can be automated so you do not have to start the site, thanks to `less.files`.
 
 With the following `webconfig.json`:
 
@@ -4092,7 +4092,7 @@ The `@import` used by Less will be capable to walk into subdirectories: `styles`
 
 ### CSS generation with Stylus ###
 
-You can use the preprocessor Stylus to create your CSS. The operation is as follows: whenever a CSS request is made, if a Stylus equivalent exists it is read and it generates the CSS. Once done, the new CSS is responded.
+You can use the preprocessor Stylus to create your CSS. The operation is as follows: whenever a CSS request is made, if a Stylus equivalent exists it is read and it generates the CSS. Once this is done, the requested CSS is sent back.
 
 With the following structure:
 
@@ -4145,7 +4145,7 @@ you will build the `assets/stylesheets/common.css` by calling the URL `http://lo
 
 #### Source Map, Minification and Autoprefix ####
 
-By default, in the above example, a `common.css.map` file will be generated. This allows your browser to indicated you that line in `.styl`  file has generated the CSS property of the item you have selected in your debugger.
+By default, in the above example, a `common.css.map` file will be generated. This allows your browser to show you which line of the `.styl` file generated the CSS property of the item you have selected in your debugger.
 
 Disable this with `stylus.sourceMap` to `false`:
 
@@ -4169,7 +4169,7 @@ You can also generate CSS files already minify with:
 	}
 ```
 
-Finally, you can also automaticly add vendor prefix like `--webkit`, `--moz`, `--ms`, `--o` for generated file without care about it in your sources files!
+Finally, you can also automatically add vendor prefixes such as `--webkit`, `--moz`, `--ms` and `--o` when generating, without worrying about them in your source files!
 
 ```json
 	"stylus": {
@@ -4184,7 +4184,7 @@ Finally, you can also automaticly add vendor prefix like `--webkit`, `--moz`, `-
 
 #### Compile Stylus files with `--generate` ####
 
-Because of Stylus are compilated on the fly, when a file is requested in HTTP(S), modification needed running websites for generating CSS output. Then you can use CSS. It's possible to skip running step and directly compilated Stylus before minifying CSS with `stylus.files`.
+Because Stylus files are compiled on the fly, when a file is requested over HTTP(S), any change in the Stylus file requires the site to be running before it shows up in the CSS. Only then can you minify your CSS. This task can be automated so you do not have to start the site, thanks to `stylus.files`.
 
 With the following `webconfig.json`:
 
@@ -4248,7 +4248,7 @@ The `@import` used by Stylus will be capable to walk into subdirectories : `styl
 
 ### Optimize Images Files (Removed from v2.0.2+) ###
 
-> This feature does not exist anymore from v2.0.2. The v2.0.1 is the same as this one but with this additional feature. The next versions will not include this dependencies that suffer of vulnerabilities and badly maintained. You can chose others tools to do greatly the job.
+> This feature no longer exists in v2.0.2. v2.0.1 is identical to this version, with this extra feature. Later versions no longer include these dependencies, which have vulnerabilities and are no longer properly maintained. You can turn to other tools that will do this much better.
 
 You can automatically generate optimized images files by creating Optimizations by referencing the file by input and output path. Of course, you can do as much as you want. The optimization files is executed every time you start NodeAtlas either as a server or via the `--generate` command if an Optimization exists in the webconfig.
 
@@ -4330,7 +4330,7 @@ For example, not define file one by one, but in group:
 
 #### Add more options to optimizations ####
 
-It is possible to redefine default options used for optimizations via this 4 objects:
+It is possible to redefine default options used for optimizations via these 4 objects:
 
 ```json
 {
@@ -4509,7 +4509,7 @@ It is also possible to not execute the optimization when running a website with 
 }
 ```
 
-*Note : if your optimizations is in shared file, you could desactivated it also without the `"optimizations": "optimizations.json"`. Just remove it.*
+*Note : if your optimizations is in shared file, you can deactivate it also without the `"optimizations": "optimizations.json"`. Just remove it.*
 
 #### Re-generate Optimizations before each Page Response ####
 
@@ -4534,17 +4534,17 @@ You can ask files to be regenerated before each page response with `"cssBundling
 }
 ```
 
-*Note : this is not recommanded for production environment because it's slowed responses pages.*
+*Note : this is not recommended for production environment because it slows down page responses.*
 
 
 
 ### CSS Inline Injection ###
 
-When you create templates for sending email newsletters or even simple message, you can not attach stylesheet. The only way is to write the CSS instructions in the template within the `style` markup attribute.
+When you create templates for sending email newsletters or even simple messages, you cannot attach a stylesheet. The only way is to write the CSS instructions into the template, inside the `style` attribute, which breaks the separation of content and presentation.
 
 #### Specific Injection ####
 
-With `injectCss`, simply design your template as usual via a stylesheet and NodeAtlas inject each rendering styles in the attribute `style`. It will do more than generate templates.
+With `injectCss`, simply design your template as usual via a stylesheet and NodeAtlas injects the styles into the `style` attribute on each render. All that remains is to generate your templates. Injection reads the stylesheet with PostCSS: selector or value text written into `style` can differ from the source stylesheet.
 
 With for example the following configuration:
 
@@ -4680,7 +4680,7 @@ It's possible:
 
 ## Advanced Part ##
 
-NodeAtlas offers also a large set of features for development or packaging with the configuration system. We will see that.
+NodeAtlas also offers a whole set of development and packaging features through its configuration system. Let us look at that.
 
 
 
@@ -4975,7 +4975,7 @@ This is all files for example:
 └─ webconfig.json
 ```
 
-With the `webconfig.json` originaly like this `routes: <Object>`:
+With the `webconfig.json` originally like this `routes: <Object>`:
 
 ```json
 {
@@ -5129,7 +5129,7 @@ For the second *match* use $1, the third $2, etc.
 
 ### HTTP Headers ###
 
-By défault, sent headers by NodeAtlas are followings: `Content-Type:text/html; charset=utf-8` with a 200 `statusCode`.
+By default, the headers sent by NodeAtlas are the following: `Content-Type:text/html; charset=utf-8` with a 200 `statusCode`.
 
 It's possible to modify this values for a specific route (for local API for example).
 
@@ -5152,7 +5152,7 @@ It's possible to modify this values for a specific route (for local API for exam
 }
 ```
 
-It's also possible to modify all headers values, this erase all shortcuts before (except the `statusCode`). Set a value to false remove this header previously setted.
+It's also possible to modify all headers values, this erase all shortcuts before (except the `statusCode`). Setting a value to `false` removes a header that was previously set.
 
 ```json
 {
@@ -5177,7 +5177,7 @@ It's also possible to modify all headers values, this erase all shortcuts before
 
 ### Dynamic Configuration ###
 
-In replacement of static `.json` config files, you can use dynamic `.js` config files. In this case, your `.js` file can provide in `module.exports` a valide JSON file.
+In replacement of static `.json` config files, you can use dynamic `.js` config files. In this case, your `.js` file can provide in `module.exports` a valid JSON object.
 
 And it is possible to replace this six following files:
 
@@ -5401,7 +5401,7 @@ You can also manager how the server will respond to requests GET/POST to a given
 
 ### PUT / DELETE ###
 
-They work in the same way as `get` and `post`. This two HTTP actions PUT and DELETE are by default not activated. To active it use `put` and `delete`.
+They work in the same way as `get` and `post`. The two HTTP actions PUT and DELETE are not enabled by default. They can be enabled with `put` and `delete`.
 
 ```json
 {
@@ -5447,7 +5447,7 @@ With the configuration below, only one HTTP action is possible by route, this is
 
 ### CORS and OPTIONS ###
 
-By default preflighted requests are not enable. You will need its, for example, to do CORS requests. Prefilghted requests are send with OPTIONS HTTP method.
+By default, preflighted requests are not enabled. You will need them, for example, to make cross-domain or CORS requests. Preflighted requests use the HTTP OPTIONS method.
 
 To activate OPTIONS for a route, use the `options` property on a route of the webconfig. To activate OPTIONS on all routes, use in this case the property `options` in the webconfig in global.
 
@@ -5476,7 +5476,7 @@ To activate OPTIONS for a route, use the `options` property on a route of the we
 
 #### Cross-Domain Request ####
 
-If you want authorize a ressource on the NodeAtlas server requested by domain `www.domain-a.com` for a single page, you could do like this:
+If you want to authorize a resource on the NodeAtlas server requested by domain `www.domain-a.com` for a single page, you could do like this:
 
 ```json
 {
@@ -5503,7 +5503,7 @@ Origin: http://www.domain-a.com
 
 **Cross-Domain Request with Token**
 
-If you want authorize resources from NodeAtlas server to the request from anywhere for the `/api/random-quote` page and the page `/api/protected/random-quote` that claims an authentification token, you could do that like this:
+If you want authorize resources from NodeAtlas server to the request from anywhere for the `/api/random-quote` page and the page `/api/protected/random-quote` that claims an authentication token, you could do that like this:
 
 ```json
 {
@@ -5527,7 +5527,7 @@ If you want authorize resources from NodeAtlas server to the request from anywhe
 
 NodeAtlas will parse a token from the external domain if this token is sent by `Authorization` headers in the request. For allows NodeAtlas to accept this request, define it into `Access-Control-Allow-Headers` with the accepted value `Authorization`. Send a token need a preflight request so it's required to set `options` to `true` to authorize HTTP Request with OPTIONS method.
 
-Now, you will be able to accept for example the following request which sends an authentification token to our server for the `/api/protected/random-quote` resource:
+Now, you will be able to accept for example the following request which sends an authentication token to our server for the `/api/protected/random-quote` resource:
 
 ```bash
 GET /api/protected/random-quote HTTP/1.1
@@ -5553,9 +5553,9 @@ NodeAtlas itself manages sessions stored on the server as initial settings:
 - Key : `nodeatlas.sid`
 - Secret : `1234567890bépo`
 
-that allows customers to stay connected through the pages to a single set of personal server-side variable.
+that allows customers to stay connected through the pages to a single set of personal server-side variables.
 
-It is possible to change the default settings (and even compulsory for productions sites) with the parameters of `webconfig.json` following:
+It is possible to change the default settings (and even compulsory for production sites) with the following `webconfig.json` parameters:
 
 ```json
 {
@@ -5780,7 +5780,7 @@ force me to modify the previous template like that:
 
 You can solve this problem by giving a key to a specific path and deporting are way in the `url` property.
 
-With the followinh webconfig:
+With the following webconfig:
 
 ```json
 {
@@ -5832,7 +5832,7 @@ I can now write the link in the dynamic template:
 
 	*Note : `urlBasePathSlice` return `http://localhost` in place of `http://localhost/` or `http://localhost:7777/sub/folder` in place of `http://localhost:7777/sub/folder/`.*
 
-#### Utilisation de la clé pour mapper les pages ####
+#### Using the key to map pages ####
 
 It's maybe useful to know the key used for the current page displayed for find the equivalent page in an other language.
 
@@ -5949,7 +5949,7 @@ exports.setConfigurations = function (next) {
 };
 ```
 
-finaly, see what could be the content of `index.hbs`:
+finally, see what could be the content of `index.hbs`:
 
 ```html
 <!DOCTYPE html>
@@ -6790,14 +6790,14 @@ You will get the following output:
 <html lang="en-us">
 	<head>
 		<meta charset="utf-8" />
-		<title>MySql Exemple</title>
+		<title>MySQL Example</title>
 	</head>
 	<body>
-		<div class="title">MySql Exemple</div>
+		<div class="title">MySQL Example</div>
 		<div>
 			<h1>Table User</h1>
 			<div class="first">
-				<p>Détail de la première entrée.</p>
+				<p>Detail of the first entry.</p>
 				<ul>
 					<li>Id: <strong>1</strong></li>
 					<li>Lastname: <strong>Elric</strong></li>
@@ -6812,7 +6812,7 @@ You will get the following output:
 				</ul>
 			</div>
 			<div class="all">
-				<p>Détail de toutes les entrées.</p>
+				<p>Detail of all entries.</p>
 				<ul>
 					<li>Id: <strong>1</strong></li>
 					<li>Lastname: <strong>Elric</strong></li>
@@ -6839,7 +6839,7 @@ You will get the following output:
 				</ul>
 			</div>
 			<div class="last">
-				<p>Détail de l'utilisateur ajouté puis modifié.</p>
+				<p>Detail of the user who was added and then modified.</p>
 				<p>insertId: 3</p>
 				<p>numberUpdate: 1</p>
 				<ul>
@@ -7105,8 +7105,8 @@ You will get the following output:
 				<li>Lastname: <strong>Doe</strong></li>
 				<li>Firstname: <strong>John</strong></li>
 				<li>Email: <strong>john.doe@unknown.com</strong></li>
-				<li>Birthdate: <strong>Mon Jan 01 1970 00:00:00 GMT+0200 (Paris, Madrid (heure d’été))</strong></li>
-				<li>Gender: <strong>Homme</strong></li>
+				<li>Birthdate: <strong>Mon Jan 01 1970 00:00:00 GMT+0200 (Paris, Madrid (daylight saving time))</strong></li>
+				<li>Gender: <strong>Male</strong></li>
 				<li>Country: <strong>Unknown</strong></li>
 				<li>Town: <strong>Unknown</strong></li>
 				<li>Zipcode: <strong>00000</strong></li>
@@ -7144,7 +7144,7 @@ then install dependencies
 npm install
 ```
 
-and finaly run the french version
+and finally run the French version
 
 ```bash
 node-atlas --browse
@@ -7156,7 +7156,7 @@ or the international version
 node-atlas --browse --webconfig webconfig.en-us.json
 ```
 
-You will find all you need about server-side code from `constrollers/common.js` and client-side code on https://ssr.vuejs.org/ and from `assets/javascripts/common.js` on https://vuejs.org/.
+You will find all you need about server-side code from `controllers/common.js` and client-side code on https://ssr.vuejs.org/ and from `assets/javascripts/common.js` on https://vuejs.org/.
 
 
 
@@ -7300,7 +7300,7 @@ The easiest way to start is to position NodeAtlas in the directory hosting your 
 Each of the commands that follow can be coupled with other like this:
 
 ```bash
-$ node </path/to/>node-atlas/ --path hello-world --webconfig config.fr-fr.js --httpPort 80 --browse
+$ node </path/to/>node-atlas/bin/node-atlas.js --path hello-world --webconfig config.fr-fr.js --httpPort 80 --browse
 ```
 
 or this
@@ -7417,7 +7417,7 @@ $ node-atlas --webconfig webconfig.alternatif.json
 
 #### About ####
 
-You will maybe want know your IP with `ipconfig` to change it in the url to access your website from others device connected to the current network so this command is for you.
+It is sometimes useful to look up your IP address with `ipconfig` and set it in the URL, so the site is fully available on a device on the local network (a smartphone, for example). You can do that with this command.
 
 ```
 $ node-atlas --httpHostname 192.168.1.1
@@ -7471,7 +7471,7 @@ $ node-atlas --generate
 
 #### About ####
 
-You maybe want not use cached file during the development phase, the most easy way is to use this option. It's your only possibility for run a « Simple Web Server » with no cache.
+You maybe want not use cached file during the development phase, the most easy way is to use this option. It is your only way to run a « Simple Web Server » without a cache.
 
 ```
 $ node-atlas --cache
@@ -7489,7 +7489,7 @@ $ node-atlas --cache
 
 #### About ####
 
-NodeAtlas contain a directory `templates` with predefined website into. To install them in the current directory for NodeAtlas command, you can use `--create` with the name of the `templates` you want use. By default, it's the `hello-world` value that is used. *Possible values: `hello-world`.*
+NodeAtlas contains a `templates` directory with site examples ready to use. To install them in the current directory for NodeAtlas command, you can use `--create` with the name of the `templates` you want use. By default, it's the `hello-world` value that is used. *Possible values: `hello-world` and `hello-vue`.*
 
 ```
 $ node-atlas --create hello-world
@@ -7525,7 +7525,7 @@ $ node-atlas --httpSecure security/server
 
 #### About ####
 
-With the `--lang` parameter you will change language used by NodeAtlas. This command set the content of `languages/default.json` by the content of `languages/fr-fr.json` if you use the "fr-fr" parameter for example like below. Start NodeAtlas later will conserve the last language used by engine.
+With the `--lang` parameter you will change language used by NodeAtlas. This command set the content of `lib/locales/default.json` by the content of `lib/locales/fr-fr.json` if you use the "fr-fr" parameter for example like below. Start NodeAtlas later will conserve the last language used by engine.
 
 ```
 $ node-atlas --lang fr-fr
@@ -7537,7 +7537,7 @@ $ node-atlas --lang fr-fr
 
 You could run NodeAtlas via JavaScript code.
 
-All private functions, modules and namespacese are explained here [la documentation de l'API](https://node-atlas.js.org/doc/node-atlas/). For the [Hooks it's here](#lifecycle) and for server start fonctions it's below :
+All of the private functions, modules and namespaces are described in [the API documentation](https://node-atlas.js.org/doc/node-atlas/). For the [hooks, see here](#lifecycle), and the server startup functions are below:
 
 
 
@@ -7595,13 +7595,13 @@ The `options` object is the following:
 }
 ```
 
-*Note : more détails for each option in [CLI part](#cli--running-commands).*
+*Note: more details for each option in [CLI part](#cli--running-commands).*
 
 
 
 ### &lt;NA>.run(options) ###
 
-With `run(options)` you could configure and lanch NodeAtlas with one command.
+With `run(options)` you can configure and launch NodeAtlas with one command.
 
 You can for example run multiple websites in same time. Each webconfig must listen a different port.
 
@@ -7736,11 +7736,11 @@ the server will run in "Simple Web Server" mode and file "http://localhost/webco
 
 ## Development Environment ##
 
-NodeAtlas use Node.js which is developed on V8 Engine. The V8 Engine is also used by Google Chrome and Chromium which do NodeAtlas could be debug with this environment.
+NodeAtlas uses Node.js, which is developed on the V8 engine. The V8 engine is also used by the Google Chrome and Chromium browsers, so NodeAtlas can be fully debugged in this environment.
 
 ### Front-end Debug ###
 
-You could debug your HTML render, your CSS files and your JavaScript front-end code in the same way that you'll do that with a simple HTML website or another technology. You have acces with F12 to the JavaScript console, to DOM editable elements, to the CSS property and animation editor and also to the JavaScript file débug system.
+You could debug your HTML render, your CSS files and your JavaScript front-end code in the same way that you'll do that with a simple HTML website or another technology. You have access with F12 to the JavaScript console, to DOM editable elements, to the CSS property and animation editor and also to the JavaScript debugger.
 
 The new thing introduce with NodeAtlas is into the CSS editor. Instead of show you name and line of CSS file for rules of an element, if this CSS file was generated from a Stylus or Less, it's the Stylus or Less name and line that you'll see in the editor.
 
@@ -7780,7 +7780,7 @@ You just now reach the url from your other devices to test the render of your ap
 
 ### Hot Reloading ###
 
-You can use the [browserSync](https://browsersync.io/) npm module and the [Nodemon](https://nodemon.io/) npm module to reload files from your browser automaticly when it changes in your develpoment environment. You need npm module `gulp`, `browserSync` and `gulp-nodemon` to do hot reloading.
+You can use the [browserSync](https://browsersync.io/) npm module and the [Nodemon](https://nodemon.io/) npm module to reload files in your browser automatically when they change in your development environment. You need npm module `gulp`, `browserSync` and `gulp-nodemon` to do hot reloading.
 
 #### Dependencies Install ####
 
@@ -7808,7 +7808,7 @@ npm install
 
 #### Create configuration ####
 
-Create a `server.js` file (if you do not already have one) and place into the following code (for example):
+Create a `server.js` file (if you do not already have one) and place this startup code in it (for example):
 
 *server.js*
 
@@ -7816,7 +7816,7 @@ Create a `server.js` file (if you do not already have one) and place into the fo
 require("node-atlas")().start();
 ```
 
-Create also a `gulpfile.js` file in which you will add the following line code:
+Also create a `gulpfile.js` file in which you will put these instructions:
 
 ```js
 /* jshint node: true */
@@ -7832,34 +7832,34 @@ gulp.task('default', ['browser-sync']);
 /* My task after `browser-sync` will be the `nodemon` task. */
 gulp.task('browser-sync', ['nodemon'], function() {
 
-	/* For this task, will listening
-		changing into front files */
+	/* For the current task, we will start listening
+		to the front-end files */
 	browserSync.init(null, {
-		proxy: "http://localhost:7777", // The httpPort from NodeAtlas config.
-		files: ["views/**", "assets/**", "variations/**"], // All files you want listening from root.
-		port: 57776, // Hot reloading listening port.
+		proxy: "http://localhost:7777", // This is the httpPort from the NodeAtlas config.
+		files: ["views/**", "assets/**", "variations/**"], // These are all the files you watch from the root.
+		port: 57776, // This is the port for hot reloading.
 	});
 });
 
-/* Dernière tâche `nodemon`. */
+/* Last `nodemon` task. */
 gulp.task('nodemon', function (next) {
 	var started = false;
 
-	/* For this task, will listening
-		changing into back files */
+	/* For the current task, we will start listening
+		to the back-end files */
 	return nodemon({
-		script: 'server.js', // The script will be start and watched.
-		ext: 'js json', // This will be the back files will be listening.
-		ignore: ['gulpfile.js', 'variations/**', 'views/**', 'assets/**'] // This are the ignored front files.
+		script: 'server.js', // This is the script that will be launched.
+		ext: 'js json', // These are the back-end files we are watching.
+		ignore: ['gulpfile.js', 'variations/**', 'views/**', 'assets/**'] // These are the front-end files we are not watching.
 	}).on('restart', function() {
 
-		/* When the server restart, restart current page. */
+		/* When the server restarts, reload the current page. */
 		setTimeout(function () {
 			 browserSync.reload();
 		}, 500);
 	}).on('start', function () {
 
-		/* Not run Nodemon more once. */
+		/* Prevent Nodemon from starting more than once. */
 		if (!started) {
 			next();
 			started = true;
@@ -7902,9 +7902,9 @@ npm run watch
 
 ## Production Environment ##
 
-It's a good thing to develop, but it's time to run your website or apps on online production server. See this examples.
+It's a good thing to develop, but it's time to run your website or apps on online production server. Here are several examples.
 
-> IMPORTANT : you must use the `"cache": true` option in the production's webconfig to allows engine to be optimised or set your `NODE_ENV` environment variable to `production`.
+> IMPORTANT : you must use the `"cache": true` option in the production's webconfig to allow the engine to be optimized or set your `NODE_ENV` environment variable to `production`.
 
 -----
 
@@ -7916,7 +7916,7 @@ In a Windows Server 2013 environment with IIS8 the requirements are:
 
 1. Install [the node.exe executable](http://nodejs.org/download/) able to run JavaScript code.
 2. Install [the IIS8 UrlRewrite module](http://www.iis.net/downloads/microsoft/url-rewrite) to map pages executed to an output URL.
-3. Install [the IIS8 issnode module](https://github.com/tjanczuk/iisnode/downloads) to read web.config and to manage the website (IIS Application Pool Management, start/stop website, etc...).
+3. Install [the IIS8 iisnode module](https://github.com/tjanczuk/iisnode/downloads) to read web.config and to manage the website (IIS Application Pool Management, start/stop website, etc...).
 
 #### Create application ####
 
@@ -7928,9 +7928,12 @@ The content of your application will be the site mixed with that of NodeAtlas. S
 node-atlas/
 ├─ node_modules/
 │  ┊┉
-├─ languages/
-│  ┊┉
-│  └─ default.json
+├─ bin/
+│  └─ node-atlas.js
+├─ lib/
+│  └─ locales/
+│     ┊┉
+│     └─ default.json
 ┊┉
 └─ index.js
 site-hello-world/
@@ -7947,9 +7950,12 @@ becomes this:
 site-hello-world/
 ├─ node_modules/
 │  ┊┉
-├─ languages/
-│  ┊┉
-│  └─ default.json
+├─ bin/
+│  └─ node-atlas.js
+├─ lib/
+│  └─ locales/
+│     ┊┉
+│     └─ default.json
 ┊┉
 ├─ assets/
 │  ┊┉
@@ -7959,13 +7965,15 @@ site-hello-world/
 └─ webconfig.json
 ```
 
+The file started by iisnode is `bin/node-atlas.js`: that file starts the server. `index.js` exports the constructor and does not start the server.
+
 You will add to this set of files, additional file named `web.config` whose content is:
 
 ```xml
 <configuration>
 	<system.webServer>
 		<handlers>
-			<add name="iisnode" path="node-atlas.js" verb="*" modules="iisnode" />
+			<add name="iisnode" path="bin/node-atlas.js" verb="*" modules="iisnode" />
 		</handlers>
 		<rewrite>
 			<rules>
@@ -7973,7 +7981,7 @@ You will add to this set of files, additional file named `web.config` whose cont
 					 <match url="^[a-zA-Z0-9_\-]+\.js\.logs\/\d+\.txt$"/>
 				</rule>
 				<rule name="NodeInspector" patternSyntax="ECMAScript" stopProcessing="true">
-					<match url="^node-atlas.js\/debug[\/]?" />
+					<match url="^bin/node-atlas.js\/debug[\/]?" />
 				</rule>
 				<rule name="StaticContent">
 					 <action type="Rewrite" url="assets{REQUEST_URI}"/>
@@ -7982,7 +7990,7 @@ You will add to this set of files, additional file named `web.config` whose cont
 					 <conditions>
 						  <add input="{REQUEST_FILENAME}" matchType="IsFile" negate="true"/>
 					 </conditions>
-					 <action type="Rewrite" url="node-atlas.js"/>
+					 <action type="Rewrite" url="bin/node-atlas.js"/>
 				</rule>
 			</rules>
 		</rewrite>
@@ -7996,9 +8004,12 @@ to obtain:
 site-hello-world/
 ├─ node_modules/
 │  ┊┉
-├─ languages/
-│  ┊┉
-│  └─ default.json
+├─ bin/
+│  └─ node-atlas.js
+├─ lib/
+│  └─ locales/
+│     ┊┉
+│     └─ default.json
 ┊┉
 ├─ assets/
 │  ┊┉
@@ -8042,7 +8053,7 @@ This requires:
 To manage a new website in continues to be used the command:
 
 ```
-$ forever start </path/to/>node-atlas/ --path </path/to/your/website/directory/>
+$ forever start </path/to/>node-atlas/bin/node-atlas.js --path </path/to/your/website/directory/>
 ```
 
 To stop it, localise the **uid** with the `list` forever command
