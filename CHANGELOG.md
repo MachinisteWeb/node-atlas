@@ -1,3 +1,12 @@
+## 3.0.1 ##
+
+Fix:
+
+- Remove the Stylus `glob` override. Stylus 0.63 keeps `glob@7.2.3`, and `npm audit` reports 0 vulnerabilities.
+- `socket.io@4.8.4` resolves `ws@8.23.4` through `engine.io@6.6.13`.
+
+
+
 ## 3.0.0 ##
 
 Updates:

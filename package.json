@@ -1,7 +1,7 @@
 {
   "name": "node-atlas",
   "preferGlobal": true,
-  "version": "3.0.0",
+  "version": "3.0.1",
   "author": {
     "name": "Bruno J. S. Lesieur",
     "email": "bruno.lesieur@gmail.com"
@@ -117,11 +117,6 @@
     "stylus": "0.63.0",
     "uglify-js": "3.19.3",
     "vary": "1.1.2"
-  },
-  "overrides": {
-    "stylus": {
-      "glob": "14.0.8"
-    }
   },
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
