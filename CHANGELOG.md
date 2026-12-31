@@ -1,3 +1,11 @@
+## 3.0.2 ##
+
+Fix:
+
+- `templates/hello-vue` lockfile resolves `ws@8.23.4`. A project created from that template no longer installs `ws@8.23.1`.
+
+
+
 ## 3.0.1 ##
 
 Fix:
